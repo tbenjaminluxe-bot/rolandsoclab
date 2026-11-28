@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v6.5 - SOC Good vs Bad Rooting</title>
+<title>ROXY v6.6 - All In One + EXIF Privacy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0a0a0a;color:#fff;font-family:Arial;height:100vh;display:flex;flex-direction:column}
@@ -56,8 +56,8 @@ th{background:#222;color:#00ff88}
 </head>
 <body>
 <div class="header">
-<h1>ROXY <span>CHAT v6.5</span> 🦈🛡️🐍🧰🌐📱🔓</h1>
-<p>Linux + Nmap + Wireshark + Python + Quiz + Phishing + Career + Attacks + Windows + Cyber Tools + Subnetting + Android + Rooting SOC | By Roland 🇳🇬</p>
+<h1>ROXY <span>CHAT v6.6</span> 🦈🛡️🐍🧰🌐📱🔓📍</h1>
+<p>Linux + Nmap + Wireshark + Python + Quiz + Phishing + Career + Attacks + Windows + Cyber Tools + Subnetting + Android + Rooting SOC + EXIF Privacy | By Roland 🇳🇬</p>
 <p class="status" id="statusText">● Online</p>
 </div>
 <div class="login" id="loginScreen">
@@ -88,6 +88,7 @@ th{background:#222;color:#00ff88}
 <button style="background:#00ff88;color:#000;" onclick="toggleSubnet()">🌐 Subnetting</button>
 <button style="background:#3ddc84;color:#000;" onclick="toggleAndroid()">📱 Android Partitions</button>
 <button style="background:#ffaa00;color:#000;" onclick="toggleRoot()">🔓 Rooting SOC</button>
+<button style="background:#ff00aa;color:#fff;" onclick="toggleExif()">📍 EXIF Privacy</button>
 <button style="background:#00ff88;color:#000;" onclick="toggleShare()">🔗 Share</button>
 <button class="logout" onclick="doLogout()">Logout</button>
 </div>
@@ -195,50 +196,56 @@ th{background:#222;color:#00ff88}
 </div>
 
 <div id="rootBox" class="scamBox hidden" style="border-color:#ffaa00;">
-<h3 style="color:#ffcc88;">🔓 Rooting - SOC Good vs Bad - LEARN TO DETECT, No Try For Real Phone!</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ As SOC, your job na DETECT + PROTECT, no be to root people phone. Use Emulator / Lab device + Official manufacturer docs only for practice.</p>
-
-<h3 style="color:#00ff88;margin-top:12px;">✅ GOOD - Legit / Defence Side</h3>
-<table>
-<tr><th>What</th><th>Why E Good</th></tr>
-<tr><td>Official Unlock via OEM Portal</td><td class="good">User + Manufacturer agree. Token validated. Audit trail dey.</td></tr>
-<tr><td>Lab / Emulator Practice</td><td class="good">No real user data at risk. You fit reset anytime.</td></tr>
-<tr><td>Security Research with Permission</td><td class="good">Written permission + scope + report to vendor.</td></tr>
-<tr><td>Locked Bootloader + Signature Check</td><td class="good">Phone refuse to boot tampered system. Defence dey work.</td></tr>
-<tr><td>S-ON / NAND Lock ON</td><td class="good">System, boot, recovery protected. Reboot clear temporary changes.</td></tr>
-<tr><td>adbd Drops to Shell User</td><td class="good">Normal: adbd start as root then drop to shell. ro.secure = 1.</td></tr>
-<tr><td>Patch + Update Fast</td><td class="good">Old flaws like missing checks get fixed. Harder to exploit.</td></tr>
-</table>
-
-<h3 style="color:#ff5555;margin-top:12px;">🚨 BAD - Attack / Compromise Signs - SOC Must Flag!</h3>
-<table>
-<tr><th>What SOC See</th><th>Why E Bad</th></tr>
-<tr><td>Unknown Privileged Binary in System</td><td class="bad">System partition changed without approval. Possible persistence.</td></tr>
-<tr><td>adbd Still Running As Root on User Phone</td><td class="bad">Should drop to shell. If e stay root, na tamper / exploit sign.</td></tr>
-<tr><td>Bootloader Unlocked Without Ticket / Approval</td><td class="bad">No OEM record. Device fit boot unsigned image.</td></tr>
-<tr><td>S-OFF Unexpected / NAND Lock Off</td><td class="bad">Protection off. Changes go survive reboot.</td></tr>
-<tr><td>Custom Recovery Without Approval</td><td class="bad">Recovery fit bypass normal checks, install bad update.</td></tr>
-<tr><td>System Properties Changed: ro.secure=0 / debuggable=1 on User Build</td><td class="bad">Debug mode open door for attacker. Must be 0 risk.</td></tr>
-<tr><td>Banking App Refuse / Safety Check Fail</td><td class="bad">Device integrity fail. Treat as compromised until verified.</td></tr>
-</table>
-
-<h3 style="color:#aaffcc;margin-top:12px;">🕵️ SOC DETECTION CHECKLIST - What To Check</h3>
-<p style="font-size:13px;line-height:1.7;">
-<b>1. Boot State:</b> Locked or Unlocked? Any unlock ticket?<br>
-<b>2. Integrity:</b> Verified Boot pass or fail? Safety / Play Integrity pass?<br>
-<b>3. System Partition:</b> Any unexpected change vs golden image?<br>
-<b>4. adbd State:</b> E drop to shell or e stay root?<br>
-<b>5. Properties:</b> ro.secure, ro.debuggable, ro.kernel.qemu — normal values?<br>
-<b>6. Apps:</b> Unknown manager / root-hiding apps installed?<br>
-<b>7. Logs:</b> Reboot lose root or persist? Persist = S-OFF / permanent tamper.<br>
-<b>8. Action:</b> Isolate device, preserve logs, escalate to IR, no wipe before evidence saved!
-</p>
-
-<h3 style="color:#ffcc88;margin-top:10px;">📚 Chapter 3 Concepts - Search Below</h3>
-<input id="rootSearch" placeholder="🔍 Search e.g. locked bootloader, soft root, NAND, adbd..." oninput="renderRoot()">
+<h3 style="color:#ffcc88;">🔓 Rooting - SOC Good vs Bad</h3>
+<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ As SOC, your job na DETECT + PROTECT, no be to root people phone.</p>
+<h3 style="color:#00ff88;margin-top:10px;">✅ GOOD - Legit</h3>
+<p style="font-size:13px;">Official unlock + Lab + Locked + S-ON + adbd drop to shell + Patch fast</p>
+<h3 style="color:#ff5555;margin-top:10px;">🚨 BAD - Flag!</h3>
+<p style="font-size:13px;">Unknown binary in system + adbd stay root + Unlocked without ticket + S-OFF + Custom recovery without approval + Banking app fail</p>
+<input id="rootSearch" placeholder="🔍 Search e.g. locked, soft root, NAND..." oninput="renderRoot()">
 <div id="rootList"></div>
 <button style="background:#ffaa00;color:#000;" onclick="askRoot()">🤖 Ask ROXY AI - Good vs Bad</button>
 <div id="rootAI" style="margin-top:8px;font-size:13px;"></div>
+</div>
+
+<div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;">
+<h3 style="color:#ff88cc;">📍 GPS & EXIF Data From Images - PROTECT YOURSELF!</h3>
+<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ RULE: Only check YOUR OWN photo, with your own permission. NEVER use this to find where another person dey - that na stalking and e fit put person for danger. SOC na defender!</p>
+<p style="font-size:13px;line-height:1.6;margin-top:8px;"><b>What is EXIF?</b> Hidden information inside photo, like secret label. Camera fit add am automatically.<br><br>
+<b>From your picture example:</b><br>
+Camera manufacturer: Canon<br>
+Camera model: Canon PowerShot A550 IS<br>
+Exposure time: 1/125 sec<br>
+F-number: f/2.6<br>
+ISO: 80<br>
+Date and time: 15:12, 26 September 2009<br>
+Lens: 5.8 mm<br>
+<b>Plus GPS:</b> If Location ON for camera, photo fit also hide latitude + longitude = exact place where picture was taken!</p>
+
+<h3 style="color:#ff88cc;margin-top:10px;">🔍 CHECK YOUR OWN PHOTO - Privacy Checker</h3>
+<p style="font-size:12px;color:#aaa;">Pick YOUR OWN photo from your phone. This checker runs 100% inside your browser. E NO upload your photo anywhere. E NO show your exact GPS to anybody. E only tell you YES / NO - e get hidden data or not.</p>
+<input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()" style="background:#000;padding:10px;">
+<button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">📂 PICK MY OWN PHOTO TO CHECK</button>
+<div id="exifResult" style="margin-top:10px;font-size:13px;line-height:1.6;"></div>
+
+<h3 style="color:#00ff88;margin-top:12px;">✅ GOOD - How To Stay Safe</h3>
+<table>
+<tr><th>Do This</th><th>Why</th></tr>
+<tr><td>Turn OFF Location for Camera</td><td class="good">Photo no go save GPS</td></tr>
+<tr><td>Remove EXIF before posting</td><td class="good">Use phone setting / screenshot trick / EXIF remover app</td></tr>
+<tr><td>Post screenshot, no be original photo</td><td class="good">Screenshot usually remove GPS</td></tr>
+<tr><td>WhatsApp / Instagram remove some EXIF</td><td class="good">But no trust am 100% - check first!</td></tr>
+</table>
+<h3 style="color:#ff5555;margin-top:10px;">🚨 BAD - Danger If You Post Original</h3>
+<table>
+<tr><th>Risk</th><th>What Fit Happen</th></tr>
+<tr><td>GPS Location Inside</td><td class="bad">Stranger fit know your house / school / church</td></tr>
+<tr><td>Date + Time Inside</td><td class="bad">Person fit know when you no dey house</td></tr>
+<tr><td>Camera Model Inside</td><td class="bad">Person fit profile you, know wetin you use</td></tr>
+</table>
+<p style="font-size:13px;margin-top:10px;"><b>SOC Lesson:</b> Before you post, ask: "If stranger see this photo metadata, wetin e go learn about me?" If answer na plenty, REMOVE am first!</p>
+<button style="background:#ff00aa;color:#fff;" onclick="askExif()">🤖 Ask ROXY AI - Explain EXIF</button>
+<div id="exifAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;">
@@ -260,11 +267,12 @@ th{background:#222;color:#00ff88}
 <button onclick="quickAsk('subnetting')">🌐 Subnetting</button>
 <button onclick="quickAsk('android partitions')">📱 Android</button>
 <button onclick="quickAsk('rooting good bad')">🔓 Rooting SOC</button>
+<button onclick="quickAsk('exif gps')">📍 EXIF Privacy</button>
 </div>
 <div class="chat" id="chat"></div>
 <div class="inputBox">
 <button class="micBtn" onclick="startMic()">🎤</button>
-<input id="inp" placeholder="Ask ROXY: rooting good bad, android, subnetting..." onkeypress="if(event.key==='Enter')send()">
+<input id="inp" placeholder="Ask ROXY: exif, gps, rooting, android..." onkeypress="if(event.key==='Enter')send()">
 <button class="sendBtn" onclick="send()">➤</button>
 </div>
 </div>
@@ -323,14 +331,14 @@ let ANDROID=[
 {n:'8. radio',what:'Baseband image, telephony only.',tip:'SIM network.'}
 ];
 let ROOT=[
-{n:'1. Locked Boot Loader - CONCEPT',what:'When locked and no legit unlock, attacker need flaw as entry point. Lock type vary by maker, carrier, variant.',tip:'SOC: Locked + signature = defence.'},
-{n:'2. Signature Checks',what:'Check fit happen at boot, at flashing, or both. Some only check selected partitions.',tip:'If signature fail, device no suppose boot.'},
-{n:'3. Official Unlock Workflow',what:'Token -> OEM portal -> validate -> unlock key -> unlock. Legit way only.',tip:'No official unlock = STOP.'},
-{n:'4. Soft Root - CONCEPT',what:'Root shell via unpatched flaw, almost software only. Kernel flaw, root process, set-uid, symlink, permission bug.',tip:'Patch fast!'},
-{n:'5. Abusing adbd - CONCEPT',what:'adbd start as root then drop to shell unless property say stay root. Property na read-only, normally secure. Before 4.2 local file read, after 4.2 only non-user if debuggable.',tip:'adbd as root on user phone = RED FLAG!'},
-{n:'6. NAND Locks S-ON / S-OFF',what:'S-ON = security on + NAND lock, reboot lose root, writes no stick = Temporary. S-OFF = security off = Permanent possible.',tip:'Temporary = lost after reboot. Permanent = survive.'},
-{n:'7. Persisting Soft Root - CONCEPT',what:'With soft root + no NAND lock, attacker fit make change persist via system write + manager app, or custom recovery. With NAND lock, remove lock first via official way.',tip:'SOC: Monitor system changes!'},
-{n:'8. History - NAMES ONLY',what:'Wunderbar/asroot CVE-2009-2692, Volez - signature verifier typo, Exploid CVE-2009-1185 - NETLINK origin, RageAgainstTheCage - setuid return no checked, Zimperlich/Zysploit - Zygote setuid check.',tip:'Pattern: Missing check + unchecked return = escalation!'}
+{n:'1. Locked Boot Loader - CONCEPT',what:'When locked and no legit unlock, attacker need flaw as entry point.',tip:'SOC: Locked + signature = defence.'},
+{n:'2. Signature Checks',what:'Check fit happen at boot, at flashing, or both.',tip:'If signature fail, no boot.'},
+{n:'3. Official Unlock Workflow',what:'Token -> OEM portal -> validate -> unlock key -> unlock.',tip:'No official unlock = STOP.'},
+{n:'4. Soft Root - CONCEPT',what:'Root shell via unpatched flaw, almost software only.',tip:'Patch fast!'},
+{n:'5. Abusing adbd - CONCEPT',what:'adbd start as root then drop to shell unless property say stay root.',tip:'adbd as root = RED FLAG!'},
+{n:'6. NAND Locks S-ON / S-OFF',what:'S-ON = Temporary, reboot lose root. S-OFF = Permanent.',tip:'Temporary = lost after reboot.'},
+{n:'7. Persisting Soft Root - CONCEPT',what:'With soft root + no NAND lock, attacker fit make change persist.',tip:'SOC: Monitor system changes!'},
+{n:'8. History - NAMES ONLY',what:'Wunderbar/asroot CVE-2009-2692, Volez, Exploid CVE-2009-1185, RageAgainstTheCage, Zimperlich/Zysploit',tip:'Pattern: Missing check = escalation!'}
 ];
 let myCmds=JSON.parse(localStorage.getItem('roxy_cmds')||'[]');
 let quizIdx=0,quizScore=0;
@@ -339,14 +347,14 @@ window.onload=function(){updateHistCount();updateCmdCount();if(myName){showChat(
 function doLogin(){let n=document.getElementById('nameInput').value.trim();let p=document.getElementById('pinInput').value.trim();if(!n){alert('Type your name first!');return;}if(!p||p.length<4){alert('Create 4-digit PIN!');return;}if(savedPin && savedPin!==p){alert('Wrong PIN!');return;}myName=n;localStorage.setItem('roxy_name',n);localStorage.setItem('roxy_pin',p);showChat(false);}
 function resetPin(){if(!confirm('Reset PIN?'))return;localStorage.removeItem('roxy_pin');localStorage.removeItem('roxy_name');location.reload();}
 function doLogout(){localStorage.removeItem('roxy_name');localStorage.removeItem('roxy_pin');location.reload();}
-function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');document.getElementById('statusText').innerText='● Online - Welcome '+myName;chat.innerHTML='';addMsg(isBack?`Welcome back, ${myName}! Tap 🔓 Rooting SOC for Good vs Bad!`:`Hi ${myName}! Na me be ROXY v6.5!`,'roxy');}
+function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');document.getElementById('statusText').innerText='● Online - Welcome '+myName;chat.innerHTML='';addMsg(isBack?`Welcome back, ${myName}! Tap 📍 EXIF Privacy to check YOUR OWN photo!`:`Hi ${myName}! Na me be ROXY v6.6!`,'roxy');}
 function toggleVoice(){voiceOn=!voiceOn;let b=document.getElementById('voiceBtn');b.innerText=voiceOn?'🔊 Voice: ON':'🔇 Voice: OFF';b.className=voiceOn?'':'off';}
 function cleanForSpeech(t){return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
 function speak(text){if(!voiceOn)return;if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(cleanForSpeech(text));window.speechSynthesis.speak(u);}
-function testVoice(){speak(`Hi ${myName}! I sabi Rooting SOC now.`);}
+function testVoice(){speak(`Hi ${myName}! I sabi EXIF Privacy now.`);}
 function startMic(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){alert("Browser no support mic. Type instead!");return;}let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=new Rec();rec.lang='en-US';rec.onresult=(e)=>{inp.value=e.results[0][0].transcript;send();};rec.start();}
 function quickAsk(t){inp.value=t;send();}
-function hideAll(){['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function hideAll(){['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
 function toggleScam(){let b=document.getElementById('scamBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
 function toggleHistory(){let b=document.getElementById('histBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderHistory();}}
 function toggleCmd(){let b=document.getElementById('cmdBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderCmds();}}
@@ -362,12 +370,39 @@ function toggleCyber(){let b=document.getElementById('cyberBox');let w=b.classLi
 function toggleSubnet(){let b=document.getElementById('subnetBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
 function toggleAndroid(){let b=document.getElementById('androidBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderAndroid();}}
 function toggleRoot(){let b=document.getElementById('rootBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderRoot();}}
+function toggleExif(){let b=document.getElementById('exifBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
 function askDDoS(){document.getElementById('ddosAI').innerHTML="🤖 Layer 3/4 na ROAD, Layer 7 na SHOP. Defend!";speak("Layer 3 and 4 na road!");}
 function askWin(){document.getElementById('winAI').innerHTML="🤖 Windows+L Lock, Windows+E Files!";speak("Windows L to lock!");}
 function askCyber(){document.getElementById('cyberAI').innerHTML="🤖 Scan -> Test -> Mobile -> Report!";speak("Scan Test Mobile Report!");}
 function askSubnet(){document.getElementById('subnetAI').innerHTML="🤖 /24 = 254, minus 2!";speak("Subnetting na to cut network!");}
 function askAndroid(){document.getElementById('androidAI').innerHTML="🤖 bootloader = gate man, system = house, data = your room!";speak("Bootloader na gate man!");}
-function askRoot(){document.getElementById('rootAI').innerHTML="🤖 <b>SOC Good vs Bad:</b> GOOD = Official unlock + Lab + Locked + S-ON + adbd drop to shell + Patch fast. BAD = Unknown binary in system + adbd stay root + Unlocked without ticket + S-OFF unexpected + Custom recovery without approval + ro.secure=0 / debuggable=1 on user phone + Banking app fail. SOC Action: Isolate, save logs, escalate, no wipe before evidence!";speak("Good na official unlock and locked. Bad na adbd stay root and S-OFF. Isolate and save logs!");}
+function askRoot(){document.getElementById('rootAI').innerHTML="🤖 GOOD = Official unlock + Lab + Locked + S-ON. BAD = Unknown binary + adbd stay root + S-OFF. SOC: Isolate, save logs!";speak("Good na official unlock. Bad na adbd stay root!");}
+function askExif(){document.getElementById('exifAI').innerHTML="🤖 <b>EXIF:</b> Hidden label inside photo. E fit contain camera model, date, time, and if Location ON, GPS place. GOOD: Check YOUR OWN photo, turn OFF location for camera, remove EXIF before posting. BAD: Post original photo with GPS, stranger go know your house. SOC rule: Never use another person photo to find them. Protect, no track!";speak("EXIF na hidden label inside photo. Check your own photo, turn off location!");}
+function checkExifFile(){
+  let file=document.getElementById('exifFile').files[0];
+  if(!file){return;}
+  let reader=new FileReader();
+  reader.onload=function(e){
+    let arr=new Uint8Array(e.target.result);
+    let text="";
+    for(let i=0;i<Math.min(arr.length,200000);i++){ text+=String.fromCharCode(arr[i]); }
+    let hasExif = text.includes("Exif");
+    let hasGPS = text.includes("GPS") || text.includes("GPSInfo");
+    let hasDate = text.includes("DateTime") || text.includes("200") ;
+    let hasMake = text.includes("Canon") || text.includes("Samsung") || text.includes("Apple") || text.includes("Xiaomi") || text.includes("TECNO") || text.includes("Infinix");
+    let risk = hasGPS ? "🔴 HIGH RISK" : hasExif ? "🟡 MEDIUM - Has Hidden Data" : "🟢 LOW - No EXIF Found";
+    let msg = `<b>File:</b> ${file.name} (${Math.round(file.size/1024)} KB)<br><b>Result:</b> ${risk}<br>`;
+    msg += hasExif ? `✅ EXIF Found - Photo get hidden label<br>` : `✅ No EXIF Found - Good, photo clean<br>`;
+    msg += hasGPS ? `🚨 GPS Tag Found - This photo MIGHT contain location! DO NOT POST original! Remove EXIF first!<br>` : `✅ No GPS Tag Found - No location tag detected<br>`;
+    msg += `📷 Camera info tag: ${hasMake ? "Maybe Yes" : "Not detected"}<br>`;
+    msg += `📅 Date tag: ${hasDate ? "Maybe Yes" : "Not detected"}<br><br>`;
+    msg += `<b>What to do:</b> If HIGH / MEDIUM, turn OFF Location for Camera, take screenshot of photo and post the screenshot instead, or use EXIF remover before posting. This check NO upload your photo, NO show your location to anybody. Only YOU see this result.`;
+    // IMPORTANT: We deliberately DO NOT extract or display exact GPS coordinates.
+    document.getElementById('exifResult').innerHTML=msg;
+    speak(hasGPS ? "Warning! This photo might contain location. Do not post original!" : "Good! No GPS tag found in this photo.");
+  };
+  reader.readAsArrayBuffer(file.slice(0,500000));
+}
 function calcSubnet(){let ip=document.getElementById('subIP').value.trim();let cidr=parseInt(document.getElementById('subCIDR').value);if(!ip||isNaN(cidr)){alert('Type IP + CIDR');return;}let parts=ip.split('.').map(Number);let ipNum=((parts[0]<<24)>>>0)+(parts[1]<<16)+(parts[2]<<8)+parts[3];let mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;let net=(ipNum&mask)>>>0;let broad=(net|(~mask>>>0))>>>0;function toIP(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}let total=Math.pow(2,32-cidr);let usable=cidr>=31?total:total-2;document.getElementById('subResult').innerHTML=`<b>Mask:</b> ${toIP(mask)}<br><b>Network:</b> ${toIP(net)}<br><b>Broadcast:</b> ${toIP(broad)}<br><b>Usable:</b> ${usable}`;}
 function toggleShare(){let b=document.getElementById('shareBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');document.getElementById('shareLink').value=window.location.href;}}
 function copyShare(){let v=document.getElementById('shareLink');v.select();document.execCommand('copy');alert('Link Copied! ✅');}
@@ -388,7 +423,6 @@ function copyCmd(txt){navigator.clipboard.writeText(txt).then(()=>alert('Copied!
 function saveMyCmd(){let t=document.getElementById('newCmdTitle').value.trim();let c=document.getElementById('newCmdText').value.trim();let d=document.getElementById('newCmdDesc').value.trim()||'My saved command';if(!t||!c){alert('Type Title + Command!');return;}myCmds.unshift({t:t,c:c,d:d,tag:'mine'});localStorage.setItem('roxy_cmds',JSON.stringify(myCmds));updateCmdCount();renderCmds();alert('Saved! ✅');}
 function deleteMyCmd(i){myCmds.splice(i,1);localStorage.setItem('roxy_cmds',JSON.stringify(myCmds));updateCmdCount();renderCmds();}
 function checkScam(){let txt=document.getElementById('scamInput').value.trim();if(!txt){alert('Paste message first!');return;}let s=txt.toLowerCase().includes('otp')?80:20;saveToHistory(txt,s);document.getElementById('scamResult').innerHTML=`<b>Score: ${s}/100</b>`;}
-function scoreScam(text){return {score:20,reasons:[]};}
 function checkPhish(){let url=document.getElementById('phishInput').value.trim();if(!url){alert('Paste link!');return;}let s=url.toLowerCase().includes('.xyz')?80:20;document.getElementById('phishResult').innerHTML=`<b>Danger: ${s}/100</b>`;}
 function startQuiz(){quizIdx=0;quizScore=0;showQuizQ();}
 function showQuizQ(){let area=document.getElementById('quizArea');if(quizIdx>=QUIZ.length){area.innerHTML=`<h2>You score ${quizScore}/10!</h2><button onclick="startQuiz()">PLAY AGAIN</button>`;return;}let q=QUIZ[quizIdx];area.innerHTML=`<b>Q ${quizIdx+1}/10</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerQuiz(${i})">${o}</button>`).join('');}
@@ -397,8 +431,9 @@ function addMsg(text,who){let d=document.createElement('div');d.className='msg '
 function send(){let t=inp.value.trim();if(!t)return;addMsg(t,'me');inp.value='';setTimeout(()=>{let ans=getReply(t);addMsg(ans,'roxy');speak(ans);},500);}
 function getReply(text){
   let t=text.toLowerCase();
-  if(t.includes('good')||t.includes('bad')||t.includes('root'))return `<b>🔓 SOC Good vs Bad!</b><br><b>GOOD:</b> Official unlock + Lab + Locked + S-ON + adbd drop to shell + Patch fast.<br><b>BAD:</b> Unknown binary in system + adbd stay root + Unlocked without ticket + S-OFF + Custom recovery without approval + ro.secure=0 / debuggable=1 + Banking app fail.<br><b>SOC Action:</b> Isolate, save logs, escalate, no wipe before evidence! Tap 🔓 Rooting SOC!`;
-  if(t.includes('android')||t.includes('partition'))return `<b>📱 Android!</b><br>bootloader=gate man, system=/system, data=/data photos, cache=temp, radio=baseband. Tap 📱 Android!`;
+  if(t.includes('exif')||t.includes('gps')||t.includes('location')||t.includes('metadata'))return `<b>📍 EXIF Privacy!</b><br>EXIF na hidden label inside photo: camera model, date, time, and if Location ON, GPS place. GOOD: Check YOUR OWN photo, turn OFF location for camera, remove EXIF before posting. BAD: Post original with GPS, stranger go know your house. NEVER use another person photo to find them. Protect, no track! Tap 📍 EXIF Privacy!`;
+  if(t.includes('good')||t.includes('bad')||t.includes('root'))return `<b>🔓 SOC Good vs Bad!</b><br>GOOD: Official unlock + Lab + Locked + S-ON. BAD: Unknown binary + adbd stay root + S-OFF. SOC: Isolate, save logs! Tap 🔓 Rooting SOC!`;
+  if(t.includes('android')||t.includes('partition'))return `<b>📱 Android!</b><br>bootloader=gate man, system=/system, data=/data photos. Tap 📱 Android!`;
   if(t.includes('subnet')||t.includes('cidr'))return `<b>🌐 Subnetting!</b><br>/24=254, /25=126. Minus 2! Tap 🌐 Subnetting!`;
   if(t.includes('cyber')||t.includes('openvas'))return `<b>🧰 CYBER!</b><br>Scan: OpenVAS, Test: Wireshark, Mobile: Frida, Report: Dradis. Tap 🧰 Cyber!`;
   if(t.includes('ddos')||t.includes('attack'))return `<b>🛡️ Attacks!</b><br>Layer 3/4=ROAD, Layer 7=SHOP. Tap 🛡️ Attacks!`;
@@ -410,10 +445,10 @@ function getReply(text){
   if(t.includes('wireshark'))return `<b>🦈 WIRESHARK</b><br>Filters: http, dns`;
   if(t.includes('nmap'))return `<b>Nmap</b><br>-sS, -sT, -O, -sV`;
   if(t.includes('linux'))return `<b>Linux</b><br>Tap 🐧 Linux!`;
-  if(t==="hi"||t==="hello")return `Hi ${myName}! Ask me: 'rooting good bad', 'android', 'subnetting', 'cyber tools'!`;
+  if(t==="hi"||t==="hello")return `Hi ${myName}! Ask me: 'exif gps', 'rooting good bad', 'android', 'subnetting'!`;
   if(t.includes('thank'))return `You are welcome, ${myName}!`;
   if(t.includes('bye'))return `Good night, ${myName}!`;
-  return `Interesting! Ask me: 'rooting good bad', 'android', 'subnetting', 'cyber tools'!`;
+  return `Interesting! Ask me: 'exif gps', 'rooting good bad', 'android', 'subnetting'!`;
 }
 </script>
 </body>
