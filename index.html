@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v6.6 - All In One + EXIF Privacy</title>
+<title>ROXY v6.7 - EXIF Date + Remove Guide</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0a0a0a;color:#fff;font-family:Arial;height:100vh;display:flex;flex-direction:column}
@@ -52,11 +52,12 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
 th,td{border:1px solid #333;padding:6px;text-align:center}
 th{background:#222;color:#00ff88}
 .good{color:#00ff88}.bad{color:#ff5555}
+.stepBox{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="header">
-<h1>ROXY <span>CHAT v6.6</span> 🦈🛡️🐍🧰🌐📱🔓📍</h1>
+<h1>ROXY <span>CHAT v6.7</span> 🦈🛡️🐍🧰🌐📱🔓📍</h1>
 <p>Linux + Nmap + Wireshark + Python + Quiz + Phishing + Career + Attacks + Windows + Cyber Tools + Subnetting + Android + Rooting SOC + EXIF Privacy | By Roland 🇳🇬</p>
 <p class="status" id="statusText">● Online</p>
 </div>
@@ -210,40 +211,50 @@ th{background:#222;color:#00ff88}
 
 <div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;">
 <h3 style="color:#ff88cc;">📍 GPS & EXIF Data From Images - PROTECT YOURSELF!</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ RULE: Only check YOUR OWN photo, with your own permission. NEVER use this to find where another person dey - that na stalking and e fit put person for danger. SOC na defender!</p>
-<p style="font-size:13px;line-height:1.6;margin-top:8px;"><b>What is EXIF?</b> Hidden information inside photo, like secret label. Camera fit add am automatically.<br><br>
-<b>From your picture example:</b><br>
-Camera manufacturer: Canon<br>
-Camera model: Canon PowerShot A550 IS<br>
-Exposure time: 1/125 sec<br>
-F-number: f/2.6<br>
-ISO: 80<br>
-Date and time: 15:12, 26 September 2009<br>
-Lens: 5.8 mm<br>
-<b>Plus GPS:</b> If Location ON for camera, photo fit also hide latitude + longitude = exact place where picture was taken!</p>
+<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ RULE: Only check YOUR OWN photo, with your own permission. NEVER use this to find where another person dey - that na stalking. SOC na defender!</p>
+<p style="font-size:13px;line-height:1.6;margin-top:8px;"><b>What is EXIF?</b> Hidden label inside photo. Camera fit add am automatically.<br><br><b>Example from book:</b> Canon PowerShot A550 IS, 1/125 sec, f/2.6, ISO 80, Date 26 Sept 2009, Lens 5.8mm + GPS if Location ON!</p>
 
-<h3 style="color:#ff88cc;margin-top:10px;">🔍 CHECK YOUR OWN PHOTO - Privacy Checker</h3>
-<p style="font-size:12px;color:#aaa;">Pick YOUR OWN photo from your phone. This checker runs 100% inside your browser. E NO upload your photo anywhere. E NO show your exact GPS to anybody. E only tell you YES / NO - e get hidden data or not.</p>
+<h3 style="color:#ff88cc;margin-top:10px;">🔍 CHECK YOUR OWN PHOTO - Privacy Checker v2</h3>
+<p style="font-size:12px;color:#aaa;">Pick YOUR OWN photo. Runs 100% inside your browser. E NO upload your photo. E NO show exact GPS coordinates to anybody. E only show YES / NO + Date + Camera if e find am.</p>
 <input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()" style="background:#000;padding:10px;">
 <button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">📂 PICK MY OWN PHOTO TO CHECK</button>
 <div id="exifResult" style="margin-top:10px;font-size:13px;line-height:1.6;"></div>
+
+<button style="background:#00ff88;color:#000;" onclick="toggleRemoveGuide()">🧹 HOW TO REMOVE EXIF - iPhone + Android - TAP TO OPEN</button>
+<div id="removeGuide" class="hidden" style="margin-top:10px;">
+<div class="stepBox" style="border-color:#00ff88;">
+<h3 style="color:#aaffcc;">📱 iPhone - Remove EXIF</h3>
+<p><b>Method 1 - Before you take photo (Best):</b><br>1. Go Settings > Privacy & Security > Location Services<br>2. Find Camera > Tap Never<br>3. Now your new photos NO go get GPS!<br><br>
+<b>Method 2 - Remove from ONE photo before sharing:</b><br>1. Open Photos > Pick photo > Tap Share button<br>2. Tap Options (top)<br>3. Turn OFF Location<br>4. Turn OFF All Photos Data<br>5. Tap Done > Share now - clean!<br><br>
+<b>Method 3 - Screenshot Trick (Easiest):</b><br>1. Open photo full screen<br>2. Take Screenshot (Side button + Volume Up)<br>3. Post the screenshot, no be original! Screenshot remove GPS!</p>
+</div>
+<div class="stepBox" style="border-color:#3ddc84;">
+<h3 style="color:#aaffcc;">🤖 Android - Remove EXIF</h3>
+<p><b>Method 1 - Before you take photo (Best):</b><br>1. Open Camera app > Tap Settings (gear)<br>2. Find Location tags / Save location / GPS tag<br>3. Turn am OFF<br>4. New photos NO go get GPS!<br><br>
+<b>Method 2 - Remove with App:</b><br>1. Go Play Store > Search "EXIF Eraser" or "Photo Metadata Remover"<br>2. Install one with good rating<br>3. Open app > Pick your photo > Tap Remove Metadata > Save<br>4. Post the SAVED clean copy!<br><br>
+<b>Method 3 - Screenshot Trick (Easiest):</b><br>1. Open photo full screen<br>2. Take Screenshot (Power + Volume Down)<br>3. Post the screenshot! Screenshot remove GPS!<br><br>
+<b>Method 4 - For Samsung:</b><br>Gallery > Photo > 3 dots > Details > If Location dey, use EXIF Eraser app to clean am.</p>
+</div>
+<div class="stepBox" style="border-color:#ffaa00;">
+<h3 style="color:#ffcc88;">✅ After You Remove - Check Again!</h3>
+<p>1. Pick the NEW clean photo for ROXY EXIF Checker again<br>2. E suppose show 🟢 LOW - No EXIF Found<br>3. If e still show 🟡, try Screenshot Trick - e always work!</p>
+</div>
+</div>
 
 <h3 style="color:#00ff88;margin-top:12px;">✅ GOOD - How To Stay Safe</h3>
 <table>
 <tr><th>Do This</th><th>Why</th></tr>
 <tr><td>Turn OFF Location for Camera</td><td class="good">Photo no go save GPS</td></tr>
-<tr><td>Remove EXIF before posting</td><td class="good">Use phone setting / screenshot trick / EXIF remover app</td></tr>
-<tr><td>Post screenshot, no be original photo</td><td class="good">Screenshot usually remove GPS</td></tr>
-<tr><td>WhatsApp / Instagram remove some EXIF</td><td class="good">But no trust am 100% - check first!</td></tr>
+<tr><td>Remove EXIF before posting</td><td class="good">Use guide above</td></tr>
+<tr><td>Post screenshot, no be original</td><td class="good">Screenshot remove GPS</td></tr>
 </table>
 <h3 style="color:#ff5555;margin-top:10px;">🚨 BAD - Danger If You Post Original</h3>
 <table>
 <tr><th>Risk</th><th>What Fit Happen</th></tr>
-<tr><td>GPS Location Inside</td><td class="bad">Stranger fit know your house / school / church</td></tr>
+<tr><td>GPS Inside</td><td class="bad">Stranger fit know your house / school</td></tr>
 <tr><td>Date + Time Inside</td><td class="bad">Person fit know when you no dey house</td></tr>
-<tr><td>Camera Model Inside</td><td class="bad">Person fit profile you, know wetin you use</td></tr>
+<tr><td>Camera Model Inside</td><td class="bad">Person fit profile you</td></tr>
 </table>
-<p style="font-size:13px;margin-top:10px;"><b>SOC Lesson:</b> Before you post, ask: "If stranger see this photo metadata, wetin e go learn about me?" If answer na plenty, REMOVE am first!</p>
 <button style="background:#ff00aa;color:#fff;" onclick="askExif()">🤖 Ask ROXY AI - Explain EXIF</button>
 <div id="exifAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
@@ -272,7 +283,7 @@ Lens: 5.8 mm<br>
 <div class="chat" id="chat"></div>
 <div class="inputBox">
 <button class="micBtn" onclick="startMic()">🎤</button>
-<input id="inp" placeholder="Ask ROXY: exif, gps, rooting, android..." onkeypress="if(event.key==='Enter')send()">
+<input id="inp" placeholder="Ask ROXY: exif, gps, remove exif..." onkeypress="if(event.key==='Enter')send()">
 <button class="sendBtn" onclick="send()">➤</button>
 </div>
 </div>
@@ -347,11 +358,11 @@ window.onload=function(){updateHistCount();updateCmdCount();if(myName){showChat(
 function doLogin(){let n=document.getElementById('nameInput').value.trim();let p=document.getElementById('pinInput').value.trim();if(!n){alert('Type your name first!');return;}if(!p||p.length<4){alert('Create 4-digit PIN!');return;}if(savedPin && savedPin!==p){alert('Wrong PIN!');return;}myName=n;localStorage.setItem('roxy_name',n);localStorage.setItem('roxy_pin',p);showChat(false);}
 function resetPin(){if(!confirm('Reset PIN?'))return;localStorage.removeItem('roxy_pin');localStorage.removeItem('roxy_name');location.reload();}
 function doLogout(){localStorage.removeItem('roxy_name');localStorage.removeItem('roxy_pin');location.reload();}
-function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');document.getElementById('statusText').innerText='● Online - Welcome '+myName;chat.innerHTML='';addMsg(isBack?`Welcome back, ${myName}! Tap 📍 EXIF Privacy to check YOUR OWN photo!`:`Hi ${myName}! Na me be ROXY v6.6!`,'roxy');}
+function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');document.getElementById('statusText').innerText='● Online - Welcome '+myName;chat.innerHTML='';addMsg(isBack?`Welcome back, ${myName}! Tap 📍 EXIF Privacy - now with Date + Remove Guide!`:`Hi ${myName}! Na me be ROXY v6.7!`,'roxy');}
 function toggleVoice(){voiceOn=!voiceOn;let b=document.getElementById('voiceBtn');b.innerText=voiceOn?'🔊 Voice: ON':'🔇 Voice: OFF';b.className=voiceOn?'':'off';}
 function cleanForSpeech(t){return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
 function speak(text){if(!voiceOn)return;if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(cleanForSpeech(text));window.speechSynthesis.speak(u);}
-function testVoice(){speak(`Hi ${myName}! I sabi EXIF Privacy now.`);}
+function testVoice(){speak(`Hi ${myName}! I sabi EXIF Date and Remove Guide now.`);}
 function startMic(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){alert("Browser no support mic. Type instead!");return;}let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=new Rec();rec.lang='en-US';rec.onresult=(e)=>{inp.value=e.results[0][0].transcript;send();};rec.start();}
 function quickAsk(t){inp.value=t;send();}
 function hideAll(){['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
@@ -371,37 +382,50 @@ function toggleSubnet(){let b=document.getElementById('subnetBox');let w=b.class
 function toggleAndroid(){let b=document.getElementById('androidBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderAndroid();}}
 function toggleRoot(){let b=document.getElementById('rootBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderRoot();}}
 function toggleExif(){let b=document.getElementById('exifBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleRemoveGuide(){let g=document.getElementById('removeGuide');g.classList.toggle('hidden');}
 function askDDoS(){document.getElementById('ddosAI').innerHTML="🤖 Layer 3/4 na ROAD, Layer 7 na SHOP. Defend!";speak("Layer 3 and 4 na road!");}
 function askWin(){document.getElementById('winAI').innerHTML="🤖 Windows+L Lock, Windows+E Files!";speak("Windows L to lock!");}
 function askCyber(){document.getElementById('cyberAI').innerHTML="🤖 Scan -> Test -> Mobile -> Report!";speak("Scan Test Mobile Report!");}
 function askSubnet(){document.getElementById('subnetAI').innerHTML="🤖 /24 = 254, minus 2!";speak("Subnetting na to cut network!");}
 function askAndroid(){document.getElementById('androidAI').innerHTML="🤖 bootloader = gate man, system = house, data = your room!";speak("Bootloader na gate man!");}
 function askRoot(){document.getElementById('rootAI').innerHTML="🤖 GOOD = Official unlock + Lab + Locked + S-ON. BAD = Unknown binary + adbd stay root + S-OFF. SOC: Isolate, save logs!";speak("Good na official unlock. Bad na adbd stay root!");}
-function askExif(){document.getElementById('exifAI').innerHTML="🤖 <b>EXIF:</b> Hidden label inside photo. E fit contain camera model, date, time, and if Location ON, GPS place. GOOD: Check YOUR OWN photo, turn OFF location for camera, remove EXIF before posting. BAD: Post original photo with GPS, stranger go know your house. SOC rule: Never use another person photo to find them. Protect, no track!";speak("EXIF na hidden label inside photo. Check your own photo, turn off location!");}
+function askExif(){document.getElementById('exifAI').innerHTML="🤖 <b>EXIF:</b> Hidden label inside photo: camera, date, time, and if Location ON, GPS. GOOD: Check YOUR OWN photo, turn OFF location, remove EXIF before posting. BAD: Post original with GPS. Never use another person photo to find them. Protect, no track! Tap How To Remove EXIF for iPhone + Android steps!";speak("EXIF na hidden label. Check your own photo, turn off location, remove before posting!");}
 function checkExifFile(){
   let file=document.getElementById('exifFile').files[0];
   if(!file){return;}
   let reader=new FileReader();
   reader.onload=function(e){
-    let arr=new Uint8Array(e.target.result);
+    let bytes=new Uint8Array(e.target.result);
     let text="";
-    for(let i=0;i<Math.min(arr.length,200000);i++){ text+=String.fromCharCode(arr[i]); }
+    for(let i=0;i<bytes.length;i++){ let c=bytes[i]; if(c>=32 && c<=126 || c==0) text+=String.fromCharCode(c); else text+=" "; }
     let hasExif = text.includes("Exif");
-    let hasGPS = text.includes("GPS") || text.includes("GPSInfo");
-    let hasDate = text.includes("DateTime") || text.includes("200") ;
-    let hasMake = text.includes("Canon") || text.includes("Samsung") || text.includes("Apple") || text.includes("Xiaomi") || text.includes("TECNO") || text.includes("Infinix");
+    let hasGPS = text.includes("GPS");
+    // NEW 1: Find Date like 2024:11:28 15:12:30 or 2009:09:26
+    let dateMatch = text.match(/(20\d\d|19\d\d)[:\-](0[1-9]|1[0-2])[:\-](0[1-9]|[12]\d|3[01])[ ]\d{2}[:]\d{2}[:]\d{2}/) || text.match(/(20\d\d|19\d\d)[:\-](0[1-9]|1[0-2])[:\-](0[1-9]|[12]\d|3[01])/);
+    let dateStr = dateMatch ? dateMatch[0].replace(/:/g,"-").replace(" ", " at ") : null;
+    // NEW 1b: Find Camera - look for common brands near each other
+    let brands=["Canon","Apple","Samsung","Xiaomi","TECNO","Infinix","Sony","Nikon","HUAWEI","Google","OPPO","vivo","Realme","OnePlus"];
+    let foundBrand="Not detected";
+    for(let b of brands){ if(text.includes(b)){ foundBrand=b; break; } }
+    // Try to find model after brand - take 30 chars after brand
+    let modelStr = "Not detected";
+    if(foundBrand!=="Not detected"){
+      let idx=text.indexOf(foundBrand);
+      let snippet=text.substring(idx, idx+50).replace(/\s+/g," ").trim();
+      // Clean snippet to only readable part
+      modelStr = snippet.substring(0,40);
+    }
     let risk = hasGPS ? "🔴 HIGH RISK" : hasExif ? "🟡 MEDIUM - Has Hidden Data" : "🟢 LOW - No EXIF Found";
     let msg = `<b>File:</b> ${file.name} (${Math.round(file.size/1024)} KB)<br><b>Result:</b> ${risk}<br>`;
     msg += hasExif ? `✅ EXIF Found - Photo get hidden label<br>` : `✅ No EXIF Found - Good, photo clean<br>`;
-    msg += hasGPS ? `🚨 GPS Tag Found - This photo MIGHT contain location! DO NOT POST original! Remove EXIF first!<br>` : `✅ No GPS Tag Found - No location tag detected<br>`;
-    msg += `📷 Camera info tag: ${hasMake ? "Maybe Yes" : "Not detected"}<br>`;
-    msg += `📅 Date tag: ${hasDate ? "Maybe Yes" : "Not detected"}<br><br>`;
-    msg += `<b>What to do:</b> If HIGH / MEDIUM, turn OFF Location for Camera, take screenshot of photo and post the screenshot instead, or use EXIF remover before posting. This check NO upload your photo, NO show your location to anybody. Only YOU see this result.`;
-    // IMPORTANT: We deliberately DO NOT extract or display exact GPS coordinates.
+    msg += hasGPS ? `🚨 GPS Tag Found - This photo MIGHT contain location! DO NOT POST original! Use Remove Guide below!<br>` : `✅ No GPS Tag Found - No location tag detected<br>`;
+    msg += `📅 <b>Date Found:</b> ${dateStr ? dateStr + " (from photo)" : "Not found in this photo - e fit don already clean"}<br>`;
+    msg += `📷 <b>Camera Found:</b> ${foundBrand==="Not detected" ? "Not detected - e fit don already clean or screenshot" : foundBrand + " - " + modelStr}<br><br>`;
+    msg += `<b>What to do:</b> If HIGH / MEDIUM, tap <b>HOW TO REMOVE EXIF</b> below for iPhone + Android steps, or take screenshot and post screenshot instead. This check NO upload your photo, NO show exact GPS coordinates to anybody. Only YOU see this.`;
     document.getElementById('exifResult').innerHTML=msg;
-    speak(hasGPS ? "Warning! This photo might contain location. Do not post original!" : "Good! No GPS tag found in this photo.");
+    speak(hasGPS ? "Warning! This photo might contain location. Do not post original!" : dateStr ? "Found date "+dateStr : "Good! No GPS tag found.");
   };
-  reader.readAsArrayBuffer(file.slice(0,500000));
+  reader.readAsArrayBuffer(file.slice(0,600000));
 }
 function calcSubnet(){let ip=document.getElementById('subIP').value.trim();let cidr=parseInt(document.getElementById('subCIDR').value);if(!ip||isNaN(cidr)){alert('Type IP + CIDR');return;}let parts=ip.split('.').map(Number);let ipNum=((parts[0]<<24)>>>0)+(parts[1]<<16)+(parts[2]<<8)+parts[3];let mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;let net=(ipNum&mask)>>>0;let broad=(net|(~mask>>>0))>>>0;function toIP(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}let total=Math.pow(2,32-cidr);let usable=cidr>=31?total:total-2;document.getElementById('subResult').innerHTML=`<b>Mask:</b> ${toIP(mask)}<br><b>Network:</b> ${toIP(net)}<br><b>Broadcast:</b> ${toIP(broad)}<br><b>Usable:</b> ${usable}`;}
 function toggleShare(){let b=document.getElementById('shareBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');document.getElementById('shareLink').value=window.location.href;}}
@@ -431,7 +455,7 @@ function addMsg(text,who){let d=document.createElement('div');d.className='msg '
 function send(){let t=inp.value.trim();if(!t)return;addMsg(t,'me');inp.value='';setTimeout(()=>{let ans=getReply(t);addMsg(ans,'roxy');speak(ans);},500);}
 function getReply(text){
   let t=text.toLowerCase();
-  if(t.includes('exif')||t.includes('gps')||t.includes('location')||t.includes('metadata'))return `<b>📍 EXIF Privacy!</b><br>EXIF na hidden label inside photo: camera model, date, time, and if Location ON, GPS place. GOOD: Check YOUR OWN photo, turn OFF location for camera, remove EXIF before posting. BAD: Post original with GPS, stranger go know your house. NEVER use another person photo to find them. Protect, no track! Tap 📍 EXIF Privacy!`;
+  if(t.includes('exif')||t.includes('gps')||t.includes('location')||t.includes('metadata')||t.includes('remove'))return `<b>📍 EXIF v2!</b><br>Now e show Date + Camera if e find am! And new button 🧹 HOW TO REMOVE EXIF - iPhone + Android steps inside! Tap 📍 EXIF Privacy, check your photo, then tap Remove Guide!`;
   if(t.includes('good')||t.includes('bad')||t.includes('root'))return `<b>🔓 SOC Good vs Bad!</b><br>GOOD: Official unlock + Lab + Locked + S-ON. BAD: Unknown binary + adbd stay root + S-OFF. SOC: Isolate, save logs! Tap 🔓 Rooting SOC!`;
   if(t.includes('android')||t.includes('partition'))return `<b>📱 Android!</b><br>bootloader=gate man, system=/system, data=/data photos. Tap 📱 Android!`;
   if(t.includes('subnet')||t.includes('cidr'))return `<b>🌐 Subnetting!</b><br>/24=254, /25=126. Minus 2! Tap 🌐 Subnetting!`;
@@ -445,10 +469,10 @@ function getReply(text){
   if(t.includes('wireshark'))return `<b>🦈 WIRESHARK</b><br>Filters: http, dns`;
   if(t.includes('nmap'))return `<b>Nmap</b><br>-sS, -sT, -O, -sV`;
   if(t.includes('linux'))return `<b>Linux</b><br>Tap 🐧 Linux!`;
-  if(t==="hi"||t==="hello")return `Hi ${myName}! Ask me: 'exif gps', 'rooting good bad', 'android', 'subnetting'!`;
+  if(t==="hi"||t==="hello")return `Hi ${myName}! Ask me: 'exif remove', 'rooting good bad', 'android', 'subnetting'!`;
   if(t.includes('thank'))return `You are welcome, ${myName}!`;
   if(t.includes('bye'))return `Good night, ${myName}!`;
-  return `Interesting! Ask me: 'exif gps', 'rooting good bad', 'android', 'subnetting'!`;
+  return `Interesting! Ask me: 'exif remove', 'rooting good bad', 'android', 'subnetting'!`;
 }
 </script>
 </body>
