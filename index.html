@@ -3,1383 +3,632 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v6.8 FULL - Email + WiFi Safety</title>
+<title>ROXY v6.9 - Clean English Edition</title>
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0
-}
-body{
-  background:#0a0a0a;
-  color:#fff;
-  font-family:Arial;
-  height:100vh;
-  display:flex;
-  flex-direction:column
-}
-.header{
-  background:#111;
-  padding:15px;
-  text-align:center;
-  border-bottom:1px solid #222
-}
-.header h1{
-  color:#00ff88;
-  font-size:22px
-}
-.header h1 span{
-  color:#ff0055
-}
-.header p{
-  font-size:12px;
-  color:#888
-}
-.status{
-  color:#00ff88;
-  font-size:12px
-}
-.login{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:25px;
-  gap:14px;
-  text-align:center
-}
-.login h2{
-  color:#00ff88;
-  font-size:28px
-}
-.login p{
-  color:#aaa;
-  font-size:14px
-}
-.login input{
-  width:100%;
-  max-width:320px;
-  padding:14px;
-  background:#111;
-  color:#fff;
-  border:1px solid #333;
-  border-radius:12px;
-  outline:none;
-  font-size:16px
-}
-.login button{
-  width:100%;
-  max-width:320px;
-  padding:14px;
-  background:#00ff88;
-  color:#000;
-  border:none;
-  border-radius:12px;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer
-}
-.resetBtn{
-  background:#222!important;
-  color:#ffaaaa!important;
-  border:1px solid #555!important;
-  font-size:13px!important;
-  padding:10px!important
-}
-.voiceBar{
-  display:flex;
-  gap:6px;
-  justify-content:center;
-  padding:8px;
-  background:#111;
-  flex-wrap:wrap
-}
-.voiceBar button{
-  background:#00ff88;
-  color:#000;
-  border:none;
-  padding:8px 11px;
-  border-radius:20px;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:12px
-}
-.voiceBar button.off{
-  background:#333;
-  color:#fff
-}
-.chat{
-  flex:1;
-  overflow-y:auto;
-  padding:15px;
-  display:flex;
-  flex-direction:column;
-  gap:10px
-}
-.msg{
-  max-width:88%;
-  padding:12px 14px;
-  border-radius:15px;
-  font-size:15px;
-  line-height:1.45
-}
-.me{
-  background:#00ff88;
-  color:#000;
-  align-self:flex-end;
-  border-bottom-right-radius:5px
-}
-.roxy{
-  background:#1a1a1a;
-  border:1px solid #333;
-  align-self:flex-start;
-  border-bottom-left-radius:5px
-}
-.roxy b{
-  color:#00ff88
-}
-.time{
-  font-size:10px;
-  color:#888;
-  display:block;
-  margin-top:4px
-}
-.inputBox{
-  display:flex;
-  gap:8px;
-  padding:12px;
-  background:#111;
-  border-top:1px solid #222
-}
-.inputBox input{
-  flex:1;
-  padding:13px;
-  background:#000;
-  color:#fff;
-  border:1px solid #333;
-  border-radius:25px;
-  outline:none
-}
-.sendBtn{
-  background:#00ff88;
-  color:#000;
-  border:none;
-  padding:0 18px;
-  border-radius:25px;
-  font-weight:bold;
-  font-size:18px;
-  cursor:pointer
-}
-.micBtn{
-  background:#ff0055;
-  color:#fff;
-  border:none;
-  padding:0 15px;
-  border-radius:25px;
-  font-size:18px;
-  cursor:pointer
-}
-.quick{
-  display:flex;
-  gap:6px;
-  padding:8px 12px;
-  background:#111;
-  overflow-x:auto
-}
-.quick button{
-  background:#1a1a1a;
-  color:#fff;
-  border:1px solid #333;
-  padding:8px 12px;
-  border-radius:20px;
-  white-space:nowrap;
-  cursor:pointer;
-  font-size:12px
-}
-.hidden{
-  display:none!important
-}
-.logout{
-  background:#ff0055!important;
-  color:#fff!important
-}
-.scamBox{
-  background:#1a1a1a;
-  border:1px solid #ffaa00;
-  border-radius:15px;
-  padding:12px;
-  margin:0 12px 8px
-}
-.scamBox h3{
-  color:#ffaa00;
-  font-size:15px;
-  margin-bottom:6px
-}
-.scamBox textarea,
-.scamBox input{
-  width:100%;
-  background:#000;
-  color:#fff;
-  border:1px solid #333;
-  border-radius:10px;
-  padding:10px;
-  min-height:40px;
-  outline:none;
-  font-family:Arial;
-  font-size:14px;
-  margin-top:6px
-}
-.scamBox button{
-  background:#ffaa00;
-  color:#000;
-  border:none;
-  padding:10px;
-  border-radius:10px;
-  font-weight:bold;
-  width:100%;
-  margin-top:8px;
-  cursor:pointer
-}
-.histItem{
-  background:#000;
-  border:1px solid #333;
-  border-radius:10px;
-  padding:10px;
-  margin-top:8px;
-  font-size:13px;
-  line-height:1.4
-}
-.clearBtn{
-  background:#ff0055!important;
-  color:#fff!important;
-  margin-top:8px
-}
-.cmdCard{
-  background:#000;
-  border:1px solid #333;
-  border-radius:10px;
-  padding:10px;
-  margin-top:8px;
-  font-size:13px;
-  line-height:1.4
-}
-.cmdCard code{
-  background:#111;
-  color:#00ff88;
-  padding:6px 8px;
-  border-radius:6px;
-  display:block;
-  margin:6px 0;
-  word-break:break-all;
-  font-size:13px
-}
-.toolCard{
-  background:#000;
-  border:1px solid #333;
-  border-radius:12px;
-  padding:12px;
-  margin-top:10px;
-  font-size:13px;
-  line-height:1.5
-}
-.toolCard code{
-  background:#111;
-  color:#00ff88;
-  padding:4px 6px;
-  border-radius:5px;
-  display:block;
-  margin:4px 0;
-  word-break:break-all
-}
-.quizOpt{
-  background:#000;
-  color:#fff;
-  border:1px solid #333;
-  padding:10px;
-  border-radius:10px;
-  width:100%;
-  text-align:left;
-  margin-top:6px;
-  cursor:pointer;
-  font-size:14px
-}
-table{
-  width:100%;
-  border-collapse:collapse;
-  font-size:12px;
-  margin-top:8px
-}
-th,td{
-  border:1px solid #333;
-  padding:6px;
-  text-align:center
-}
-th{
-  background:#222;
-  color:#00ff88
-}
-.good{
-  color:#00ff88
-}
-.bad{
-  color:#ff5555
-}
-.stepBox{
-  background:#000;
-  border:1px solid #333;
-  border-radius:12px;
-  padding:12px;
-  margin-top:10px;
-  font-size:13px;
-  line-height:1.7
-}
-.checkItem{
-  background:#000;
-  border:1px solid #333;
-  border-radius:10px;
-  padding:10px;
-  margin-top:8px;
-  font-size:13px;
-  line-height:1.5;
-  display:flex;
-  gap:10px;
-  align-items:flex-start
-}
-.checkItem input{
-  width:20px!important;
-  height:20px;
-  min-height:20px!important;
-  accent-color:#00ff88
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#fff;font-family:Arial;height:100vh;display:flex;flex-direction:column}
+.header{background:#111;padding:15px;text-align:center;border-bottom:1px solid #222}
+.header h1{color:#00ff88;font-size:22px}
+.header h1 span{color:#ff0055}
+.header p{font-size:12px;color:#888}
+.status{color:#00ff88;font-size:12px}
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;gap:14px;text-align:center}
+.login h2{color:#00ff88;font-size:28px}
+.login p{color:#aaa;font-size:14px}
+.login input{width:100%;max-width:320px;padding:14px;background:#111;color:#fff;border:1px solid #333;border-radius:12px;outline:none;font-size:16px}
+.login button{width:100%;max-width:320px;padding:14px;background:#00ff88;color:#000;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+.resetBtn{background:#222!important;color:#ffaaaa!important;border:1px solid #555!important;font-size:13px!important;padding:10px!important}
+.voiceBar{display:flex;gap:6px;justify-content:center;padding:8px;background:#111;flex-wrap:wrap}
+.voiceBar button{background:#00ff88;color:#000;border:none;padding:8px 11px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px}
+.voiceBar button.off{background:#333;color:#fff}
+.chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:12px 14px;border-radius:15px;font-size:15px;line-height:1.45}
+.me{background:#00ff88;color:#000;align-self:flex-end;border-bottom-right-radius:5px}
+.roxy{background:#1a1a1a;border:1px solid #333;align-self:flex-start;border-bottom-left-radius:5px}
+.roxy b{color:#00ff88}
+.time{font-size:10px;color:#888;display:block;margin-top:4px}
+.inputBox{display:flex;gap:8px;padding:12px;background:#111;border-top:1px solid #222}
+.inputBox input{flex:1;padding:13px;background:#000;color:#fff;border:1px solid #333;border-radius:25px;outline:none}
+.sendBtn{background:#00ff88;color:#000;border:none;padding:0 18px;border-radius:25px;font-weight:bold;font-size:18px;cursor:pointer}
+.micBtn{background:#ff0055;color:#fff;border:none;padding:0 15px;border-radius:25px;font-size:18px;cursor:pointer}
+.quick{display:flex;gap:6px;padding:8px 12px;background:#111;overflow-x:auto}
+.quick button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:8px 12px;border-radius:20px;white-space:nowrap;cursor:pointer;font-size:12px}
+.hidden{display:none!important}
+.logout{background:#ff0055!important;color:#fff!important}
+.scamBox{background:#1a1a1a;border:1px solid #ffaa00;border-radius:15px;padding:12px;margin:0 12px 8px}
+.scamBox h3{color:#ffaa00;font-size:15px;margin-bottom:6px}
+.scamBox textarea,.scamBox input{width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;min-height:40px;outline:none;font-family:Arial;font-size:14px;margin-top:6px}
+.scamBox button{background:#ffaa00;color:#000;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer}
+.histItem{background:#000;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.4}
+.clearBtn{background:#ff0055!important;color:#fff!important;margin-top:8px}
+.cmdCard{background:#000;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.4}
+.cmdCard code{background:#111;color:#00ff88;padding:6px 8px;border-radius:6px;display:block;margin:6px 0;word-break:break-all;font-size:13px}
+.toolCard{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.5}
+.toolCard code{background:#111;color:#00ff88;padding:4px 6px;border-radius:5px;display:block;margin:4px 0;word-break:break-all}
+.quizOpt{background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:10px;width:100%;text-align:left;margin-top:6px;cursor:pointer;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{border:1px solid #333;padding:6px;text-align:center}
+th{background:#222;color:#00ff88}
+.good{color:#00ff88}
+.bad{color:#ff5555}
+.stepBox{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7}
+.checkItem{background:#000;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.checkItem input{width:20px!important;height:20px;min-height:20px!important;accent-color:#00ff88}
 </style>
 </head>
 <body>
 <div class="header">
-<h1>ROXY <span>CHAT v6.8 FULL</span> 🦈🛡️🐍🧰🌐📱🔓📍📧📶</h1>
-<p>Linux + Nmap + Wireshark + Python + Quiz + Phishing + Career + Attacks + Windows + Cyber Tools + Subnetting + Android + Rooting SOC + EXIF + Email + WiFi | By Roland 🇳🇬</p>
-<p class="status" id="statusText">● Online</p>
+<h1>ROXY <span>CHAT v6.9</span> - Clean English Edition</h1>
+<p>Linux + Nmap + Wireshark + Python + Quiz + Phishing + Career + Attacks + Windows + Cyber Tools + Subnetting + Android + Rooting SOC + EXIF + Email + WiFi | By Roland, Nigeria</p>
+<p class="status" id="statusText">Online</p>
 </div>
 
 <div class="login" id="loginScreen">
-<h2>Welcome to ROXY 🐩</h2>
+<h2>Welcome to ROXY</h2>
 <p>Type your name to enter.</p>
-<input id="nameInput" placeholder="Your name e.g. Roland" maxlength="20">
-<input id="pinInput" placeholder="Create 4-digit PIN e.g. 1234" maxlength="4" inputmode="numeric">
-<button onclick="doLogin()">Enter Chat →</button>
-<button class="resetBtn" onclick="resetPin()">🔓 Forgot PIN? Tap to Reset</button>
-<p style="font-size:11px;">⚠️ No use your real bank / Instagram password. Use simple PIN only!</p>
+<input id="nameInput" placeholder="Your name, for example Roland" maxlength="20">
+<input id="pinInput" placeholder="Create a 4-digit PIN, for example 1234" maxlength="4" inputmode="numeric">
+<button onclick="doLogin()">Enter Chat</button>
+<button class="resetBtn" onclick="resetPin()">Forgot PIN? Tap to Reset</button>
+<p style="font-size:11px;">Do not use your real bank or Instagram password. Use a simple PIN only.</p>
 </div>
 
 <div id="chatScreen" class="hidden" style="display:flex;flex-direction:column;flex:1;">
 <div class="voiceBar">
-<button id="voiceBtn" onclick="toggleVoice()">🔊 Voice: ON</button>
-<button onclick="testVoice()">▶️ Test</button>
-<button style="background:#ffaa00;color:#000;" onclick="toggleScam()">🛡️ Scam</button>
-<button style="background:#00aaff;color:#fff;" onclick="toggleHistory()">📜 History (<span id="histCount">0</span>)</button>
-<button style="background:#aa00ff;color:#fff;" onclick="toggleCmd()">📟 Commands (<span id="cmdCount">0</span>)</button>
-<button style="background:#ff0055;color:#fff;" onclick="toggleLinux()">🐧 Linux Fix</button>
-<button style="background:#00ffff;color:#000;" onclick="toggleShark()">🦈 Wireshark</button>
-<button style="background:#ffdd00;color:#000;" onclick="togglePy()">🐍 Python</button>
-<button style="background:#00ff00;color:#000;" onclick="toggleQuiz()">🎮 Quiz</button>
-<button style="background:#ff6600;color:#fff;" onclick="togglePhish()">🌐 Phishing</button>
-<button style="background:#ff00aa;color:#fff;" onclick="toggleCareer()">🧰 Career Tools</button>
-<button style="background:#dc2626;color:#fff;" onclick="toggleDDoS()">🛡️ Attacks By Layer</button>
-<button style="background:#2563eb;color:#fff;" onclick="toggleWin()">⌨️ Windows Shortcuts</button>
-<button style="background:#ff0055;color:#fff;" onclick="toggleCyber()">🧰 Cyber Tools</button>
-<button style="background:#00ff88;color:#000;" onclick="toggleSubnet()">🌐 Subnetting</button>
-<button style="background:#3ddc84;color:#000;" onclick="toggleAndroid()">📱 Android Partitions</button>
-<button style="background:#ffaa00;color:#000;" onclick="toggleRoot()">🔓 Rooting SOC</button>
-<button style="background:#ff00aa;color:#fff;" onclick="toggleExif()">📍 EXIF Privacy</button>
-<button style="background:#2563eb;color:#fff;" onclick="toggleEmail()">📧 Email Checker</button>
-<button style="background:#00ffff;color:#000;" onclick="toggleWifi()">📶 WiFi Safety</button>
-<button style="background:#00ff88;color:#000;" onclick="toggleShare()">🔗 Share</button>
+<button id="voiceBtn" onclick="toggleVoice()">Voice: ON</button>
+<button onclick="testVoice()">Test Voice</button>
+<button style="background:#ffaa00;color:#000;" onclick="toggleScam()">Scam Checker</button>
+<button style="background:#00aaff;color:#fff;" onclick="toggleHistory()">History (<span id="histCount">0</span>)</button>
+<button style="background:#aa00ff;color:#fff;" onclick="toggleCmd()">Commands (<span id="cmdCount">0</span>)</button>
+<button style="background:#ff0055;color:#fff;" onclick="toggleLinux()">Linux Fix</button>
+<button style="background:#00ffff;color:#000;" onclick="toggleShark()">Wireshark</button>
+<button style="background:#ffdd00;color:#000;" onclick="togglePy()">Python</button>
+<button style="background:#00ff00;color:#000;" onclick="toggleQuiz()">Quiz</button>
+<button style="background:#ff6600;color:#fff;" onclick="togglePhish()">Phishing Link</button>
+<button style="background:#ff00aa;color:#fff;" onclick="toggleCareer()">Career Tools</button>
+<button style="background:#dc2626;color:#fff;" onclick="toggleDDoS()">Attacks By Layer</button>
+<button style="background:#2563eb;color:#fff;" onclick="toggleWin()">Windows Shortcuts</button>
+<button style="background:#ff0055;color:#fff;" onclick="toggleCyber()">Cyber Tools</button>
+<button style="background:#00ff88;color:#000;" onclick="toggleSubnet()">Subnetting</button>
+<button style="background:#3ddc84;color:#000;" onclick="toggleAndroid()">Android Partitions</button>
+<button style="background:#ffaa00;color:#000;" onclick="toggleRoot()">Rooting SOC</button>
+<button style="background:#ff00aa;color:#fff;" onclick="toggleExif()">EXIF Privacy</button>
+<button style="background:#2563eb;color:#fff;" onclick="toggleEmail()">Email Checker</button>
+<button style="background:#00ffff;color:#000;" onclick="toggleWifi()">WiFi Safety</button>
+<button style="background:#00ff88;color:#000;" onclick="toggleShare()">Share</button>
 <button class="logout" onclick="doLogout()">Logout</button>
 </div>
 
 <div id="scamBox" class="scamBox hidden">
-<h3>🛡️ ROXY Scam Checker</h3>
-<textarea id="scamInput" placeholder="Paste here e.g. Dear customer, your account will be blocked..."></textarea>
-<button onclick="checkScam()">🔍 CHECK NOW</button>
+<h3>ROXY Scam Checker</h3>
+<textarea id="scamInput" placeholder="Paste a message here, for example: Dear customer, your account will be blocked..."></textarea>
+<button onclick="checkScam()">CHECK NOW</button>
 <div id="scamResult"></div>
 </div>
 
 <div id="histBox" class="scamBox hidden" style="border-color:#00aaff;">
-<h3 style="color:#00aaff;">📜 Scam History</h3>
+<h3 style="color:#00aaff;">Scam History</h3>
 <div id="histList"></div>
-<button class="clearBtn" onclick="clearHistory()">🗑️ Clear All History</button>
+<button class="clearBtn" onclick="clearHistory()">Clear All History</button>
 </div>
 
 <div id="cmdBox" class="scamBox hidden" style="border-color:#aa00ff;">
-<h3 style="color:#c26bff;">📟 ROXY Command Vault</h3>
-<input id="cmdSearch" placeholder="🔍 Search command..." oninput="renderCmds()">
+<h3 style="color:#c26bff;">ROXY Command Vault</h3>
+<input id="cmdSearch" placeholder="Search for a command..." oninput="renderCmds()">
 <div id="cmdList"></div>
-<h3 style="color:#c26bff;margin-top:12px;">➕ Save My Own Command</h3>
-<input id="newCmdTitle" placeholder="Title e.g. Scan my home WiFi">
-<input id="newCmdText" placeholder="Command e.g. nmap -sn 192.168.1.0/24">
-<input id="newCmdDesc" placeholder="What e dey do?">
-<button style="background:#aa00ff;color:#fff;" onclick="saveMyCmd()">💾 SAVE COMMAND</button>
+<h3 style="color:#c26bff;margin-top:12px;">Save My Own Command</h3>
+<input id="newCmdTitle" placeholder="Title, for example: Scan my home WiFi">
+<input id="newCmdText" placeholder="Command, for example: nmap -sn 192.168.1.0/24">
+<input id="newCmdDesc" placeholder="What does it do?">
+<button style="background:#aa00ff;color:#fff;" onclick="saveMyCmd()">SAVE COMMAND</button>
 </div>
 
 <div id="linuxBox" class="scamBox hidden" style="border-color:#ff0055;">
-<h3 style="color:#ffaaaa;">🐧 TOP 10 Linux Troubleshooting - FULL</h3>
-<input id="linuxSearch" placeholder="🔍 Search e.g. disk full, cpu, ssh, port..." oninput="renderLinux()">
+<h3 style="color:#ffaaaa;">TOP 10 Linux Troubleshooting</h3>
+<input id="linuxSearch" placeholder="Search, for example: disk full, cpu, ssh, port..." oninput="renderLinux()">
 <div id="linuxList"></div>
 </div>
 
 <div id="sharkBox" class="scamBox hidden" style="border-color:#00ffff;">
-<h3 style="color:#aaffff;">🦈 WIRESHARK LAB - FULL</h3>
-<input id="sharkSearch" placeholder="🔍 Search e.g. dns, http..." oninput="renderShark()">
+<h3 style="color:#aaffff;">WIRESHARK LAB</h3>
+<input id="sharkSearch" placeholder="Search, for example: dns, http..." oninput="renderShark()">
 <div id="sharkList"></div>
 </div>
 
 <div id="pyBox" class="scamBox hidden" style="border-color:#ffdd00;">
-<h3 style="color:#ffee88;">🐍 PYTHON FOR SOC - FULL</h3>
-<input id="pySearch" placeholder="🔍 Search e.g. print, if, loop..." oninput="renderPy()">
+<h3 style="color:#ffee88;">PYTHON FOR SOC</h3>
+<input id="pySearch" placeholder="Search, for example: print, if, loop..." oninput="renderPy()">
 <div id="pyList"></div>
 </div>
 
 <div id="quizBox" class="scamBox hidden" style="border-color:#00ff00;">
-<h3 style="color:#aaffaa;">🎮 ROXY SOC QUIZ</h3>
+<h3 style="color:#aaffaa;">ROXY SOC QUIZ</h3>
 <div id="quizArea"></div>
-<button style="background:#00ff00;color:#000;" onclick="startQuiz()">▶️ START QUIZ</button>
+<button style="background:#00ff00;color:#000;" onclick="startQuiz()">START QUIZ</button>
 </div>
 
 <div id="phishBox" class="scamBox hidden" style="border-color:#ff6600;">
-<h3 style="color:#ffaa88;">🌐 PHISHING LINK CHECKER</h3>
-<input id="phishInput" placeholder="Paste link e.g. https://gtb-login-verify.xyz">
-<button style="background:#ff6600;color:#fff;" onclick="checkPhish()">🔍 CHECK LINK NOW</button>
+<h3 style="color:#ffaa88;">PHISHING LINK CHECKER</h3>
+<input id="phishInput" placeholder="Paste a link, for example: https://gtb-login-verify.xyz">
+<button style="background:#ff6600;color:#fff;" onclick="checkPhish()">CHECK LINK NOW</button>
 <div id="phishResult"></div>
 </div>
 
 <div id="careerBox" class="scamBox hidden" style="border-color:#ff00aa;">
-<h3 style="color:#ff88cc;">🧰 CAREER TOOLS - FULL</h3>
-<input id="careerSearch" placeholder="🔍 Search e.g. nmap, python, aws..." oninput="renderCareer()">
+<h3 style="color:#ff88cc;">CAREER TOOLS</h3>
+<input id="careerSearch" placeholder="Search, for example: nmap, python, aws..." oninput="renderCareer()">
 <div id="careerList"></div>
 </div>
 
 <div id="ddosBox" class="scamBox hidden" style="border-color:#dc2626;">
-<h3 style="color:#ffaaaa;">🛡️ Attacks By Layer + IP - FULL</h3>
+<h3 style="color:#ffaaaa;">Attacks By Layer and IP Address</h3>
 <p style="font-size:13px;line-height:1.6;">
-<b>Layer 3/4:</b> Volumetric + Protocol - knock whole network.<br>
-<b>Layer 7:</b> Application - crash one app.<br>
-<b>IP:</b> House address e.g. 192.168.1.10<br>
-<b>Defend:</b> Firewall, rate-limit, Cloudflare.
+<b>Layer 3 and 4:</b> Volumetric and Protocol attacks. They attack the whole network.<br>
+<b>Layer 7:</b> Application attack. It attacks one app.<br>
+<b>IP Address:</b> A house address, for example 192.168.1.10<br>
+<b>How to defend:</b> Firewall, rate limit, Cloudflare.
 </p>
-<button style="background:#dc2626;color:#fff;" onclick="askDDoS()">🤖 Ask ROXY AI</button>
+<button style="background:#dc2626;color:#fff;" onclick="askDDoS()">Ask ROXY AI</button>
 <div id="ddosAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="winBox" class="scamBox hidden" style="border-color:#2563eb;">
-<h3 style="color:#aaccff;">⌨️ Windows Shortcuts - FULL</h3>
-<p style="font-size:13px;line-height:1.8;">
-Ctrl+C Copy, Ctrl+V Paste, Ctrl+Z Undo, Windows+L Lock, Windows+E Files, Windows+Shift+S Snip, Ctrl+Shift+T Reopen tab, Alt+Tab Switch, Alt+F4 Close
-</p>
-<button style="background:#2563eb;color:#fff;" onclick="askWin()">🤖 Ask ROXY AI</button>
+<h3 style="color:#aaccff;">Windows Shortcuts</h3>
+<p style="font-size:13px;line-height:1.8;">Ctrl + C = Copy, Ctrl + V = Paste, Ctrl + Z = Undo, Windows + L = Lock, Windows + E = Files, Windows + Shift + S = Screenshot, Ctrl + Shift + T = Reopen tab, Alt + Tab = Switch window, Alt + F4 = Close</p>
+<button style="background:#2563eb;color:#fff;" onclick="askWin()">Ask ROXY AI</button>
 <div id="winAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="cyberBox" class="scamBox hidden" style="border-color:#ff0055;">
-<h3 style="color:#ff88aa;">🧰 CYBER SECURITY TOOLS - 4 GROUPS FULL</h3>
-<input id="cyberSearch" placeholder="🔍 Search e.g. OpenVAS, Frida..." oninput="renderCyber()">
+<h3 style="color:#ff88aa;">CYBER SECURITY TOOLS - 4 Groups</h3>
+<input id="cyberSearch" placeholder="Search, for example: OpenVAS, Frida..." oninput="renderCyber()">
 <div id="cyberList"></div>
-<button style="background:#ff0055;color:#fff;" onclick="askCyber()">🤖 Ask ROXY AI</button>
+<button style="background:#ff0055;color:#fff;" onclick="askCyber()">Ask ROXY AI</button>
 <div id="cyberAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="subnetBox" class="scamBox hidden" style="border-color:#00ff88;">
-<h3 style="color:#aaffcc;">🌐 Subnetting Sheet - FULL</h3>
-<p style="font-size:13px;">/24 = 254, /25 = 126, /26 = 62, /27 = 30. Minus 2 for Network + Broadcast. Example: 192.168.1.0/24 Range 192.168.1.1-254 Broadcast 192.168.1.255</p>
-<input id="subIP" placeholder="IP e.g. 192.168.1.0" value="192.168.1.0">
-<input id="subCIDR" placeholder="CIDR e.g. 24" value="24" inputmode="numeric">
-<button style="background:#00ff88;color:#000;" onclick="calcSubnet()">🧮 CALCULATE</button>
+<h3 style="color:#aaffcc;">Subnetting Sheet</h3>
+<p style="font-size:13px;">/24 = 254 hosts, /25 = 126 hosts, /26 = 62 hosts, /27 = 30 hosts. Always minus 2 for Network Address and Broadcast Address. Example: 192.168.1.0/24, Range 192.168.1.1 to 192.168.1.254, Broadcast 192.168.1.255</p>
+<input id="subIP" placeholder="IP address, for example 192.168.1.0" value="192.168.1.0">
+<input id="subCIDR" placeholder="CIDR, for example 24" value="24" inputmode="numeric">
+<button style="background:#00ff88;color:#000;" onclick="calcSubnet()">CALCULATE</button>
 <div id="subResult" style="margin-top:10px;font-size:13px;"></div>
-<button style="background:#00ff88;color:#000;" onclick="askSubnet()">🤖 Ask ROXY AI</button>
+<button style="background:#00ff88;color:#000;" onclick="askSubnet()">Ask ROXY AI</button>
 <div id="subnetAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="androidBox" class="scamBox hidden" style="border-color:#3ddc84;">
-<h3 style="color:#aaffcc;">📱 Android Partition Layout - FULL</h3>
-<input id="androidSearch" placeholder="🔍 Search e.g. boot, system, cache..." oninput="renderAndroid()">
+<h3 style="color:#aaffcc;">Android Partition Layout</h3>
+<input id="androidSearch" placeholder="Search, for example: boot, system, cache..." oninput="renderAndroid()">
 <div id="androidList"></div>
-<button style="background:#3ddc84;color:#000;" onclick="askAndroid()">🤖 Ask ROXY AI</button>
+<button style="background:#3ddc84;color:#000;" onclick="askAndroid()">Ask ROXY AI</button>
 <div id="androidAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="rootBox" class="scamBox hidden" style="border-color:#ffaa00;">
-<h3 style="color:#ffcc88;">🔓 Rooting - SOC Good vs Bad - FULL</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ As SOC, your job na DETECT + PROTECT, no be to root people phone.</p>
-<h3 style="color:#00ff88;margin-top:10px;">✅ GOOD - Legit</h3>
-<p style="font-size:13px;">Official unlock + Lab + Locked + S-ON + adbd drop to shell + Patch fast</p>
-<h3 style="color:#ff5555;margin-top:10px;">🚨 BAD - Flag!</h3>
-<p style="font-size:13px;">Unknown binary in system + adbd stay root + Unlocked without ticket + S-OFF + Custom recovery without approval + Banking app fail</p>
-<input id="rootSearch" placeholder="🔍 Search e.g. locked, soft root, NAND..." oninput="renderRoot()">
+<h3 style="color:#ffcc88;">Rooting - SOC Good vs Bad</h3>
+<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">As a SOC analyst, your job is to DETECT and PROTECT. Your job is not to root another person's phone.</p>
+<h3 style="color:#00ff88;margin-top:10px;">GOOD - Legal and Safe</h3>
+<p style="font-size:13px;">Official unlock + Test Lab + Locked Bootloader + S-ON + adbd drops to normal shell + Install security patch quickly</p>
+<h3 style="color:#ff5555;margin-top:10px;">BAD - Danger, Report It</h3>
+<p style="font-size:13px;">Unknown file in system + adbd stays as root + Unlocked without permission + S-OFF + Custom recovery without approval + Banking app fails</p>
+<input id="rootSearch" placeholder="Search, for example: locked, soft root, NAND..." oninput="renderRoot()">
 <div id="rootList"></div>
-<button style="background:#ffaa00;color:#000;" onclick="askRoot()">🤖 Ask ROXY AI - Good vs Bad</button>
+<button style="background:#ffaa00;color:#000;" onclick="askRoot()">Ask ROXY AI - Good vs Bad</button>
 <div id="rootAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;">
-<h3 style="color:#ff88cc;">📍 GPS & EXIF Data From Images - PROTECT YOURSELF! - FULL v2</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ RULE: Only check YOUR OWN photo, with your own permission. NEVER use this to find where another person dey - that na stalking. SOC na defender!</p>
+<h3 style="color:#ff88cc;">GPS and EXIF Data From Images - Protect Yourself</h3>
+<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">RULE: Only check YOUR OWN photo, with your own permission. Never use this tool to find where another person is. That is stalking. A SOC analyst is a defender.</p>
 <p style="font-size:13px;line-height:1.6;margin-top:8px;">
-<b>What is EXIF?</b> Hidden label inside photo.<br><br>
-<b>Example:</b> Canon PowerShot A550 IS, 1/125 sec, f/2.6, ISO 80, Date 26 Sept 2009, Lens 5.8mm + GPS if Location ON!
+<b>What is EXIF?</b> It is hidden information inside a photo. The camera adds it automatically.<br><br>
+<b>Example:</b> Canon PowerShot A550 IS, 1/125 second, f/2.6, ISO 80, Date 26 September 2009, Lens 5.8mm. If Location is ON, the photo also has GPS location.
 </p>
-<h3 style="color:#ff88cc;margin-top:10px;">🔍 CHECK YOUR OWN PHOTO - Privacy Checker v2</h3>
-<p style="font-size:12px;color:#aaa;">Pick YOUR OWN photo. Runs 100% inside your browser. E NO upload your photo. E NO show exact GPS coordinates. E only show YES / NO + Date + Camera.</p>
+<h3 style="color:#ff88cc;margin-top:10px;">CHECK YOUR OWN PHOTO - Privacy Checker</h3>
+<p style="font-size:12px;color:#aaa;">Choose YOUR OWN photo. This checker runs 100% inside your browser. It does NOT upload your photo. It does NOT show your exact GPS location to anyone. It only shows YES or NO, plus Date and Camera if it finds them.</p>
 <input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()" style="background:#000;padding:10px;">
-<button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">📂 PICK MY OWN PHOTO TO CHECK</button>
+<button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">CHOOSE MY OWN PHOTO TO CHECK</button>
 <div id="exifResult" style="margin-top:10px;font-size:13px;line-height:1.6;"></div>
-<button style="background:#00ff88;color:#000;" onclick="toggleRemoveGuide()">🧹 HOW TO REMOVE EXIF - iPhone + Android - TAP TO OPEN</button>
+<button style="background:#00ff88;color:#000;" onclick="toggleRemoveGuide()">HOW TO REMOVE EXIF - iPhone and Android - TAP TO OPEN</button>
 <div id="removeGuide" class="hidden" style="margin-top:10px;">
 <div class="stepBox" style="border-color:#00ff88;">
-<h3 style="color:#aaffcc;">📱 iPhone - Remove EXIF</h3>
+<h3 style="color:#aaffcc;">iPhone - How to Remove EXIF</h3>
 <p>
-<b>Method 1 - Before you take photo (Best):</b><br>
-1. Go Settings > Privacy & Security > Location Services<br>
-2. Find Camera > Tap Never<br>
-3. Now new photos NO go get GPS!<br><br>
-<b>Method 2 - Remove from ONE photo:</b><br>
-1. Open Photos > Pick photo > Tap Share<br>
-2. Tap Options (top)<br>
+<b>Method 1 - Before you take a photo (Best):</b><br>
+1. Go to Settings, Privacy and Security, Location Services<br>
+2. Find Camera, tap Never<br>
+3. Now your new photos will NOT have GPS.<br><br>
+<b>Method 2 - Remove from one photo before sharing:</b><br>
+1. Open Photos, choose a photo, tap Share<br>
+2. Tap Options at the top<br>
 3. Turn OFF Location<br>
 4. Turn OFF All Photos Data<br>
-5. Tap Done > Share now - clean!<br><br>
-<b>Method 3 - Screenshot Trick:</b><br>
-1. Open photo full screen<br>
-2. Take Screenshot (Side button + Volume Up)<br>
-3. Post screenshot, no be original!
+5. Tap Done, then share. It is now clean.<br><br>
+<b>Method 3 - Screenshot Trick (Easiest):</b><br>
+1. Open the photo in full screen<br>
+2. Take a screenshot (Side button + Volume Up)<br>
+3. Share the screenshot, not the original photo. A screenshot removes GPS.
 </p>
 </div>
 <div class="stepBox" style="border-color:#3ddc84;">
-<h3 style="color:#aaffcc;">🤖 Android - Remove EXIF</h3>
+<h3 style="color:#aaffcc;">Android - How to Remove EXIF</h3>
 <p>
-<b>Method 1 - Before you take photo:</b><br>
-1. Open Camera app > Tap Settings (gear)<br>
-2. Find Location tags / Save location / GPS tag<br>
-3. Turn am OFF<br><br>
-<b>Method 2 - Remove with App:</b><br>
-1. Play Store > Search "EXIF Eraser"<br>
-2. Install one with good rating<br>
-3. Pick photo > Remove Metadata > Save<br><br>
+<b>Method 1 - Before you take a photo:</b><br>
+1. Open the Camera app, tap Settings (gear icon)<br>
+2. Find Location tags, Save location, or GPS tag<br>
+3. Turn it OFF<br><br>
+<b>Method 2 - Remove with an App:</b><br>
+1. Go to Play Store, search for EXIF Eraser<br>
+2. Install one with a good rating<br>
+3. Open the app, choose your photo, tap Remove Metadata, then Save<br><br>
 <b>Method 3 - Screenshot Trick:</b><br>
-1. Open photo full screen<br>
-2. Screenshot (Power + Volume Down)<br>
-3. Post screenshot!
+1. Open the photo in full screen<br>
+2. Take a screenshot (Power + Volume Down)<br>
+3. Share the screenshot.
 </p>
 </div>
 </div>
-<h3 style="color:#00ff88;margin-top:12px;">✅ GOOD - How To Stay Safe</h3>
+<h3 style="color:#00ff88;margin-top:12px;">GOOD - How to Stay Safe</h3>
 <table>
 <tr><th>Do This</th><th>Why</th></tr>
-<tr><td>Turn OFF Location for Camera</td><td class="good">Photo no go save GPS</td></tr>
-<tr><td>Remove EXIF before posting</td><td class="good">Use guide above</td></tr>
-<tr><td>Post screenshot, no be original</td><td class="good">Screenshot remove GPS</td></tr>
+<tr><td>Turn OFF Location for Camera</td><td class="good">The photo will not save GPS</td></tr>
+<tr><td>Remove EXIF before posting</td><td class="good">Use the guide above</td></tr>
+<tr><td>Share a screenshot, not the original</td><td class="good">A screenshot removes GPS</td></tr>
 </table>
-<h3 style="color:#ff5555;margin-top:10px;">🚨 BAD - Danger</h3>
+<h3 style="color:#ff5555;margin-top:10px;">BAD - Danger If You Share the Original Photo</h3>
 <table>
-<tr><th>Risk</th><th>What Fit Happen</th></tr>
-<tr><td>GPS Inside</td><td class="bad">Stranger fit know your house / school</td></tr>
-<tr><td>Date + Time Inside</td><td class="bad">Person fit know when you no dey house</td></tr>
-<tr><td>Camera Model Inside</td><td class="bad">Person fit profile you</td></tr>
+<tr><th>Risk</th><th>What Can Happen</th></tr>
+<tr><td>GPS location inside</td><td class="bad">A stranger can know your house or school</td></tr>
+<tr><td>Date and time inside</td><td class="bad">A person can know when you are not at home</td></tr>
+<tr><td>Camera model inside</td><td class="bad">A person can learn what device you use</td></tr>
 </table>
-<button style="background:#ff00aa;color:#fff;" onclick="askExif()">🤖 Ask ROXY AI - Explain EXIF</button>
+<button style="background:#ff00aa;color:#fff;" onclick="askExif()">Ask ROXY AI - Explain EXIF</button>
 <div id="exifAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="emailBox" class="scamBox hidden" style="border-color:#2563eb;">
-<h3 style="color:#aaccff;">📧 PHISHING EMAIL CHECKER - NEW</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ NEVER type your real password / OTP inside. Paste only email text to check. This checker NO send your email anywhere - e run inside your phone.</p>
+<h3 style="color:#aaccff;">PHISHING EMAIL CHECKER</h3>
+<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">Never type your real password or OTP here. Paste only the email text to check. This checker does NOT send your email anywhere. It runs inside your phone.</p>
 <p style="font-size:13px;line-height:1.6;margin-top:8px;">
-<b>Example bad email:</b><br>
-<i>"Dear Customer, your account will be BLOCKED in 24 hours! Click here to verify now and enter your OTP or you go lose your money!"</i><br>
-That na 100% scam - fear + rush + link + OTP!
+<b>Example of a bad email:</b><br>
+<i>"Dear Customer, your account will be BLOCKED in 24 hours! Click here to verify now and enter your OTP or you will lose your money!"</i><br>
+That is 100% a scam. It uses fear, rush, a link, and OTP.
 </p>
-<textarea id="emailInput" placeholder="Paste email here e.g. Dear customer, your GTB account will be blocked... Click here to verify... Enter OTP..." style="min-height:90px;"></textarea>
-<input id="emailSender" placeholder="Sender email e.g. support@gtb-login-verify.xyz (optional)">
-<button style="background:#2563eb;color:#fff;" onclick="checkEmail()">🔍 CHECK EMAIL NOW</button>
+<p style="font-size:13px;margin-top:8px;"><b>How to use it correctly:</b> Paste the full email text in the FIRST box. Paste the sender address in the SECOND box. For example, first box: "Dear Customer, your account will be blocked..." Second box: "support@gtb-login-verify.xyz"</p>
+<textarea id="emailInput" placeholder="Paste the email text here. Example: Dear customer, your GTB account will be blocked... Click here to verify... Enter your OTP..." style="min-height:90px;"></textarea>
+<input id="emailSender" placeholder="Sender email, for example: support@gtb-login-verify.xyz">
+<button style="background:#2563eb;color:#fff;" onclick="checkEmail()">CHECK EMAIL NOW</button>
 <div id="emailResult" style="margin-top:10px;font-size:13px;line-height:1.6;"></div>
-<h3 style="color:#00ff88;margin-top:12px;">✅ GOOD Email Signs</h3>
+<h3 style="color:#00ff88;margin-top:12px;">GOOD Email Signs</h3>
 <table>
 <tr><th>Sign</th><th>Meaning</th></tr>
 <tr><td>Real domain: @gtbank.com</td><td class="good">Official</td></tr>
 <tr><td>No rush, no threat</td><td class="good">Calm</td></tr>
-<tr><td>No ask for OTP / Password</td><td class="good">Safe</td></tr>
-<tr><td>Your real name inside</td><td class="good">Personal</td></tr>
+<tr><td>Does not ask for OTP or Password</td><td class="good">Safe</td></tr>
+<tr><td>Your real name is inside</td><td class="good">Personal</td></tr>
 </table>
-<h3 style="color:#ff5555;margin-top:10px;">🚨 BAD Email Signs</h3>
+<h3 style="color:#ff5555;margin-top:10px;">BAD Email Signs</h3>
 <table>
 <tr><th>Sign</th><th>Meaning</th></tr>
-<tr><td>Urgent / Blocked / 24 hours</td><td class="bad">Fear to rush you</td></tr>
-<tr><td>Click link / Verify now</td><td class="bad">Fake link</td></tr>
-<tr><td>Send OTP / Password / BVN</td><td class="bad">Steal your account</td></tr>
-<tr><td>Weird domain: gtb-login-verify.xyz</td><td class="bad">Not real bank</td></tr>
-<tr><td>Dear Customer (no name)</td><td class="bad">Mass scam</td></tr>
+<tr><td>Urgent, Blocked, 24 hours</td><td class="bad">It uses fear to rush you</td></tr>
+<tr><td>Click link, Verify now</td><td class="bad">Fake link</td></tr>
+<tr><td>Send OTP, Password, BVN</td><td class="bad">It wants to steal your account</td></tr>
+<tr><td>Strange domain: gtb-login-verify.xyz</td><td class="bad">It is not the real bank</td></tr>
+<tr><td>Dear Customer (no name)</td><td class="bad">Mass scam email</td></tr>
 </table>
-<button style="background:#2563eb;color:#fff;" onclick="askEmail()">🤖 Ask ROXY AI - Explain Email Phishing</button>
+<button style="background:#2563eb;color:#fff;" onclick="askEmail()">Ask ROXY AI - Explain Email Phishing</button>
 <div id="emailAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="wifiBox" class="scamBox hidden" style="border-color:#00ffff;">
-<h3 style="color:#aaffff;">📶 WiFi SAFETY CHECKER - NEW</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">⚠️ Free WiFi fit be trap! Hacker fit create FAKE WiFi with same name - Evil Twin - to steal your password.</p>
+<h3 style="color:#aaffff;">WiFi SAFETY CHECKER</h3>
+<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">Free WiFi can be a trap. A hacker can create a FAKE WiFi with the same name. This is called an Evil Twin. It can steal your password.</p>
 <p style="font-size:13px;line-height:1.6;margin-top:8px;">
-<b>What is Evil Twin?</b><br>
+<b>What is an Evil Twin?</b><br>
 Real WiFi: <b>Shop_WiFi</b><br>
-Fake WiFi: <b>Shop_WiFi</b> (same name, but na hacker own!)<br>
-You connect to fake, e go see everything you type if site no get 🔒!
+Fake WiFi: <b>Shop_WiFi</b> (same name, but it belongs to the hacker)<br>
+If you connect to the fake WiFi, it can see everything you type if the website does not have a lock icon.
 </p>
-<h3 style="color:#aaffff;margin-top:10px;">✅ CHECK BEFORE YOU CONNECT - Tick am!</h3>
-<div class="checkItem">
-<input type="checkbox" id="w1" onchange="calcWifi()">
-<div><b>1. I ask staff for correct WiFi name</b><br>Don't just pick any name wey look like shop name. Ask person for exact spelling!</div>
-</div>
-<div class="checkItem">
-<input type="checkbox" id="w2" onchange="calcWifi()">
-<div><b>2. WiFi get password (WPA2/WPA3)</b><br>Open WiFi with NO password = anybody fit see traffic. Risky!</div>
-</div>
-<div class="checkItem">
-<input type="checkbox" id="w3" onchange="calcWifi()">
-<div><b>3. No be TWO WiFi with same name</b><br>If you see Shop_WiFi and Shop_WiFi again - one na fake! Ask staff which one na real!</div>
-</div>
-<div class="checkItem">
-<input type="checkbox" id="w4" onchange="calcWifi()">
-<div><b>4. I go use HTTPS only (🔒 lock)</b><br>Check browser get 🔒 before you type password. No 🔒 = No type password!</div>
-</div>
-<div class="checkItem">
-<input type="checkbox" id="w5" onchange="calcWifi()">
-<div><b>5. I NO go do bank / enter OTP for public WiFi</b><br>Bank + public WiFi = DANGER. Use your own data for bank!</div>
-</div>
-<div class="checkItem">
-<input type="checkbox" id="w6" onchange="calcWifi()">
-<div><b>6. I turn OFF Auto-Connect + Forget WiFi after</b><br>After you comot, go WiFi settings > Forget this network. So phone no go auto-connect to fake next time!</div>
-</div>
-<div class="checkItem">
-<input type="checkbox" id="w7" onchange="calcWifi()">
-<div><b>7. I dey use VPN if I get am</b><br>VPN na like tunnel - e hide your traffic from WiFi owner!</div>
-</div>
-<div id="wifiResult" style="margin-top:12px;font-size:13px;line-height:1.6;background:#000;padding:12px;border-radius:10px;border:1px solid #333;">
-<b>Tick the boxes above to see your WiFi Safety Score!</b>
-</div>
-<h3 style="color:#00ff88;margin-top:12px;">✅ GOOD - Safe WiFi Habits</h3>
-<table>
-<tr><th>Do</th><th>Why</th></tr>
-<tr><td>Use your own data for bank</td><td class="good">Safest</td></tr>
-<tr><td>Forget public WiFi after</td><td class="good">No auto-connect to fake</td></tr>
-<tr><td>Check for 🔒 HTTPS</td><td class="good">Encrypted</td></tr>
-</table>
-<h3 style="color:#ff5555;margin-top:10px;">🚨 BAD - Danger Habits</h3>
-<table>
-<tr><th>Don't</th><th>Why</th></tr>
-<tr><td>Login bank for free WiFi</td><td class="bad">Password fit leak</td></tr>
-<tr><td>Connect to WiFi with same name x2</td><td class="bad">One fit be Evil Twin</td></tr>
-<tr><td>Leave Auto-Connect ON</td><td class="bad">Phone go join fake automatically</td></tr>
-</table>
-<div class="stepBox" style="border-color:#00ffff;">
-<h3 style="color:#aaffff;">🛡️ If You Already Connect to Suspicious WiFi - Do This NOW!</h3>
-<p>
-1. Disconnect + Forget that WiFi<br>
-2. Turn OFF WiFi<br>
-3. Change password for any account you login for that WiFi (use your data, no be that WiFi!)<br>
-4. Turn ON 2FA<br>
-5. Tell staff - "I see 2 WiFi with same name, one fit be fake!"
-</p>
-</div>
-<button style="background:#00ffff;color:#000;" onclick="askWifi()">🤖 Ask ROXY AI - Explain Evil Twin</button>
+<h3 style="color:#aaffff;margin-top:10px;">CHECK BEFORE YOU CONNECT - Tick the boxes</h3>
+<div class="checkItem"><input type="checkbox" id="w1" onchange="calcWifi()"><div><b>1. I asked the staff for the correct WiFi name</b><br>Do not just choose any name that looks like the shop name. Ask a person for the exact spelling.</div></div>
+<div class="checkItem"><input type="checkbox" id="w2" onchange="calcWifi()"><div><b>2. The WiFi has a password (WPA2 or WPA3)</b><br>Open WiFi with NO password is risky. Anyone can see the traffic.</div></div>
+<div class="checkItem"><input type="checkbox" id="w3" onchange="calcWifi()"><div><b>3. There are NOT two WiFi networks with the same name</b><br>If you see Shop_WiFi and Shop_WiFi again, one is fake. Ask the staff which one is real.</div></div>
+<div class="checkItem"><input type="checkbox" id="w4" onchange="calcWifi()"><div><b>4. I will use HTTPS only (lock icon)</b><br>Check that the browser has a lock icon before you type a password. No lock icon = Do not type a password.</div></div>
+<div class="checkItem"><input type="checkbox" id="w5" onchange="calcWifi()"><div><b>5. I will NOT do banking or enter OTP on public WiFi</b><br>Banking + public WiFi = DANGER. Use your own mobile data for banking.</div></div>
+<div class="checkItem"><input type="checkbox" id="w6" onchange="calcWifi()"><div><b>6. I will turn OFF Auto-Connect and Forget the WiFi after</b><br>After you leave, go to WiFi settings and Forget this network. Then your phone will not connect to a fake network next time.</div></div>
+<div class="checkItem"><input type="checkbox" id="w7" onchange="calcWifi()"><div><b>7. I am using a VPN if I have one</b><br>A VPN is like a tunnel. It hides your traffic from the WiFi owner.</div></div>
+<div id="wifiResult" style="margin-top:12px;font-size:13px;line-height:1.6;background:#000;padding:12px;border-radius:10px;border:1px solid #333;"><b>Tick the boxes above to see your WiFi Safety Score.</b></div>
+<h3 style="color:#00ff88;margin-top:12px;">GOOD - Safe WiFi Habits</h3>
+<table><tr><th>Do This</th><th>Why</th></tr><tr><td>Use your own mobile data for banking</td><td class="good">Safest</td></tr><tr><td>Forget public WiFi after you leave</td><td class="good">No auto-connect to fake WiFi</td></tr><tr><td>Check for HTTPS lock icon</td><td class="good">Encrypted</td></tr></table>
+<h3 style="color:#ff5555;margin-top:10px;">BAD - Dangerous Habits</h3>
+<table><tr><th>Do Not Do This</th><th>Why</th></tr><tr><td>Login to bank on free WiFi</td><td class="bad">Your password can leak</td></tr><tr><td>Connect when you see the same WiFi name twice</td><td class="bad">One can be an Evil Twin</td></tr><tr><td>Leave Auto-Connect ON</td><td class="bad">Your phone can join a fake network automatically</td></tr></table>
+<div class="stepBox" style="border-color:#00ffff;"><h3 style="color:#aaffff;">If You Already Connected to a Suspicious WiFi - Do This NOW</h3><p>1. Disconnect and Forget that WiFi<br>2. Turn OFF WiFi<br>3. Change the password for any account you used on that WiFi. Use your mobile data, not that WiFi.<br>4. Turn ON Two-Factor Authentication<br>5. Tell the staff: "I see two WiFi networks with the same name. One may be fake."</p></div>
+<button style="background:#00ffff;color:#000;" onclick="askWifi()">Ask ROXY AI - Explain Evil Twin</button>
 <div id="wifiAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;">
-<h3 style="color:#aaffcc;">🔗 Share ROXY</h3>
+<h3 style="color:#aaffcc;">Share ROXY</h3>
 <input id="shareLink" readonly>
-<button style="background:#00ff88;color:#000;" onclick="copyShare()">📋 COPY LINK</button>
+<button style="background:#00ff88;color:#000;" onclick="copyShare()">COPY LINK</button>
 </div>
 
 <div class="quick">
-<button onclick="quickAsk('disk full')">💾 Disk Full</button>
-<button onclick="quickAsk('wireshark')">🦈 Wireshark</button>
-<button onclick="quickAsk('python')">🐍 Python</button>
-<button onclick="quickAsk('quiz')">🎮 Quiz</button>
-<button onclick="quickAsk('phishing link')">🌐 Phishing</button>
-<button onclick="quickAsk('career tools')">🧰 Career</button>
-<button onclick="quickAsk('ddos attack')">🛡️ DDoS</button>
-<button onclick="quickAsk('windows shortcut')">⌨️ Windows</button>
-<button onclick="quickAsk('cyber tools')">🧰 Cyber Tools</button>
-<button onclick="quickAsk('subnetting')">🌐 Subnetting</button>
-<button onclick="quickAsk('android partitions')">📱 Android</button>
-<button onclick="quickAsk('rooting good bad')">🔓 Rooting SOC</button>
-<button onclick="quickAsk('exif gps')">📍 EXIF Privacy</button>
-<button onclick="quickAsk('phishing email')">📧 Email Checker</button>
-<button onclick="quickAsk('wifi safety')">📶 WiFi Safety</button>
+<button onclick="quickAsk('disk full')">Disk Full</button>
+<button onclick="quickAsk('wireshark')">Wireshark</button>
+<button onclick="quickAsk('python')">Python</button>
+<button onclick="quickAsk('quiz')">Quiz</button>
+<button onclick="quickAsk('phishing link')">Phishing</button>
+<button onclick="quickAsk('career tools')">Career</button>
+<button onclick="quickAsk('ddos attack')">DDoS</button>
+<button onclick="quickAsk('windows shortcut')">Windows</button>
+<button onclick="quickAsk('cyber tools')">Cyber Tools</button>
+<button onclick="quickAsk('subnetting')">Subnetting</button>
+<button onclick="quickAsk('android partitions')">Android</button>
+<button onclick="quickAsk('rooting good bad')">Rooting SOC</button>
+<button onclick="quickAsk('exif gps')">EXIF Privacy</button>
+<button onclick="quickAsk('phishing email')">Email Checker</button>
+<button onclick="quickAsk('wifi safety')">WiFi Safety</button>
 </div>
-
 <div class="chat" id="chat"></div>
-
 <div class="inputBox">
-<button class="micBtn" onclick="startMic()">🎤</button>
+<button class="micBtn" onclick="startMic()">Mic</button>
 <input id="inp" placeholder="Ask ROXY: email phishing, wifi safety..." onkeypress="if(event.key==='Enter')send()">
-<button class="sendBtn" onclick="send()">➤</button>
+<button class="sendBtn" onclick="send()">Send</button>
 </div>
 </div>
-
 <script>
-let chat = document.getElementById('chat');
-let inp = document.getElementById('inp');
-let voiceOn = true;
-let myName = localStorage.getItem('roxy_name') || '';
-let savedPin = localStorage.getItem('roxy_pin') || '';
-let history = JSON.parse(localStorage.getItem('roxy_history') || '[]');
-
-let DEFAULT_CMDS = [
-  {t:'Nmap - Scan One Device', c:'nmap 192.168.1.1', d:'Check which ports open.', tag:'nmap'},
-  {t:'Nmap - Scan All Devices For WiFi', c:'nmap -sn 192.168.1.0/24', d:'Find ALL phones/laptops for your WiFi.', tag:'nmap'},
-  {t:'Nmap - Aggressive Scan', c:'nmap -A 192.168.1.1', d:'OS + Version + Ports.', tag:'nmap'},
-  {t:'Wireshark - Capture', c:'wireshark', d:'Open Wireshark, select WiFi, click Start.', tag:'wireshark'},
-  {t:'Python - Print Hello', c:'print("Hello Roland")', d:'print() = Show something for screen.', tag:'python'},
-  {t:'LINUX - Disk Full Check', c:'df -h', d:'Check which partition is full.', tag:'linux disk'},
-  {t:'LINUX - Check CPU', c:'top', d:'See which program dey chop CPU.', tag:'linux cpu'}
+let chat=document.getElementById('chat');let inp=document.getElementById('inp');
+let voiceOn=true;let myName=localStorage.getItem('roxy_name')||'';
+let savedPin=localStorage.getItem('roxy_pin')||'';
+let history=JSON.parse(localStorage.getItem('roxy_history')||'[]');
+let DEFAULT_CMDS=[
+{t:'Nmap - Scan One Device',c:'nmap 192.168.1.1',d:'Check which ports are open.',tag:'nmap'},
+{t:'Nmap - Scan All Devices on WiFi',c:'nmap -sn 192.168.1.0/24',d:'Find all phones and laptops on your WiFi.',tag:'nmap'},
+{t:'Nmap - Aggressive Scan',c:'nmap -A 192.168.1.1',d:'Operating System + Version + Ports.',tag:'nmap'},
+{t:'Wireshark - Capture',c:'wireshark',d:'Open Wireshark, select WiFi, click Start.',tag:'wireshark'},
+{t:'Python - Print Hello',c:'print("Hello Roland")',d:'print() shows something on the screen.',tag:'python'},
+{t:'Linux - Disk Full Check',c:'df -h',d:'Check which partition is full.',tag:'linux disk'},
+{t:'Linux - Check CPU',c:'top',d:'See which program is using the CPU.',tag:'linux cpu'}
 ];
-
-let TROUBLE = [
-  {n:'1. Disk Full', sym:'No space left on device, cannot save file', steps:'Check disk, clean logs', cmds:'df -h\ndu -sh /var/log/*\nrm /var/log/*.log'},
-  {n:'2. High CPU', sym:'Server slow, fan loud', steps:'Check top, kill bad process', cmds:'top\nps aux --sort=-%cpu | head'},
-  {n:'3. High Memory', sym:'Apps crashing, slow', steps:'Check free', cmds:'free -h\nps aux --sort=-%mem | head'},
-  {n:'4. Cannot SSH', sym:'Connection refused / timeout', steps:'Check SSH service + port 22', cmds:'sudo systemctl status ssh\nss -tlnp | grep 22'},
-  {n:'5. Port Already In Use', sym:'Address already in use', steps:'Find who dey use port', cmds:'sudo ss -tlnp | grep 8080\nsudo lsof -i :8080'},
-  {n:'6. Permission Denied', sym:'Cannot write file', steps:'Check owner + chmod', cmds:'ls -l file.txt\nchmod +x script.sh'},
-  {n:'7. DNS Not Working', sym:'Cannot resolve google.com', steps:'Check resolv.conf + ping IP', cmds:'cat /etc/resolv.conf\nping 8.8.8.8\nnslookup google.com'},
-  {n:'8. Service Not Starting', sym:'Failed to start nginx', steps:'Check logs', cmds:'sudo systemctl status nginx\nsudo journalctl -u nginx -n 50'},
-  {n:'9. Disk Read Only', sym:'Read-only file system', steps:'Check dmesg + remount', cmds:'dmesg | tail\nmount | grep " / "'},
-  {n:'10. Forgotten Password', sym:'Cannot login', steps:'Boot recovery, reset', cmds:'passwd username'}
+let TROUBLE=[
+{n:'1. Disk Full',sym:'No space left on device, cannot save file',steps:'Check disk, clean logs',cmds:'df -h\ndu -sh /var/log/*'},
+{n:'2. High CPU',sym:'Server is slow, fan is loud',steps:'Check top, stop bad process',cmds:'top\nps aux --sort=-%cpu | head'},
+{n:'3. High Memory',sym:'Apps are crashing, computer is slow',steps:'Check free memory',cmds:'free -h\nps aux --sort=-%mem | head'},
+{n:'4. Cannot SSH',sym:'Connection refused or timeout',steps:'Check SSH service and port 22',cmds:'sudo systemctl status ssh\nss -tlnp | grep 22'},
+{n:'5. Port Already In Use',sym:'Address already in use',steps:'Find who is using the port',cmds:'sudo ss -tlnp | grep 8080'},
+{n:'6. Permission Denied',sym:'Cannot write file',steps:'Check owner and permission',cmds:'ls -l file.txt\nchmod +x script.sh'},
+{n:'7. DNS Not Working',sym:'Cannot resolve google.com',steps:'Check resolv.conf and ping IP',cmds:'cat /etc/resolv.conf\nping 8.8.8.8'},
+{n:'8. Service Not Starting',sym:'Failed to start nginx',steps:'Check logs',cmds:'sudo systemctl status nginx\nsudo journalctl -u nginx -n 50'},
+{n:'9. Disk Read Only',sym:'Read-only file system',steps:'Check dmesg',cmds:'dmesg | tail'},
+{n:'10. Forgotten Password',sym:'Cannot login',steps:'Boot recovery, reset password',cmds:'passwd username'}
 ];
-
-let SHARK = [
-  {n:'1. Start Capture', what:'Wireshark dey capture packets - small messages computers dey send.', how:'Open Wireshark, select WiFi, click Start', filter:'wireshark', tip:'Only YOUR OWN WiFi!'},
-  {n:'2. Filter HTTP', what:'HTTP = website with NO lock. Anybody fit see am.', how:'Type http for filter box', filter:'http', tip:'Show website names!'},
-  {n:'3. Filter HTTPS / TLS', what:'HTTPS = website with 🔒 lock. Encrypted.', how:'Type tls', filter:'tls', tip:'You go see handshake only, no password!'},
-  {n:'4. Filter DNS', what:'DNS = translate google.com to IP.', how:'Type dns', filter:'dns', tip:'See which websites person dey visit!'},
-  {n:'5. Filter IP', what:'Show traffic for one device only.', how:'Type ip.addr == 192.168.1.10', filter:'ip.addr == 192.168.1.10', tip:'Find one phone!'},
-  {n:'6. Filter TCP', what:'TCP = reliable connection.', how:'Type tcp', filter:'tcp', tip:'Most websites na TCP!'},
-  {n:'7. Filter UDP', what:'UDP = fast, no guarantee. Video, DNS.', how:'Type udp', filter:'udp', tip:'Video calls na UDP!'},
-  {n:'8. Follow TCP Stream', what:'See full conversation.', how:'Right-click packet > Follow > TCP Stream', filter:'Follow TCP Stream', tip:'See full chat!'},
-  {n:'9. Filter ARP', what:'ARP = Who get this IP?', how:'Type arp', filter:'arp', tip:'Detect ARP spoofing!'},
-  {n:'10. Filter ICMP Ping', what:'Ping = Are you alive?', how:'Type icmp', filter:'icmp', tip:'Ping test!'}
+let SHARK=[
+{n:'1. Start Capture',what:'Wireshark captures packets. Packets are small messages computers send.',how:'Open Wireshark, select WiFi, click Start',filter:'wireshark',tip:'Only use YOUR OWN WiFi.'},
+{n:'2. Filter HTTP',what:'HTTP is a website with NO lock. Anyone can see it.',how:'Type http in the filter box',filter:'http',tip:'It shows website names.'},
+{n:'3. Filter HTTPS / TLS',what:'HTTPS is a website with a lock icon. It is encrypted.',how:'Type tls',filter:'tls',tip:'You will see the handshake only, not the password.'},
+{n:'4. Filter DNS',what:'DNS translates google.com to an IP address.',how:'Type dns',filter:'dns',tip:'See which websites a device visits.'},
+{n:'5. Filter IP',what:'Show traffic for one device only.',how:'Type ip.addr == 192.168.1.10',filter:'ip.addr == 192.168.1.10',tip:'Find one phone.'},
+{n:'6. Filter TCP',what:'TCP is a reliable connection.',how:'Type tcp',filter:'tcp',tip:'Most websites use TCP.'},
+{n:'7. Filter UDP',what:'UDP is fast. Video and DNS use it.',how:'Type udp',filter:'udp',tip:'Video calls use UDP.'},
+{n:'8. Follow TCP Stream',what:'See the full conversation.',how:'Right-click a packet, Follow, TCP Stream',filter:'Follow TCP Stream',tip:'See the full chat.'},
+{n:'9. Filter ARP',what:'ARP asks: Who has this IP address?',how:'Type arp',filter:'arp',tip:'Detect ARP spoofing.'},
+{n:'10. Filter ICMP Ping',what:'Ping asks: Are you alive?',how:'Type icmp',filter:'icmp',tip:'Ping test.'}
 ];
-
-let PY = [
-  {n:'1. Print', what:'print() = Show something for screen.', code:'print("Hello Roland")', tip:'Try change name!'},
-  {n:'2. Variables', what:'Variable = Box to keep something.', code:'name = "Roland"\nprint(name)', tip:'name na box.'},
-  {n:'3. Input', what:'Ask user to type.', code:'name = input("Your name? ")\nprint("Hi " + name)', tip:'User go type!'},
-  {n:'4. If / Else', what:'If condition true, do this, else do that.', code:'age = 18\nif age >= 18:\n  print("Adult")\nelse:\n  print("Small")', tip:'Decision!'},
-  {n:'5. For Loop', what:'Repeat something many times.', code:'for i in range(3):\n  print("Hi")', tip:'Repeat 3 times!'},
-  {n:'6. While Loop', what:'Repeat while condition true.', code:'x = 0\nwhile x < 3:\n  print(x)\n  x = x + 1', tip:'Careful - infinite loop!'},
-  {n:'7. List', what:'List = many boxes together.', code:'fruits = ["mango", "orange"]\nprint(fruits[0])', tip:'Index start from 0!'},
-  {n:'8. Function', what:'Function = reusable block.', code:'def greet(name):\n  print("Hi " + name)\ngreet("Roland")', tip:'Call am anytime!'},
-  {n:'9. Try / Except', what:'Catch error, no crash.', code:'try:\n  print(10/0)\nexcept:\n  print("Cannot divide by zero")', tip:'Safe code!'},
-  {n:'10. SOC Example - Check Port', what:'Simple SOC script idea.', code:'import socket\nprint("Checking...")', tip:'For SOC automation!'}
+let PY=[
+{n:'1. Print',what:'print() shows something on the screen.',code:'print("Hello Roland")',tip:'Try to change the name.'},
+{n:'2. Variables',what:'A variable is a box to keep something.',code:'name = "Roland"\nprint(name)',tip:'name is the box.'},
+{n:'3. Input',what:'Ask the user to type.',code:'name = input("Your name? ")\nprint("Hi " + name)',tip:'The user will type.'},
+{n:'4. If / Else',what:'If the condition is true, do this, else do that.',code:'age = 18\nif age >= 18:\n  print("Adult")\nelse:\n  print("Child")',tip:'This is a decision.'},
+{n:'5. For Loop',what:'Repeat something many times.',code:'for i in range(3):\n  print("Hi")',tip:'Repeat 3 times.'},
+{n:'6. While Loop',what:'Repeat while the condition is true.',code:'x = 0\nwhile x < 3:\n  print(x)\n  x = x + 1',tip:'Be careful of infinite loop.'},
+{n:'7. List',what:'A list is many boxes together.',code:'fruits = ["mango", "orange"]\nprint(fruits[0])',tip:'Index starts from 0.'},
+{n:'8. Function',what:'A function is a reusable block.',code:'def greet(name):\n  print("Hi " + name)\ngreet("Roland")',tip:'Call it any time.'},
+{n:'9. Try / Except',what:'Catch an error, do not crash.',code:'try:\n  print(10/0)\nexcept:\n  print("Cannot divide by zero")',tip:'Safe code.'},
+{n:'10. SOC Example',what:'A simple SOC script idea.',code:'import socket\nprint("Checking...")',tip:'For SOC automation.'}
 ];
-
-let QUIZ = [
-  {q:'1. Wetin Nmap dey do?', opts:['Scan network for open ports','Watch movies','Send email'], ans:0},
-  {q:'2. Wetin be Wireshark?', opts:['Tool to capture packets','Tool to cook rice','Tool to play game'], ans:0},
-  {q:'3. Wetin DNS dey do?', opts:['Translate google.com to IP','Translate English to French','Make phone faster'], ans:0},
-  {q:'4. Which command dey check disk full?', opts:['df -h','top','ping'], ans:0},
-  {q:'5. Which port be SSH?', opts:['22','80','443'], ans:0},
-  {q:'6. Which port be HTTP website?', opts:['80','22','53'], ans:0},
-  {q:'7. In Python, wetin print() dey do?', opts:['Show something for screen','Delete file','Hack phone'], ans:0},
-  {q:'8. If person send link "gtb-login-verify.xyz" - wetin you do?', opts:['No click, check first!','Click quick!','Send your PIN'], ans:0},
-  {q:'9. Wetin be Phishing?', opts:['Fake link to steal password','Real fishing for fish','New phone'], ans:0},
-  {q:'10. Wetin be SOC?', opts:['Security Operations Center','Shop for clothes','School of Cooking'], ans:0}
+let QUIZ=[
+{q:'1. What does Nmap do?',opts:['Scan a network for open ports','Watch movies','Send email'],ans:0},
+{q:'2. What is Wireshark?',opts:['A tool to capture packets','A tool to cook rice','A tool to play games'],ans:0},
+{q:'3. What does DNS do?',opts:['Translate google.com to an IP address','Translate English to French','Make a phone faster'],ans:0},
+{q:'4. Which command checks if the disk is full?',opts:['df -h','top','ping'],ans:0},
+{q:'5. Which port is SSH?',opts:['22','80','443'],ans:0},
+{q:'6. Which port is HTTP website?',opts:['80','22','53'],ans:0},
+{q:'7. In Python, what does print() do?',opts:['Show something on the screen','Delete a file','Hack a phone'],ans:0},
+{q:'8. If someone sends a link "gtb-login-verify.xyz", what do you do?',opts:['Do not click, check first','Click quickly','Send your PIN'],ans:0},
+{q:'9. What is Phishing?',opts:['A fake link to steal a password','Real fishing for fish','A new phone'],ans:0},
+{q:'10. What is SOC?',opts:['Security Operations Center','A shop for clothes','A school of cooking'],ans:0}
 ];
-
-let CAREER = [
-  {n:'1. OS', items:'Linux | Windows | Kali', what:'OS na main system.', tip:'Start Linux!'},
-  {n:'2. Networking', items:'Wireshark | TCP/IP | DNS | Subnetting', what:'How computers talk.', tip:'Try dns + subnetting'},
-  {n:'3. Programming', items:'Python | Bash', what:'Python for SOC automation.', tip:'Try print'},
-  {n:'4. Web Security', items:'Burp | OWASP | XSS | SQLi', what:'Test websites for weakness.', tip:'Only YOUR OWN!'},
-  {n:'5. Pen Test', items:'Kali | Metasploit | Nmap', what:'Legal hacking with permission.', tip:'Try nmap'},
-  {n:'6. SOC', items:'Splunk | ELK | Suricata | Wazuh', what:'Watch network 24/7.', tip:'YOUR job!'},
-  {n:'7. Cloud', items:'AWS | Azure | Docker | Kubernetes', what:'Cloud computers.', tip:'AWS!'},
-  {n:'8. OSINT', items:'Shodan | Maltego | Google Dorking', what:'Public info gathering.', tip:'No hack!'},
-  {n:'9. Forensics', items:'Autopsy | Volatility | FTK', what:'After attack, find wetin happen.', tip:'Save evidence!'},
-  {n:'10. Soft Skills', items:'Report Writing | Communication', what:'SOC must write clear report.', tip:'Practice!'}
+let CAREER=[
+{n:'1. Operating System',items:'Linux | Windows | Kali',what:'The OS is the main system.',tip:'Start with Linux.'},
+{n:'2. Networking',items:'Wireshark | TCP/IP | DNS | Subnetting',what:'How computers talk to each other.',tip:'Try DNS and Subnetting.'},
+{n:'3. Programming',items:'Python | Bash',what:'Python is for SOC automation.',tip:'Try print.'},
+{n:'4. Web Security',items:'Burp | OWASP | XSS | SQLi',what:'Test websites for weakness.',tip:'Only YOUR OWN website.'},
+{n:'5. Penetration Test',items:'Kali | Metasploit | Nmap',what:'Legal hacking with permission.',tip:'Try Nmap.'},
+{n:'6. SOC',items:'Splunk | ELK | Suricata | Wazuh',what:'Watch the network 24 hours a day, 7 days a week.',tip:'This is YOUR job.'},
+{n:'7. Cloud',items:'AWS | Azure | Docker | Kubernetes',what:'Cloud computers.',tip:'Learn AWS.'},
+{n:'8. OSINT',items:'Shodan | Maltego | Google Dorking',what:'Public information gathering.',tip:'Do not hack.'},
+{n:'9. Forensics',items:'Autopsy | Volatility | FTK',what:'After an attack, find what happened.',tip:'Save the evidence.'},
+{n:'10. Soft Skills',items:'Report Writing | Communication',what:'A SOC analyst must write a clear report.',tip:'Practice writing.'}
 ];
-
-let CYBER = [
-  {n:'1. Vulnerability Scanning', items:'OpenVAS | Wapiti | Nikto | Vuls', what:'Find weakness BEFORE hacker.', tip:'YOUR OWN lab only.'},
-  {n:'2. Pen Testing', items:'Wireshark | Ettercap | ArpSpoof | NetCat', what:'Legal test with permission.', tip:'Sabi Wireshark!'},
-  {n:'3. Mobile Security', items:'Drozer | Androguard | Frida | MobSF', what:'Check Android apps for weakness.', tip:'YOUR OWN app!'},
-  {n:'4. Reporting', items:'Dradis | Faraday | Ghostwriter | PwnDoc', what:'Write professional report!', tip:'Practice!'}
+let CYBER=[
+{n:'1. Vulnerability Scanning',items:'OpenVAS | Wapiti | Nikto | Vuls',what:'Find weakness BEFORE a hacker finds it.',tip:'Use YOUR OWN lab only.'},
+{n:'2. Penetration Testing',items:'Wireshark | Ettercap | ArpSpoof | NetCat',what:'Legal test with permission.',tip:'Learn Wireshark.'},
+{n:'3. Mobile Security',items:'Drozer | Androguard | Frida | MobSF',what:'Check Android apps for weakness.',tip:'Use YOUR OWN app.'},
+{n:'4. Reporting',items:'Dradis | Faraday | Ghostwriter | PwnDoc',what:'Write a professional report.',tip:'Practice.'}
 ];
-
-let ANDROID = [
-  {n:'1. bootloader', what:'Boot loader program, initialize hardware, boot kernel.', tip:'First thing wey run.'},
-  {n:'2. splash', what:'First splash screen, logo.', tip:'Logo you see first.'},
-  {n:'3. boot', what:'Kernel + ramdisk.', tip:'If spoil, no boot.'},
-  {n:'4. recovery', what:'Minimal boot, maintenance, failsafe.', tip:'Emergency mode.'},
-  {n:'5. system', what:'Android system, /system.', tip:'OS dey here.'},
-  {n:'6. userdata', what:'Internal storage, /data. Photos, apps.', tip:'Your photos!'},
-  {n:'7. cache', what:'Utility, logs, updates, Dalvik cache.', tip:'Temp files.'},
-  {n:'8. radio', what:'Baseband image, telephony only.', tip:'SIM network.'}
+let ANDROID=[
+{n:'1. bootloader',what:'Boot loader program. It starts the hardware and starts the kernel.',tip:'This is the first thing that runs.'},
+{n:'2. splash',what:'First splash screen, the logo.',tip:'This is the logo you see first.'},
+{n:'3. boot',what:'Kernel and ramdisk.',tip:'If this is damaged, the phone will not boot.'},
+{n:'4. recovery',what:'Minimal boot, maintenance, failsafe mode.',tip:'Emergency mode.'},
+{n:'5. system',what:'Android system, /system.',tip:'The operating system is here.'},
+{n:'6. userdata',what:'Internal storage, /data. Photos and apps.',tip:'Your photos are here.'},
+{n:'7. cache',what:'Utility, logs, updates, Dalvik cache.',tip:'Temporary files.'},
+{n:'8. radio',what:'Baseband image, telephony only.',tip:'SIM network.'}
 ];
-
-let ROOT = [
-  {n:'1. Locked Boot Loader - CONCEPT', what:'When locked and no legit unlock, attacker need flaw as entry point.', tip:'SOC: Locked + signature = defence.'},
-  {n:'2. Signature Checks', what:'Check fit happen at boot, at flashing, or both.', tip:'If signature fail, no boot.'},
-  {n:'3. Official Unlock Workflow', what:'Token -> OEM portal -> validate -> unlock key -> unlock.', tip:'No official unlock = STOP.'},
-  {n:'4. Soft Root - CONCEPT', what:'Root shell via unpatched flaw, almost software only.', tip:'Patch fast!'},
-  {n:'5. Abusing adbd - CONCEPT', what:'adbd start as root then drop to shell unless property say stay root.', tip:'adbd as root = RED FLAG!'},
-  {n:'6. NAND Locks S-ON / S-OFF', what:'S-ON = Temporary, reboot lose root. S-OFF = Permanent.', tip:'Temporary = lost after reboot.'},
-  {n:'7. Persisting Soft Root - CONCEPT', what:'With soft root + no NAND lock, attacker fit make change persist.', tip:'SOC: Monitor system changes!'},
-  {n:'8. History - NAMES ONLY', what:'Wunderbar/asroot CVE-2009-2692, Volez, Exploid CVE-2009-1185, RageAgainstTheCage, Zimperlich/Zysploit', tip:'Pattern: Missing check = escalation!'}
+let ROOT=[
+{n:'1. Locked Boot Loader - CONCEPT',what:'When the bootloader is locked and there is no legal unlock, an attacker needs a flaw as an entry point.',tip:'SOC: Locked + signature = defence.'},
+{n:'2. Signature Checks',what:'The check can happen at boot, at flashing, or both.',tip:'If the signature fails, the phone will not boot.'},
+{n:'3. Official Unlock Workflow',what:'Token, OEM portal, validate, unlock key, unlock.',tip:'No official unlock = STOP.'},
+{n:'4. Soft Root - CONCEPT',what:'Root shell through an unpatched flaw, almost software only.',tip:'Install the patch quickly.'},
+{n:'5. Abusing adbd - CONCEPT',what:'adbd starts as root then drops to a normal shell unless a property says stay as root.',tip:'adbd as root = RED FLAG.'},
+{n:'6. NAND Locks S-ON / S-OFF',what:'S-ON = Temporary, reboot loses root. S-OFF = Permanent.',tip:'Temporary root is lost after reboot.'},
+{n:'7. Persisting Soft Root - CONCEPT',what:'With soft root and no NAND lock, an attacker can make a change persist.',tip:'SOC: Monitor system changes.'},
+{n:'8. History - NAMES ONLY',what:'Wunderbar/asroot CVE-2009-2692, Volez, Exploid CVE-2009-1185, RageAgainstTheCage, Zimperlich/Zysploit',tip:'Pattern: Missing check = escalation.'}
 ];
-
-let myCmds = JSON.parse(localStorage.getItem('roxy_cmds') || '[]');
-let quizIdx = 0;
-let quizScore = 0;
-
-function allCmds(){
-  return [
-    ...DEFAULT_CMDS.map(c => ({...c, mine:false})),
-    ...myCmds.map((c,i) => ({...c, mine:true, idx:i}))
-  ];
-}
-
-window.onload = function(){
-  updateHistCount();
-  updateCmdCount();
-  if(myName){
-    showChat(true);
-  }
-};
-
-function doLogin(){
-  let n = document.getElementById('nameInput').value.trim();
-  let p = document.getElementById('pinInput').value.trim();
-  if(!n){ alert('Type your name first!'); return; }
-  if(!p || p.length < 4){ alert('Create 4-digit PIN!'); return; }
-  if(savedPin && savedPin !== p){ alert('Wrong PIN!'); return; }
-  myName = n;
-  localStorage.setItem('roxy_name', n);
-  localStorage.setItem('roxy_pin', p);
-  showChat(false);
-}
-
-function resetPin(){
-  if(!confirm('Reset PIN?')) return;
-  localStorage.removeItem('roxy_pin');
-  localStorage.removeItem('roxy_name');
-  location.reload();
-}
-
-function doLogout(){
-  localStorage.removeItem('roxy_name');
-  localStorage.removeItem('roxy_pin');
-  location.reload();
-}
-
-function showChat(isBack){
-  document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('chatScreen').classList.remove('hidden');
-  document.getElementById('statusText').innerText = '● Online - Welcome ' + myName;
-  chat.innerHTML = '';
-  addMsg(isBack ? `Welcome back, ${myName}! NEW: 📧 Email + 📶 WiFi Safety FULL version!` : `Hi ${myName}! Na me be ROXY v6.8 FULL!`, 'roxy');
-}
-
-function toggleVoice(){
-  voiceOn = !voiceOn;
-  let b = document.getElementById('voiceBtn');
-  b.innerText = voiceOn ? '🔊 Voice: ON' : '🔇 Voice: OFF';
-  b.className = voiceOn ? '' : 'off';
-}
-
-function cleanForSpeech(t){
-  return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-}
-
-function speak(text){
-  if(!voiceOn) return;
-  if(!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  let u = new SpeechSynthesisUtterance(cleanForSpeech(text));
-  window.speechSynthesis.speak(u);
-}
-
-function testVoice(){
-  speak(`Hi ${myName}! I sabi Email and WiFi Safety now.`);
-}
-
-function startMic(){
-  if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){
-    alert("Browser no support mic. Type instead!");
-    return;
-  }
-  let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec = new Rec();
-  rec.lang = 'en-US';
-  rec.onresult = (e) => { inp.value = e.results[0][0].transcript; send(); };
-  rec.start();
-}
-
-function quickAsk(t){
-  inp.value = t;
-  send();
-}
-
-function hideAll(){
-  ['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox'].forEach(id => document.getElementById(id).classList.add('hidden'));
-}
-
-function toggleScam(){
-  let b = document.getElementById('scamBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleHistory(){
-  let b = document.getElementById('histBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderHistory(); }
-}
-function toggleCmd(){
-  let b = document.getElementById('cmdBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderCmds(); }
-}
-function toggleLinux(){
-  let b = document.getElementById('linuxBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderLinux(); }
-}
-function toggleShark(){
-  let b = document.getElementById('sharkBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderShark(); }
-}
-function togglePy(){
-  let b = document.getElementById('pyBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderPy(); }
-}
-function toggleQuiz(){
-  let b = document.getElementById('quizBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); }
-}
-function togglePhish(){
-  let b = document.getElementById('phishBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleCareer(){
-  let b = document.getElementById('careerBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderCareer(); }
-}
-function toggleDDoS(){
-  let b = document.getElementById('ddosBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleWin(){
-  let b = document.getElementById('winBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleCyber(){
-  let b = document.getElementById('cyberBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderCyber(); }
-}
-function toggleSubnet(){
-  let b = document.getElementById('subnetBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleAndroid(){
-  let b = document.getElementById('androidBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderAndroid(); }
-}
-function toggleRoot(){
-  let b = document.getElementById('rootBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){ b.classList.remove('hidden'); renderRoot(); }
-}
-function toggleExif(){
-  let b = document.getElementById('exifBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleEmail(){
-  let b = document.getElementById('emailBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleWifi(){
-  let b = document.getElementById('wifiBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w) b.classList.remove('hidden');
-}
-function toggleRemoveGuide(){
-  let g = document.getElementById('removeGuide');
-  g.classList.toggle('hidden');
-}
-
-function askDDoS(){
-  document.getElementById('ddosAI').innerHTML = "🤖 Layer 3/4 na ROAD, Layer 7 na SHOP. Defend!";
-  speak("Layer 3 and 4 na road!");
-}
-function askWin(){
-  document.getElementById('winAI').innerHTML = "🤖 Windows+L Lock, Windows+E Files!";
-  speak("Windows L to lock!");
-}
-function askCyber(){
-  document.getElementById('cyberAI').innerHTML = "🤖 Scan -> Test -> Mobile -> Report!";
-  speak("Scan Test Mobile Report!");
-}
-function askSubnet(){
-  document.getElementById('subnetAI').innerHTML = "🤖 /24 = 254, minus 2!";
-  speak("Subnetting na to cut network!");
-}
-function askAndroid(){
-  document.getElementById('androidAI').innerHTML = "🤖 bootloader = gate man, system = house, data = your room!";
-  speak("Bootloader na gate man!");
-}
-function askRoot(){
-  document.getElementById('rootAI').innerHTML = "🤖 GOOD = Official unlock + Lab + Locked + S-ON. BAD = Unknown binary + adbd stay root + S-OFF. SOC: Isolate, save logs!";
-  speak("Good na official unlock. Bad na adbd stay root!");
-}
-function askExif(){
-  document.getElementById('exifAI').innerHTML = "🤖 <b>EXIF:</b> Hidden label inside photo. Check YOUR OWN photo, turn OFF location for camera, remove EXIF before posting. Never use another person photo to find them. Protect, no track!";
-  speak("EXIF na hidden label inside photo. Check your own photo!");
-}
-function askEmail(){
-  document.getElementById('emailAI').innerHTML = "🤖 <b>Phishing Email:</b> Fear + Rush + Fake Link + Ask OTP / Password = SCAM! Real bank NEVER ask OTP for email. If you doubt, no click link - go type bank website yourself or call bank. Check sender domain well!";
-  speak("Phishing email na fear plus rush plus fake link plus ask OTP. Real bank never ask OTP for email!");
-}
-function askWifi(){
-  document.getElementById('wifiAI').innerHTML = "🤖 <b>Evil Twin:</b> Hacker create fake WiFi with SAME name as real shop WiFi. You connect to fake, e fit see your traffic if site no get lock. Defend: Ask staff for correct name, no do bank for public WiFi, use HTTPS lock, forget WiFi after!";
-  speak("Evil Twin na fake WiFi with same name. Ask staff, no do bank for public WiFi!");
-}
-
+let myCmds=JSON.parse(localStorage.getItem('roxy_cmds')||'[]');
+let quizIdx=0,quizScore=0;
+function allCmds(){return [...DEFAULT_CMDS.map(c=>({...c,mine:false})), ...myCmds.map((c,i)=>({...c,mine:true,idx:i}))];}
+window.onload=function(){updateHistCount();updateCmdCount();if(myName){showChat(true);}};
+function doLogin(){let n=document.getElementById('nameInput').value.trim();let p=document.getElementById('pinInput').value.trim();if(!n){alert('Type your name first.');return;}if(!p||p.length<4){alert('Create a 4-digit PIN.');return;}if(savedPin && savedPin!==p){alert('Wrong PIN.');return;}myName=n;localStorage.setItem('roxy_name',n);localStorage.setItem('roxy_pin',p);showChat(false);}
+function resetPin(){if(!confirm('Reset PIN?'))return;localStorage.removeItem('roxy_pin');localStorage.removeItem('roxy_name');location.reload();}
+function doLogout(){localStorage.removeItem('roxy_name');localStorage.removeItem('roxy_pin');location.reload();}
+function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');document.getElementById('statusText').innerText='Online - Welcome '+myName;chat.innerHTML='';addMsg(isBack?`Welcome back, ${myName}. This is the Clean English Edition. NEW: Email Checker and WiFi Safety.`:`Hi ${myName}. I am ROXY v6.9, Clean English Edition.`, 'roxy');}
+function toggleVoice(){voiceOn=!voiceOn;let b=document.getElementById('voiceBtn');b.innerText=voiceOn?'Voice: ON':'Voice: OFF';b.className=voiceOn?'':'off';}
+function cleanForSpeech(t){return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+function speak(text){if(!voiceOn)return;if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(cleanForSpeech(text));window.speechSynthesis.speak(u);}
+function testVoice(){speak(`Hi ${myName}. I now speak in clear, simple English.`);}
+function startMic(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){alert("Your browser does not support microphone. Please type instead.");return;}let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=new Rec();rec.lang='en-US';rec.onresult=(e)=>{inp.value=e.results[0][0].transcript;send();};rec.start();}
+function quickAsk(t){inp.value=t;send();}
+function hideAll(){['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function toggleScam(){let b=document.getElementById('scamBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleHistory(){let b=document.getElementById('histBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderHistory();}}
+function toggleCmd(){let b=document.getElementById('cmdBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderCmds();}}
+function toggleLinux(){let b=document.getElementById('linuxBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderLinux();}}
+function toggleShark(){let b=document.getElementById('sharkBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderShark();}}
+function togglePy(){let b=document.getElementById('pyBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderPy();}}
+function toggleQuiz(){let b=document.getElementById('quizBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');}}
+function togglePhish(){let b=document.getElementById('phishBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleCareer(){let b=document.getElementById('careerBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderCareer();}}
+function toggleDDoS(){let b=document.getElementById('ddosBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleWin(){let b=document.getElementById('winBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleCyber(){let b=document.getElementById('cyberBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderCyber();}}
+function toggleSubnet(){let b=document.getElementById('subnetBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleAndroid(){let b=document.getElementById('androidBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderAndroid();}}
+function toggleRoot(){let b=document.getElementById('rootBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');renderRoot();}}
+function toggleExif(){let b=document.getElementById('exifBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleEmail(){let b=document.getElementById('emailBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleWifi(){let b=document.getElementById('wifiBox');let w=b.classList.contains('hidden');hideAll();if(w)b.classList.remove('hidden');}
+function toggleRemoveGuide(){let g=document.getElementById('removeGuide');g.classList.toggle('hidden');}
+function askDDoS(){document.getElementById('ddosAI').innerHTML="Layer 3 and 4 attack the road. Layer 7 attacks the shop. Defend with firewall and rate limit.";speak("Layer 3 and 4 attack the road.");}
+function askWin(){document.getElementById('winAI').innerHTML="Windows + L locks the computer. Windows + E opens Files.";speak("Windows L locks the computer.");}
+function askCyber(){document.getElementById('cyberAI').innerHTML="Scan, Test, Mobile, Report.";speak("Scan, Test, Mobile, Report.");}
+function askSubnet(){document.getElementById('subnetAI').innerHTML="/24 = 254 hosts. Always minus 2.";speak("Subnetting is dividing a network.");}
+function askAndroid(){document.getElementById('androidAI').innerHTML="Bootloader is the gate keeper. System is the house. Data is your room.";speak("Bootloader is the gate keeper.");}
+function askRoot(){document.getElementById('rootAI').innerHTML="GOOD: Official unlock, Lab, Locked, S-ON. BAD: Unknown file, adbd stays as root, S-OFF. SOC: Isolate, save logs.";speak("Good is official unlock. Bad is adbd stays as root.");}
+function askExif(){document.getElementById('exifAI').innerHTML="EXIF is hidden information inside a photo: camera, date, time, and if Location is ON, GPS location. GOOD: Check YOUR OWN photo, turn OFF location for camera, remove EXIF before posting. BAD: Share the original photo with GPS. Never use another person's photo to find them. Protect, do not track.";speak("EXIF is hidden information inside a photo. Check your own photo, turn off location.");}
+function askEmail(){document.getElementById('emailAI').innerHTML="Phishing Email: Fear + Rush + Fake Link + Ask for OTP or Password = SCAM. A real bank NEVER asks for OTP by email. If you doubt it, do not click the link. Type the bank website yourself or call the bank. Check the sender domain carefully.";speak("Phishing email uses fear, rush, fake link, and asks for OTP. A real bank never asks for OTP by email.");}
+function askWifi(){document.getElementById('wifiAI').innerHTML="Evil Twin: A hacker creates a fake WiFi with the SAME name as the real shop WiFi. If you connect to the fake WiFi, it can see your traffic if the site does not have a lock icon. Defend: Ask the staff for the correct name, do not do banking on public WiFi, use HTTPS lock, forget the WiFi after you leave.";speak("Evil Twin is a fake WiFi with the same name. Ask the staff, do not do banking on public WiFi.");}
 function checkEmail(){
-  let txt = document.getElementById('emailInput').value.trim();
-  let sender = document.getElementById('emailSender').value.trim().toLowerCase();
-  if(!txt){ alert('Paste email first!'); return; }
-  let low = txt.toLowerCase();
-  let score = 0;
-  let flags = [];
-  let checks = [
-    ['urgent',25,'🚨 Urgent / Rush'],
-    ['blocked',20,'🚨 Blocked / Suspended threat'],
-    ['24 hour',15,'🚨 24 hours deadline'],
-    ['verify',20,'🚨 Verify now / Click link'],
-    ['click here',20,'🚨 Click here'],
-    ['otp',30,'🚨 Ask OTP - Real bank NEVER ask!'],
-    ['password',25,'🚨 Ask Password'],
-    ['bvn',30,'🚨 Ask BVN'],
-    ['dear customer',10,'⚠️ Dear Customer - no your name'],
-    ['congratulations',15,'⚠️ Congratulations - fake prize'],
-    ['won',10,'⚠️ You won - fake prize'],
-    ['account will',10,'⚠️ Account will be... threat'],
-    ['update your',10,'⚠️ Update your info']
+  let txt=document.getElementById('emailInput').value.trim();
+  let sender=document.getElementById('emailSender').value.trim().toLowerCase();
+  if(!txt){alert('Paste the email text first.');return;}
+  let low=txt.toLowerCase();
+  let score=0; let flags=[];
+  let checks=[
+    ['urgent',25,'Urgent / Rush'],
+    ['blocked',20,'Blocked / Suspended threat'],
+    ['24 hour',15,'24 hours deadline'],
+    ['verify',20,'Verify now / Click link'],
+    ['click here',20,'Click here'],
+    ['otp',30,'Asks for OTP - A real bank NEVER asks for OTP'],
+    ['password',25,'Asks for Password'],
+    ['bvn',30,'Asks for BVN'],
+    ['dear customer',10,'Dear Customer - it does not use your name'],
+    ['congratulations',15,'Congratulations - fake prize'],
+    ['won',10,'You won - fake prize'],
+    ['account will',10,'Account will be... threat'],
+    ['update your',10,'Update your information']
   ];
-  checks.forEach(c => {
-    if(low.includes(c[0])){ score += c[1]; flags.push(c[2]); }
-  });
+  checks.forEach(c=>{ if(low.includes(c[0])){ score+=c[1]; flags.push(c[2]); } });
   if(sender){
-    if(sender.includes('.xyz') || sender.includes('-verify') || sender.includes('login-') || sender.includes('.top') || sender.includes('.online')){
-      score += 30;
-      flags.push('🚨 Weird sender domain: ' + sender);
-    }
-    if(sender.includes('gmail.com') && (low.includes('bank') || low.includes('gtb') || low.includes('access'))){
-      score += 20;
-      flags.push('⚠️ Bank email from Gmail - suspicious!');
-    }
+    if(sender.includes('.xyz')||sender.includes('-verify')||sender.includes('login-')||sender.includes('.top')||sender.includes('.online')){ score+=30; flags.push('Strange sender domain: '+sender); }
+    if(sender.includes('gmail.com') && (low.includes('bank')||low.includes('gtb')||low.includes('access'))){ score+=20; flags.push('Bank email from Gmail - suspicious.'); }
   }
-  if(low.includes('http')){ score += 10; flags.push('🔗 Get link inside'); }
-  if(score > 100) score = 100;
-  let verdict = score >= 60 ? "🔴 HIGH RISK - LIKELY PHISHING! DO NOT CLICK! DO NOT SEND OTP!" : score >= 30 ? "🟡 MEDIUM RISK - Be careful! Verify by calling bank / typing website yourself!" : "🟢 LOW RISK - Looks calm, but still no send OTP / password for email!";
-  let html = `<b>Score: ${score}/100</b><br><b>Verdict:</b> ${verdict}<br><br><b>Red Flags Found:</b><br>${flags.length ? flags.join('<br>') : '✅ No red flag words found - but still check sender domain!'}<br><br><b>What to do:</b> ${score >= 60 ? '❌ DELETE email. No click link. Go type bank website yourself. Tell bank!' : '✅ If you doubt, no click. Call bank or type website yourself.'}`;
-  document.getElementById('emailResult').innerHTML = html;
-  speak(score >= 60 ? "High risk! Likely phishing! Do not click!" : "Email check done. Score " + score);
+  if(low.includes('http')){ score+=10; flags.push('It has a link inside'); }
+  // Also check if the email text itself contains a strange domain
+  if(low.includes('.xyz')||low.includes('login-verify')||low.includes('gtb-login')){ score+=25; flags.push('Strange domain in the email text'); }
+  if(score>100) score=100;
+  let verdict = score>=60 ? "HIGH RISK - LIKELY PHISHING. DO NOT CLICK. DO NOT SEND OTP." : score>=30 ? "MEDIUM RISK - Be careful. Verify by calling the bank or typing the website yourself." : "LOW RISK - It looks calm, but still do not send OTP or password by email.";
+  let html=`<b>Score: ${score}/100</b><br><b>Verdict:</b> ${verdict}<br><br><b>Red Flags Found:</b><br>${flags.length?flags.join('<br>'):'No red flag words found - but still check the sender domain.'}<br><br><b>What to do:</b> ${score>=60?'DELETE the email. Do not click the link. Type the bank website yourself. Tell the bank.':'If you doubt it, do not click. Call the bank or type the website yourself.'}`;
+  document.getElementById('emailResult').innerHTML=html;
+  speak(score>=60?"High risk. Likely phishing. Do not click." : "Email check done. Score "+score);
 }
-
 function calcWifi(){
-  let ids = ['w1','w2','w3','w4','w5','w6','w7'];
-  let checked = ids.filter(id => document.getElementById(id).checked).length;
-  let score = Math.round((checked / 7) * 100);
-  let verdict = score >= 85 ? "🟢 SAFE - Good habits! You fit browse, but still no bank for public WiFi!" : score >= 50 ? "🟡 MEDIUM - You don do some, but add more ticks! Especially: Ask staff + No bank + Forget WiFi after!" : "🔴 RISKY - No connect yet! Tick all boxes first! Ask staff for correct name, no do bank!";
-  let missing = [];
-  if(!document.getElementById('w1').checked) missing.push('❌ Ask staff for correct WiFi name');
-  if(!document.getElementById('w5').checked) missing.push('❌ No bank / OTP for public WiFi');
-  if(!document.getElementById('w6').checked) missing.push('❌ Forget WiFi after + Turn OFF Auto-Connect');
-  if(!document.getElementById('w4').checked) missing.push('❌ Use HTTPS 🔒 only');
-  document.getElementById('wifiResult').innerHTML = `<b>WiFi Safety Score: ${score}/100 (${checked}/7 ticked)</b><br><b>${verdict}</b><br><br>${missing.length ? '<b>Fix These First:</b><br>' + missing.join('<br>') : '✅ You tick all! Sharp SOC!'}`;
-  if(checked === 7) speak("Perfect! WiFi safety 100 percent!");
+  let ids=['w1','w2','w3','w4','w5','w6','w7'];
+  let checked=ids.filter(id=>document.getElementById(id).checked).length;
+  let score=Math.round((checked/7)*100);
+  let verdict = score>=85 ? "SAFE - Good habits. You can browse, but still do not do banking on public WiFi." : score>=50 ? "MEDIUM - You did some things, but tick more boxes. Especially: Ask staff, No banking, Forget WiFi after." : "RISKY - Do not connect yet. Tick all boxes first. Ask the staff for the correct name, do not do banking.";
+  let missing=[];
+  if(!document.getElementById('w1').checked) missing.push('Ask the staff for the correct WiFi name');
+  if(!document.getElementById('w5').checked) missing.push('No banking or OTP on public WiFi');
+  if(!document.getElementById('w6').checked) missing.push('Forget WiFi after and turn OFF Auto-Connect');
+  if(!document.getElementById('w4').checked) missing.push('Use HTTPS lock icon only');
+  document.getElementById('wifiResult').innerHTML=`<b>WiFi Safety Score: ${score}/100 (${checked}/7 ticked)</b><br><b>${verdict}</b><br><br>${missing.length?'<b>Fix These First:</b><br>'+missing.join('<br>'):'You ticked all boxes. Excellent work.'}`;
+  if(checked===7) speak("Perfect. WiFi safety 100 percent.");
 }
-
 function checkExifFile(){
-  let file = document.getElementById('exifFile').files[0];
-  if(!file) return;
-  let reader = new FileReader();
-  reader.onload = function(e){
-    let bytes = new Uint8Array(e.target.result);
-    let text = "";
-    for(let i = 0; i < bytes.length; i++){
-      let c = bytes[i];
-      if(c >= 32 && c <= 126 || c == 0) text += String.fromCharCode(c);
-      else text += " ";
-    }
-    let hasExif = text.includes("Exif");
-    let hasGPS = text.includes("GPS");
-    let dateMatch = text.match(/(20\d\d|19\d\d)[:\-](0[1-9]|1[0-2])[:\-](0[1-9]|[12]\d|3[01])[ ]\d{2}[:]\d{2}[:]\d{2}/) || text.match(/(20\d\d|19\d\d)[:\-](0[1-9]|1[0-2])[:\-](0[1-9]|[12]\d|3[01])/);
-    let dateStr = dateMatch ? dateMatch[0].replace(/:/g,"-").replace(" ", " at ") : null;
-    let brands = ["Canon","Apple","Samsung","Xiaomi","TECNO","Infinix","Sony","Nikon","HUAWEI","Google","OPPO","vivo","Realme","OnePlus"];
-    let foundBrand = "Not detected";
-    for(let b of brands){
-      if(text.includes(b)){ foundBrand = b; break; }
-    }
-    let risk = hasGPS ? "🔴 HIGH RISK" : hasExif ? "🟡 MEDIUM - Has Hidden Data" : "🟢 LOW - No EXIF Found";
-    let msg = `<b>File:</b> ${file.name} (${Math.round(file.size/1024)} KB)<br><b>Result:</b> ${risk}<br>`;
-    msg += hasExif ? `✅ EXIF Found - Photo get hidden label<br>` : `✅ No EXIF Found - Good, photo clean<br>`;
-    msg += hasGPS ? `🚨 GPS Tag Found - This photo MIGHT contain location! DO NOT POST original! Use Remove Guide below!<br>` : `✅ No GPS Tag Found - No location tag detected<br>`;
-    msg += `📅 <b>Date Found:</b> ${dateStr ? dateStr + " (from photo)" : "Not found in this photo - e fit don already clean"}<br>`;
-    msg += `📷 <b>Camera Found:</b> ${foundBrand}<br><br>`;
-    msg += `<b>What to do:</b> If HIGH / MEDIUM, tap <b>HOW TO REMOVE EXIF</b> below for iPhone + Android steps, or take screenshot and post screenshot instead. This check NO upload your photo, NO show exact GPS coordinates to anybody. Only YOU see this.`;
-    document.getElementById('exifResult').innerHTML = msg;
-    speak(hasGPS ? "Warning! This photo might contain location. Do not post original!" : "Good! No GPS tag found.");
-  };
-  reader.readAsArrayBuffer(file.slice(0,600000));
+  let file=document.getElementById('exifFile').files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=function(e){
+    let bytes=new Uint8Array(e.target.result); let text=""; for(let i=0;i<bytes.length;i++){let c=bytes[i]; if(c>=32&&c<=126||c==0) text+=String.fromCharCode(c); else text+=" ";}
+    let hasExif=text.includes("Exif"); let hasGPS=text.includes("GPS");
+    let dateMatch=text.match(/(20\d\d|19\d\d)[:\-](0[1-9]|1[0-2])[:\-](0[1-9]|[12]\d|3[01])[ ]\d{2}[:]\d{2}[:]\d{2}/)||text.match(/(20\d\d|19\d\d)[:\-](0[1-9]|1[0-2])[:\-](0[1-9]|[12]\d|3[01])/);
+    let dateStr=dateMatch?dateMatch[0].replace(/:/g,"-").replace(" "," at "):null;
+    let brands=["Canon","Apple","Samsung","Xiaomi","TECNO","Infinix","Sony","Nikon","HUAWEI","Google","OPPO","vivo","Realme","OnePlus"]; let foundBrand="Not detected"; for(let b of brands){if(text.includes(b)){foundBrand=b;break;}}
+    let risk=hasGPS?"HIGH RISK":hasExif?"MEDIUM - Has Hidden Data":"LOW - No EXIF Found";
+    document.getElementById('exifResult').innerHTML=`<b>File:</b> ${file.name}<br><b>Result:</b> ${risk}<br>${hasGPS?'GPS Tag Found. This photo MIGHT contain location. DO NOT share the original.':'No GPS Tag Found.'}<br>Date Found: ${dateStr||'Not found'}<br>Camera Found: ${foundBrand}`;
+  }; reader.readAsArrayBuffer(file.slice(0,600000));
 }
-
-function calcSubnet(){
-  let ip = document.getElementById('subIP').value.trim();
-  let cidr = parseInt(document.getElementById('subCIDR').value);
-  if(!ip || isNaN(cidr)){ alert('Type IP + CIDR'); return; }
-  let parts = ip.split('.').map(Number);
-  let ipNum = ((parts[0] << 24) >>> 0) + (parts[1] << 16) + (parts[2] << 8) + parts[3];
-  let mask = cidr === 0 ? 0 : (0xFFFFFFFF << (32 - cidr)) >>> 0;
-  let net = (ipNum & mask) >>> 0;
-  let broad = (net | (~mask >>> 0)) >>> 0;
-  function toIP(n){ return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'); }
-  let total = Math.pow(2, 32 - cidr);
-  let usable = cidr >= 31 ? total : total - 2;
-  document.getElementById('subResult').innerHTML = `<b>Mask:</b> ${toIP(mask)}<br><b>Network:</b> ${toIP(net)}<br><b>Broadcast:</b> ${toIP(broad)}<br><b>Usable:</b> ${usable}`;
-}
-
-function toggleShare(){
-  let b = document.getElementById('shareBox');
-  let w = b.classList.contains('hidden');
-  hideAll();
-  if(w){
-    b.classList.remove('hidden');
-    document.getElementById('shareLink').value = window.location.href;
-  }
-}
-
-function copyShare(){
-  let v = document.getElementById('shareLink');
-  v.select();
-  document.execCommand('copy');
-  alert('Link Copied! ✅');
-}
-
-function updateHistCount(){
-  document.getElementById('histCount').innerText = history.length;
-}
-
-function updateCmdCount(){
-  document.getElementById('cmdCount').innerText = allCmds().length;
-}
-
-function saveToHistory(msg, score){
-  history.unshift({msg: msg.substring(0,120), score: score, date: new Date().toLocaleString()});
-  localStorage.setItem('roxy_history', JSON.stringify(history));
-  updateHistCount();
-}
-
-function renderHistory(){
-  let list = document.getElementById('histList');
-  if(history.length === 0){ list.innerHTML = '<p>No history yet.</p>'; return; }
-  list.innerHTML = history.map(h => `<div class="histItem"><b>${h.score}/100</b><br>${h.msg}</div>`).join('');
-}
-
-function clearHistory(){
-  history = [];
-  localStorage.removeItem('roxy_history');
-  updateHistCount();
-  renderHistory();
-}
-
-function renderCmds(){
-  let q = (document.getElementById('cmdSearch').value || '').toLowerCase();
-  let list = document.getElementById('cmdList');
-  let f = allCmds().filter(c => (c.t + c.c + c.d).toLowerCase().includes(q));
-  list.innerHTML = f.map(c => `<div class="cmdCard"><b>${c.t}</b><code>${c.c}</code><br>${c.d}</div>`).join('');
-}
-
-function renderLinux(){
-  let q = (document.getElementById('linuxSearch').value || '').toLowerCase();
-  let list = document.getElementById('linuxList');
-  let f = TROUBLE.filter(x => (x.n + x.sym + x.cmds).toLowerCase().includes(q));
-  list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.sym}<br><code>${x.cmds}</code></div>`).join('');
-}
-
-function renderShark(){
-  let q = (document.getElementById('sharkSearch').value || '').toLowerCase();
-  let list = document.getElementById('sharkList');
-  let f = SHARK.filter(x => (x.n + x.what + x.filter).toLowerCase().includes(q));
-  list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.filter}</code></div>`).join('');
-}
-
-function renderPy(){
-  let q = (document.getElementById('pySearch').value || '').toLowerCase();
-  let list = document.getElementById('pyList');
-  let f = PY.filter(x => (x.n + x.what + x.code).toLowerCase().includes(q));
-  list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.code}</code></div>`).join('');
-}
-
-function renderCareer(){
-  let q = (document.getElementById('careerSearch').value || '').toLowerCase();
-  let list = document.getElementById('careerList');
-  let f = CAREER.filter(x => (x.n + x.items + x.what).toLowerCase().includes(q));
-  list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join('');
-}
-
-function renderCyber(){
-  let q = (document.getElementById('cyberSearch').value || '').toLowerCase();
-  let list = document.getElementById('cyberList');
-  let f = CYBER.filter(x => (x.n + x.items + x.what).toLowerCase().includes(q));
-  list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}<br>${x.tip}</div>`).join('');
-}
-
-function renderAndroid(){
-  let q = (document.getElementById('androidSearch').value || '').toLowerCase();
-  let list = document.getElementById('androidList');
-  let f = ANDROID.filter(x => (x.n + x.what).toLowerCase().includes(q));
-  list.innerHTML = f.map(x => `<div class="toolCard"><b>📱 ${x.n}</b><br>${x.what}<br>💡 ${x.tip}</div>`).join('');
-}
-
-function renderRoot(){
-  let q = (document.getElementById('rootSearch').value || '').toLowerCase();
-  let list = document.getElementById('rootList');
-  let f = ROOT.filter(x => (x.n + x.what + x.tip).toLowerCase().includes(q));
-  list.innerHTML = f.map(x => `<div class="toolCard" style="border-color:#ffaa00;"><b style="color:#ffcc88;">${x.n}</b><br>${x.what}<br><span style="color:#ffcc88;">💡 ${x.tip}</span></div>`).join('');
-}
-
-function saveMyCmd(){
-  let t = document.getElementById('newCmdTitle').value.trim();
-  let c = document.getElementById('newCmdText').value.trim();
-  let d = document.getElementById('newCmdDesc').value.trim() || 'My saved command';
-  if(!t || !c){ alert('Type Title + Command!'); return; }
-  myCmds.unshift({t:t, c:c, d:d, tag:'mine'});
-  localStorage.setItem('roxy_cmds', JSON.stringify(myCmds));
-  updateCmdCount();
-  renderCmds();
-  alert('Saved! ✅');
-}
-
-function checkScam(){
-  let txt = document.getElementById('scamInput').value.trim();
-  if(!txt){ alert('Paste message first!'); return; }
-  let s = txt.toLowerCase().includes('otp') ? 80 : 20;
-  saveToHistory(txt, s);
-  document.getElementById('scamResult').innerHTML = `<b>Score: ${s}/100</b>`;
-}
-
-function checkPhish(){
-  let url = document.getElementById('phishInput').value.trim();
-  if(!url){ alert('Paste link!'); return; }
-  let s = url.toLowerCase().includes('.xyz') ? 80 : 20;
-  document.getElementById('phishResult').innerHTML = `<b>Danger: ${s}/100</b>`;
-}
-
-function startQuiz(){
-  quizIdx = 0;
-  quizScore = 0;
-  showQuizQ();
-}
-
-function showQuizQ(){
-  let area = document.getElementById('quizArea');
-  if(quizIdx >= QUIZ.length){
-    area.innerHTML = `<h2>You score ${quizScore}/10!</h2><button onclick="startQuiz()">PLAY AGAIN</button>`;
-    return;
-  }
-  let q = QUIZ[quizIdx];
-  area.innerHTML = `<b>Q ${quizIdx+1}/10</b><br><b>${q.q}</b>` + q.opts.map((o,i) => `<button class="quizOpt" onclick="answerQuiz(${i})">${o}</button>`).join('');
-}
-
-function answerQuiz(i){
-  let q = QUIZ[quizIdx];
-  if(i === q.ans){ quizScore++; speak("Correct!"); }
-  else{ alert("Wrong! Correct: " + q.opts[q.ans]); }
-  quizIdx++;
-  showQuizQ();
-}
-
-function addMsg(text, who){
-  let d = document.createElement('div');
-  d.className = 'msg ' + who;
-  d.innerHTML = `<b>${who === 'me' ? myName : 'ROXY 🐩'}:</b> ${text}<span class="time">${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>`;
-  chat.appendChild(d);
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function send(){
-  let t = inp.value.trim();
-  if(!t) return;
-  addMsg(t, 'me');
-  inp.value = '';
-  setTimeout(() => {
-    let ans = getReply(t);
-    addMsg(ans, 'roxy');
-    speak(ans);
-  }, 500);
-}
-
+function calcSubnet(){let ip=document.getElementById('subIP').value.trim();let cidr=parseInt(document.getElementById('subCIDR').value);if(!ip||isNaN(cidr)){alert('Type an IP address and CIDR.');return;}let parts=ip.split('.').map(Number);let ipNum=((parts[0]<<24)>>>0)+(parts[1]<<16)+(parts[2]<<8)+parts[3];let mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;let net=(ipNum&mask)>>>0;let broad=(net|(~mask>>>0))>>>0;function toIP(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}let total=Math.pow(2,32-cidr);let usable=cidr>=31?total:total-2;document.getElementById('subResult').innerHTML=`<b>Subnet Mask:</b> ${toIP(mask)}<br><b>Network Address:</b> ${toIP(net)}<br><b>Broadcast Address:</b> ${toIP(broad)}<br><b>Usable Hosts:</b> ${usable}`;}
+function toggleShare(){let b=document.getElementById('shareBox');let w=b.classList.contains('hidden');hideAll();if(w){b.classList.remove('hidden');document.getElementById('shareLink').value=window.location.href;}}
+function copyShare(){let v=document.getElementById('shareLink');v.select();document.execCommand('copy');alert('Link Copied.');}
+function updateHistCount(){document.getElementById('histCount').innerText=history.length;}
+function updateCmdCount(){document.getElementById('cmdCount').innerText=allCmds().length;}
+function saveToHistory(msg,score){history.unshift({msg:msg.substring(0,120),score:score,date:new Date().toLocaleString()});localStorage.setItem('roxy_history',JSON.stringify(history));updateHistCount();}
+function renderHistory(){let list=document.getElementById('histList');if(history.length===0){list.innerHTML='<p>No history yet.</p>';return;}list.innerHTML=history.map(h=>`<div class="histItem"><b>${h.score}/100</b><br>${h.msg}</div>`).join('');}
+function clearHistory(){history=[];localStorage.removeItem('roxy_history');updateHistCount();renderHistory();}
+function renderCmds(){let q=(document.getElementById('cmdSearch').value||'').toLowerCase();let list=document.getElementById('cmdList');let f=allCmds().filter(c=>(c.t+c.c+c.d).toLowerCase().includes(q));list.innerHTML=f.map(c=>`<div class="cmdCard"><b>${c.t}</b><code>${c.c}</code><br>${c.d}</div>`).join('');}
+function renderLinux(){let q=(document.getElementById('linuxSearch').value||'').toLowerCase();let list=document.getElementById('linuxList');let f=TROUBLE.filter(x=>(x.n+x.sym+x.cmds).toLowerCase().includes(q));list.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.sym}<br><code>${x.cmds}</code></div>`).join('');}
+function renderShark(){let q=(document.getElementById('sharkSearch').value||'').toLowerCase();let list=document.getElementById('sharkList');let f=SHARK.filter(x=>(x.n+x.what+x.filter).toLowerCase().includes(q));list.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.filter}</code></div>`).join('');}
+function renderPy(){let q=(document.getElementById('pySearch').value||'').toLowerCase();let list=document.getElementById('pyList');let f=PY.filter(x=>(x.n+x.what+x.code).toLowerCase().includes(q));list.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.code}</code></div>`).join('');}
+function renderCareer(){let q=(document.getElementById('careerSearch').value||'').toLowerCase();let list=document.getElementById('careerList');let f=CAREER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q));list.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join('');}
+function renderCyber(){let q=(document.getElementById('cyberSearch').value||'').toLowerCase();let list=document.getElementById('cyberList');let f=CYBER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q));list.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}<br>${x.tip}</div>`).join('');}
+function renderAndroid(){let q=(document.getElementById('androidSearch').value||'').toLowerCase();let list=document.getElementById('androidList');let f=ANDROID.filter(x=>(x.n+x.what).toLowerCase().includes(q));list.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}<br>${x.tip}</div>`).join('');}
+function renderRoot(){let q=(document.getElementById('rootSearch').value||'').toLowerCase();let list=document.getElementById('rootList');let f=ROOT.filter(x=>(x.n+x.what+x.tip).toLowerCase().includes(q));list.innerHTML=f.map(x=>`<div class="toolCard" style="border-color:#ffaa00;"><b style="color:#ffcc88;">${x.n}</b><br>${x.what}<br><span style="color:#ffcc88;">${x.tip}</span></div>`).join('');}
+function saveMyCmd(){let t=document.getElementById('newCmdTitle').value.trim();let c=document.getElementById('newCmdText').value.trim();let d=document.getElementById('newCmdDesc').value.trim()||'My saved command';if(!t||!c){alert('Type a Title and a Command.');return;}myCmds.unshift({t:t,c:c,d:d,tag:'mine'});localStorage.setItem('roxy_cmds',JSON.stringify(myCmds));updateCmdCount();renderCmds();alert('Saved.');}
+function checkScam(){let txt=document.getElementById('scamInput').value.trim();if(!txt){alert('Paste a message first.');return;}let s=txt.toLowerCase().includes('otp')?80:20;saveToHistory(txt,s);document.getElementById('scamResult').innerHTML=`<b>Score: ${s}/100</b>`;}
+function checkPhish(){let url=document.getElementById('phishInput').value.trim();if(!url){alert('Paste a link.');return;}let s=url.toLowerCase().includes('.xyz')?80:20;document.getElementById('phishResult').innerHTML=`<b>Danger: ${s}/100</b>`;}
+function startQuiz(){quizIdx=0;quizScore=0;showQuizQ();}
+function showQuizQ(){let area=document.getElementById('quizArea');if(quizIdx>=QUIZ.length){area.innerHTML=`<h2>You scored ${quizScore}/10.</h2><button onclick="startQuiz()">PLAY AGAIN</button>`;return;}let q=QUIZ[quizIdx];area.innerHTML=`<b>Question ${quizIdx+1}/10</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerQuiz(${i})">${o}</button>`).join('');}
+function answerQuiz(i){let q=QUIZ[quizIdx];if(i===q.ans){quizScore++;speak("Correct.");}else{alert("Wrong. The correct answer is: "+q.opts[q.ans]);}quizIdx++;showQuizQ();}
+function addMsg(text,who){let d=document.createElement('div');d.className='msg '+who;d.innerHTML=`<b>${who==='me'?myName:'ROXY'}:</b> ${text}<span class="time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function send(){let t=inp.value.trim();if(!t)return;addMsg(t,'me');inp.value='';setTimeout(()=>{let ans=getReply(t);addMsg(ans,'roxy');speak(ans);},500);}
 function getReply(text){
-  let t = text.toLowerCase();
-  if(t.includes('email') || t.includes('phishing email')) return `<b>📧 Email Checker!</b><br>Fear + Rush + Fake Link + Ask OTP = SCAM! Real bank NEVER ask OTP for email. Tap 📧 Email Checker, paste email, see score!`;
-  if(t.includes('wifi') || t.includes('evil twin')) return `<b>📶 WiFi Safety!</b><br>Evil Twin = Fake WiFi with SAME name! Ask staff for correct name, no do bank for public WiFi, forget WiFi after! Tap 📶 WiFi Safety, tick boxes, see your score!`;
-  if(t.includes('exif') || t.includes('gps') || t.includes('location') || t.includes('metadata')) return `<b>📍 EXIF Privacy!</b><br>EXIF na hidden label inside photo. Check YOUR OWN photo, turn OFF location, remove EXIF before posting. Never use another person photo to find them. Tap 📍 EXIF Privacy!`;
-  if(t.includes('good') || t.includes('bad') || t.includes('root')) return `<b>🔓 SOC Good vs Bad!</b><br>GOOD: Official unlock + Lab + Locked + S-ON. BAD: Unknown binary + adbd stay root + S-OFF. SOC: Isolate, save logs! Tap 🔓 Rooting SOC!`;
-  if(t.includes('android') || t.includes('partition')) return `<b>📱 Android!</b><br>bootloader=gate man, system=/system, data=/data photos. Tap 📱 Android!`;
-  if(t.includes('subnet') || t.includes('cidr')) return `<b>🌐 Subnetting!</b><br>/24=254, /25=126. Minus 2! Tap 🌐 Subnetting!`;
-  if(t.includes('cyber') || t.includes('openvas')) return `<b>🧰 CYBER!</b><br>Scan: OpenVAS, Test: Wireshark, Mobile: Frida, Report: Dradis. Tap 🧰 Cyber!`;
-  if(t.includes('ddos') || t.includes('attack')) return `<b>🛡️ Attacks!</b><br>Layer 3/4=ROAD, Layer 7=SHOP. Tap 🛡️ Attacks!`;
-  if(t.includes('windows')) return `<b>⌨️ Windows!</b><br>Windows+L Lock, Windows+E Files. Tap ⌨️ Windows!`;
-  if(t.includes('career')) return `<b>🧰 Career!</b><br>Tap 🧰 Career!`;
-  if(t.includes('python')) return `<b>🐍 PYTHON</b><br>Tap 🐍 Python!`;
-  if(t.includes('quiz')) return `<b>🎮 QUIZ!</b><br>Tap 🎮 Quiz!`;
-  if(t.includes('phish') || t.includes('link')) return `<b>🌐 PHISHING</b><br>Tap 🌐 Phishing!`;
-  if(t.includes('wireshark')) return `<b>🦈 WIRESHARK</b><br>Filters: http, dns, tls, arp, icmp`;
-  if(t.includes('nmap')) return `<b>Nmap</b><br>-sS, -sT, -O, -sV, -A`;
-  if(t.includes('linux')) return `<b>Linux</b><br>Tap 🐧 Linux Fix - 10 full troubleshooting!`;
-  if(t === "hi" || t === "hello") return `Hi ${myName}! Ask me: 'phishing email', 'wifi safety', 'exif gps', 'rooting good bad'!`;
-  if(t.includes('thank')) return `You are welcome, ${myName}!`;
-  if(t.includes('bye')) return `Good night, ${myName}!`;
-  return `Interesting! Ask me: 'phishing email', 'wifi safety', 'exif gps', 'rooting good bad'!`;
+  let t=text.toLowerCase();
+  if(t.includes('email')||t.includes('phishing email'))return `Phishing Email: Fear + Rush + Fake Link + Ask for OTP = SCAM. A real bank NEVER asks for OTP by email. Tap Email Checker, paste the email, see the score.`;
+  if(t.includes('wifi')||t.includes('evil twin'))return `WiFi Safety: Evil Twin is a fake WiFi with the SAME name. Ask the staff for the correct name, do not do banking on public WiFi, forget the WiFi after you leave. Tap WiFi Safety, tick the boxes, see your score.`;
+  if(t.includes('exif')||t.includes('gps'))return `EXIF Privacy: EXIF is hidden information inside a photo. Check YOUR OWN photo, turn OFF location, remove EXIF before posting. Never use another person's photo to find them. Tap EXIF Privacy.`;
+  if(t.includes('root'))return `Rooting: GOOD = Official unlock. BAD = adbd stays as root. Tap Rooting SOC.`;
+  if(t.includes('android'))return `Android: Bootloader is the gate keeper. Tap Android Partitions.`;
+  if(t.includes('subnet'))return `Subnetting: /24 = 254 hosts. Always minus 2. Tap Subnetting.`;
+  if(t.includes('cyber'))return `Cyber Tools: Scan, Test, Mobile, Report.`;
+  if(t.includes('ddos')||t.includes('attack'))return `Attacks: Layer 3 and 4 attack the road. Layer 7 attacks the shop.`;
+  if(t.includes('windows'))return `Windows: Windows + L locks the computer.`;
+  if(t.includes('career'))return `Career Tools: Tap Career Tools.`;
+  if(t.includes('python'))return `Python: Tap Python.`;
+  if(t.includes('quiz'))return `Quiz: Tap Quiz.`;
+  if(t.includes('phish')||t.includes('link'))return `Phishing: Tap Phishing Link Checker.`;
+  if(t.includes('wireshark'))return `Wireshark: Filters are http, dns, tls, arp, icmp.`;
+  if(t.includes('nmap'))return `Nmap: -sS, -sT, -O, -sV, -A`;
+  if(t.includes('linux'))return `Linux: Tap Linux Fix. It has 10 full troubleshooting guides.`;
+  if(t==="hi"||t==="hello")return `Hi ${myName}. Ask me: phishing email, wifi safety, exif gps, rooting good bad.`;
+  if(t.includes('thank'))return `You are welcome, ${myName}.`;
+  if(t.includes('bye'))return `Good night, ${myName}.`;
+  return `That is interesting. Ask me: phishing email, wifi safety, exif gps, rooting good bad.`;
 }
 </script>
 </body>
