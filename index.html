@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v7.7 - Facebook Style Menu</title>
+<title>ROXY v7.8 - All Together</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; display: flex; flex-direction: column; }
@@ -13,14 +13,12 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 .header p { font-size: 11px; color: #888; }
 .menuBtn { background: #00ff88; color: #000; border: none; padding: 10px 14px; border-radius: 10px; font-size: 20px; font-weight: bold; cursor: pointer; }
 .voiceBtn { background: #222; color: #fff; border: 1px solid #333; padding: 10px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; }
-/* SIDE MENU - Like Facebook */
 .sideMenu { position: fixed; top: 0; left: -280px; width: 280px; height: 100%; background: #111; border-right: 1px solid #333; z-index: 100; transition: 0.3s; overflow-y: auto; padding: 15px; }
 .sideMenu.open { left: 0; }
 .sideMenu h2 { color: #00ff88; font-size: 18px; margin-bottom: 4px; }
 .sideMenu p { color: #888; font-size: 12px; margin-bottom: 12px; }
 .sideMenu button { display: flex; gap: 10px; align-items: center; width: 100%; background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 12px; border-radius: 12px; margin-top: 8px; text-align: left; cursor: pointer; font-size: 13px; }
 .sideMenu button b { font-size: 18px; }
-.sideMenu button.active { border-color: #00ff88; background: #002200; }
 .closeBtn { background: #ff0055 !important; color: #fff !important; justify-content: center !important; }
 .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 90; display: none; }
 .overlay.show { display: block; }
@@ -36,18 +34,19 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 .roxy { background: #1a1a1a; border: 1px solid #333; align-self: flex-start; border-bottom-left-radius: 5px; }
 .roxy b { color: #00ff88; }
 .time { font-size: 10px; color: #888; display: block; margin-top: 4px; }
-.inputBox { display: flex; gap: 8px; padding: 12px; background: #111; border-top: 1px solid #222; }
-.inputBox input { flex: 1; padding: 13px; background: #000; color: #fff; border: 1px solid #333; border-radius: 25px; outline: none; }
-.sendBtn { background: #00ff88; color: #000; border: none; padding: 0 18px; border-radius: 25px; font-weight: bold; font-size: 18px; cursor: pointer; }
-.micBtn { background: #ff0055; color: #fff; border: none; padding: 0 15px; border-radius: 25px; font-size: 18px; cursor: pointer; }
+.inputBox { display: flex; gap: 6px; padding: 10px; background: #111; border-top: 1px solid #222; }
+.inputBox input { flex: 1; padding: 13px; background: #000; color: #fff; border: 1px solid #333; border-radius: 25px; outline: none; min-width: 0; }
+.sendBtn { background: #00ff88; color: #000; border: none; padding: 0 14px; border-radius: 25px; font-weight: bold; font-size: 14px; cursor: pointer; }
+.micBtn { background: #ff0055; color: #fff; border: none; padding: 0 12px; border-radius: 25px; font-size: 16px; cursor: pointer; }
+.enterBtn2 { background: #ffff00 !important; color: #000 !important; border: none; padding: 0 12px; border-radius: 25px; font-weight: bold; font-size: 13px; cursor: pointer; }
 .quick { display: flex; gap: 6px; padding: 8px 12px; background: #111; overflow-x: auto; }
 .quick button { background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 8px 12px; border-radius: 20px; white-space: nowrap; cursor: pointer; font-size: 12px; }
 .hidden { display: none !important; }
-.logout { background: #ff0055 !important; color: #fff !important; }
 .scamBox { background: #1a1a1a; border: 1px solid #ffaa00; border-radius: 15px; padding: 12px; margin: 0 12px 8px; }
 .scamBox h3 { color: #ffaa00; font-size: 15px; margin-bottom: 6px; }
 .scamBox textarea, .scamBox input { width: 100%; background: #000; color: #fff; border: 1px solid #333; border-radius: 10px; padding: 10px; min-height: 40px; outline: none; font-family: Arial; font-size: 14px; margin-top: 6px; }
 .scamBox button { background: #ffaa00; color: #000; border: none; padding: 10px; border-radius: 10px; font-weight: bold; width: 100%; margin-top: 8px; cursor: pointer; }
+.searchEnter { background: #00ff88 !important; color: #000 !important; }
 .toolCard { background: #000; border: 1px solid #333; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.5; }
 .toolCard code { background: #111; color: #00ff88; padding: 4px 6px; border-radius: 5px; display: block; margin: 4px 0; word-break: break-all; }
 .quizOpt { background: #000; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 10px; width: 100%; text-align: left; margin-top: 6px; cursor: pointer; font-size: 14px; }
@@ -55,121 +54,94 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 .timerBox { background: #ff0000; color: #fff; padding: 10px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; margin-top: 8px; }
 .timerBox.safe { background: #00ff88; color: #000; }
 .timerBox.warn { background: #ffaa00; color: #000; }
-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-th, td { border: 1px solid #333; padding: 6px; text-align: center; }
-th { background: #222; color: #00ff88; }
 </style>
 </head>
 <body>
-
 <div class="header">
-<div>
-<h1>ROXY <span>CHAT</span></h1>
-<p id="statusText">Online - v7.7 Facebook Menu</p>
+<div><h1>ROXY <span>CHAT</span></h1><p id="statusText">Online - v7.8 All Together</p></div>
+<div style="display:flex;gap:6px;"><button class="voiceBtn" id="voiceBtn" onclick="toggleVoice()">Voice: ON</button><button class="menuBtn" onclick="openMenu()">☰ Menu</button></div>
 </div>
-<div style="display:flex;gap:6px;">
-<button class="voiceBtn" id="voiceBtn" onclick="toggleVoice()">Voice: ON</button>
-<button class="menuBtn" onclick="openMenu()">☰ Menu</button>
-</div>
-</div>
-
-<!-- SIDE MENU - Like Facebook -->
 <div id="overlay" class="overlay" onclick="closeMenu()"></div>
 <div id="sideMenu" class="sideMenu">
-<h2>☰ ROXY Menu</h2>
-<p>Tap to open. Tap again to close. More space on main screen now.</p>
-<button onclick="openFromMenu('storyBox')"><b>📖</b> Story Mode - Hard Ones Explained</button>
-<button onclick="openFromMenu('systemBox')"><b>💻</b> System Master - Learn Today, Test Tomorrow - NEW INSIDE!</button>
+<h2>☰ ROXY Menu</h2><p>Tap to open. Small icons on one side, ROXY on face.</p>
+<button onclick="openFromMenu('systemBox')"><b>💻</b> System Master - NEW INSIDE!</button>
+<button onclick="openFromMenu('storyBox')"><b>📖</b> Story Mode</button>
 <button onclick="openFromMenu('scamBox')"><b>🛡️</b> Scam Checker</button>
-<button onclick="openFromMenu('scannerBox')"><b>🔍</b> Safe Scanner - Link + Email</button>
-<button onclick="openFromMenu('videoBox')"><b>🎬</b> Video Quiz - 10 Questions</button>
-<button onclick="openFromMenu('newBox')"><b>📝</b> New Quiz - 20 Questions</button>
-<button onclick="openFromMenu('megaBox')"><b>🔥</b> Mega Quiz - 30 Questions</button>
-<button onclick="openFromMenu('ultraBox')"><b>⏱️</b> Ultra Quiz - 40 + Timer</button>
-<button onclick="openFromMenu('cmdBox')"><b>⌨️</b> Commands Vault</button>
+<button onclick="openFromMenu('scannerBox')"><b>🔍</b> Safe Scanner</button>
+<button onclick="openFromMenu('videoBox')"><b>🎬</b> Video Quiz 10</button>
+<button onclick="openFromMenu('newBox')"><b>📝</b> New Quiz 20</button>
+<button onclick="openFromMenu('megaBox')"><b>🔥</b> Mega Quiz 30</button>
+<button onclick="openFromMenu('ultraBox')"><b>⏱️</b> Ultra Quiz 40 + Timer</button>
+<button onclick="openFromMenu('cmdBox')"><b>⌨️</b> Commands</button>
 <button onclick="openFromMenu('linuxBox')"><b>🐧</b> Linux Fix</button>
-<button onclick="openFromMenu('sharkBox')"><b>🦈</b> Wireshark Lab</button>
-<button onclick="openFromMenu('pyBox')"><b>🐍</b> Python For SOC</button>
-<button onclick="openFromMenu('phishBox')"><b>🎣</b> Phishing Link Checker</button>
-<button onclick="openFromMenu('careerBox')"><b>💼</b> Career Tools</button>
+<button onclick="openFromMenu('sharkBox')"><b>🦈</b> Wireshark</button>
+<button onclick="openFromMenu('pyBox')"><b>🐍</b> Python</button>
+<button onclick="openFromMenu('phishBox')"><b>🎣</b> Phishing Link</button>
+<button onclick="openFromMenu('careerBox')"><b>💼</b> Career</button>
 <button onclick="openFromMenu('cyberBox')"><b>🔐</b> Cyber Tools</button>
 <button onclick="openFromMenu('subnetBox')"><b>🌐</b> Subnetting</button>
-<button onclick="openFromMenu('androidBox')"><b>🤖</b> Android Partitions</button>
+<button onclick="openFromMenu('androidBox')"><b>🤖</b> Android</button>
 <button onclick="openFromMenu('rootBox')"><b>🔓</b> Rooting SOC</button>
-<button onclick="openFromMenu('exifBox')"><b>📸</b> EXIF Privacy</button>
+<button onclick="openFromMenu('exifBox')"><b>📸</b> EXIF</button>
 <button onclick="openFromMenu('emailBox')"><b>📧</b> Email Checker</button>
 <button onclick="openFromMenu('wifiBox')"><b>📶</b> WiFi Safety</button>
 <button onclick="openFromMenu('histBox')"><b>🕒</b> History</button>
-<button onclick="openFromMenu('shareBox')"><b>🔗</b> Share ROXY</button>
+<button onclick="openFromMenu('shareBox')"><b>🔗</b> Share</button>
 <button class="closeBtn" onclick="closeMenu()">✕ Close Menu</button>
 <button class="closeBtn" onclick="doLogout()">Logout</button>
 </div>
-
 <div class="login" id="loginScreen">
-<h2>Welcome to ROXY</h2>
-<p>Type your name to enter.</p>
+<h2>Welcome to ROXY</h2><p>Type your name to enter.</p>
 <input id="nameInput" placeholder="Your name, for example Roland" maxlength="20">
 <input id="pinInput" placeholder="Create a 4-digit PIN" maxlength="4" inputmode="numeric">
 <button onclick="doLogin()">Enter Chat</button>
 <button class="resetBtn" onclick="resetPin()">Forgot PIN? Tap to Reset</button>
 </div>
-
 <div id="chatScreen" class="hidden" style="display:flex;flex-direction:column;flex:1;">
-
-<!-- SYSTEM MASTER INSIDE ROXY -->
 <div id="systemBox" class="scamBox hidden" style="border-color:#00ff88;">
-<h3 style="color:#aaffcc;">💻 SYSTEM MASTER - Inside ROXY - Learn Today, Test Tomorrow</h3>
-<p style="font-size:13px;line-height:1.6;">TODAY: Read quotes, tap 🔊 to hear ROXY speak.<br>TOMORROW: Do test by yourself, do not look at quotes.</p>
+<h3 style="color:#aaffcc;">💻 SYSTEM MASTER - Learn Today, Test Tomorrow</h3>
+<p style="font-size:13px;line-height:1.6;">TODAY: Read quotes, tap 🔊 to hear. TOMORROW: Do test by yourself.</p>
 <div id="quotes"></div>
-<button style="background:#ff00ff;color:#fff;" onclick="speakAllQuotes()">🔊 SPEAK ALL QUOTES - Like Teacher</button>
-<h3 style="color:#ff8888;margin-top:14px;">📝 TOMORROW - SYSTEM TEST - 20 Questions</h3>
+<button style="background:#ff00ff;color:#fff;" onclick="speakAllQuotes()">🔊 SPEAK ALL QUOTES</button>
+<h3 style="color:#ff8888;margin-top:14px;">📝 TOMORROW - SYSTEM TEST 20</h3>
 <div id="systemQuizArea"></div>
 <button style="background:#ff0000;color:#fff;" onclick="startSystemQuiz()">START SYSTEM TEST - 20 QUESTIONS</button>
 </div>
-
 <div id="storyBox" class="scamBox hidden" style="border-color:#ff00ff;">
 <h3 style="color:#ff88ff;">📖 STORY MODE</h3>
-<input id="storySearch" placeholder="Search story, for example: honeypot..." oninput="renderStories()">
+<input id="storySearch" placeholder="Search story..." oninput="renderStories()">
+<button class="searchEnter" onclick="renderStories()">🔍 SEARCH - Tap ENTER Here</button>
 <div id="storyList"></div>
 </div>
-
-<div id="scamBox" class="scamBox hidden"><h3>Scam Checker</h3><textarea id="scamInput" placeholder="Paste a message"></textarea><button onclick="checkScam()">CHECK NOW</button><div id="scamResult"></div></div>
+<div id="scamBox" class="scamBox hidden"><h3>Scam Checker</h3><textarea id="scamInput" placeholder="Paste a message"></textarea><button onclick="checkScam()">CHECK NOW - ENTER</button><div id="scamResult"></div></div>
 <div id="histBox" class="scamBox hidden" style="border-color:#00aaff;"><h3>History</h3><div id="histList"></div><button style="background:#ff0055;color:#fff;" onclick="clearHistory()">Clear</button></div>
-<div id="cmdBox" class="scamBox hidden" style="border-color:#aa00ff;"><h3>Command Vault</h3><input id="cmdSearch" placeholder="Search..." oninput="renderCmds()"><div id="cmdList"></div></div>
-<div id="linuxBox" class="scamBox hidden" style="border-color:#ff0055;"><h3>Linux Fix</h3><input id="linuxSearch" placeholder="Search..." oninput="renderLinux()"><div id="linuxList"></div></div>
-<div id="sharkBox" class="scamBox hidden" style="border-color:#00ffff;"><h3>Wireshark Lab</h3><input id="sharkSearch" placeholder="Search..." oninput="renderShark()"><div id="sharkList"></div></div>
-<div id="pyBox" class="scamBox hidden" style="border-color:#ffdd00;"><h3>Python</h3><input id="pySearch" placeholder="Search..." oninput="renderPy()"><div id="pyList"></div></div>
-<div id="quizBox" class="scamBox hidden" style="border-color:#00ff00;"><h3>Quiz</h3><div id="quizArea"></div><button style="background:#00ff00;color:#000;" onclick="startQuiz()">START QUIZ</button></div>
-<div id="phishBox" class="scamBox hidden" style="border-color:#ff6600;"><h3>Phishing Link</h3><input id="phishInput" placeholder="Paste link"><button style="background:#ff6600;color:#fff;" onclick="checkPhish()">CHECK LINK</button><div id="phishResult"></div></div>
-<div id="careerBox" class="scamBox hidden" style="border-color:#ff00aa;"><h3>Career Tools</h3><input id="careerSearch" placeholder="Search..." oninput="renderCareer()"><div id="careerList"></div></div>
-<div id="ddosBox" class="scamBox hidden" style="border-color:#dc2626;"><h3>Attacks</h3><p>Layer 3/4 attack network. Layer 7 attacks app.</p></div>
-<div id="winBox" class="scamBox hidden" style="border-color:#2563eb;"><h3>Windows</h3><p>Ctrl+C Copy, Ctrl+V Paste, Windows+L Lock</p></div>
-<div id="cyberBox" class="scamBox hidden" style="border-color:#ff0055;"><h3>Cyber Tools</h3><input id="cyberSearch" placeholder="Search..." oninput="renderCyber()"><div id="cyberList"></div></div>
-<div id="subnetBox" class="scamBox hidden" style="border-color:#00ff88;"><h3>Subnetting</h3><p>/24 = 254 hosts.</p><input id="subIP" value="192.168.1.0"><input id="subCIDR" value="24"><button style="background:#00ff88;color:#000;" onclick="calcSubnet()">CALCULATE</button><div id="subResult"></div></div>
-<div id="androidBox" class="scamBox hidden" style="border-color:#3ddc84;"><h3>Android</h3><input id="androidSearch" placeholder="Search..." oninput="renderAndroid()"><div id="androidList"></div></div>
-<div id="rootBox" class="scamBox hidden" style="border-color:#ffaa00;"><h3>Rooting SOC</h3><input id="rootSearch" placeholder="Search..." oninput="renderRoot()"><div id="rootList"></div></div>
-<div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;"><h3>EXIF</h3><p>Only check YOUR OWN photo.</p><input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()"><button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">CHOOSE MY PHOTO</button><div id="exifResult"></div></div>
-<div id="emailBox" class="scamBox hidden" style="border-color:#2563eb;"><h3>Email Checker</h3><textarea id="emailInput" placeholder="Paste email..."></textarea><input id="emailSender" placeholder="Sender email"><button style="background:#2563eb;color:#fff;" onclick="checkEmail()">CHECK EMAIL</button><div id="emailResult"></div></div>
-<div id="wifiBox" class="scamBox hidden" style="border-color:#00ffff;"><h3>WiFi Safety</h3><div class="checkItem" style="display:flex;gap:10px;"><input type="checkbox" id="w1" onchange="calcWifi()"><div><b>Asked staff for WiFi name</b></div></div><div class="checkItem" style="display:flex;gap:10px;"><input type="checkbox" id="w2" onchange="calcWifi()"><div><b>WiFi has password</b></div></div><div class="checkItem" style="display:flex;gap:10px;"><input type="checkbox" id="w3" onchange="calcWifi()"><div><b>No two WiFi same name</b></div></div><div class="checkItem" style="display:flex;gap:10px;"><input type="checkbox" id="w4" onchange="calcWifi()"><div><b>HTTPS only</b></div></div><div class="checkItem" style="display:flex;gap:10px;"><input type="checkbox" id="w5" onchange="calcWifi()"><div><b>No banking on public WiFi</b></div></div><div id="wifiResult">Tick boxes.</div></div>
-
-<div id="videoBox" class="scamBox hidden" style="border-color:#ffcc00;"><h3 style="color:#ffcc00;">VIDEO QUIZ 10</h3><div id="videoQuizArea"></div><button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="videoStudy"></div></div>
-<div id="newBox" class="scamBox hidden" style="border-color:#00ff00;"><h3 style="color:#aaffaa;">NEW QUIZ 20</h3><div id="newQuizArea"></div><button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="newStudy"></div></div>
-<div id="megaBox" class="scamBox hidden" style="border-color:#ff0000;"><h3 style="color:#ff8888;">MEGA QUIZ 30</h3><div id="megaQuizArea"></div><button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="megaStudy"></div></div>
-
+<div id="cmdBox" class="scamBox hidden" style="border-color:#aa00ff;"><h3>Command Vault</h3><input id="cmdSearch" placeholder="Search commands..." oninput="renderCmds()"><button class="searchEnter" onclick="renderCmds()">🔍 SEARCH - Tap ENTER Here</button><div id="cmdList"></div></div>
+<div id="linuxBox" class="scamBox hidden" style="border-color:#ff0055;"><h3>Linux Fix</h3><input id="linuxSearch" placeholder="Search linux..." oninput="renderLinux()"><button class="searchEnter" onclick="renderLinux()">🔍 SEARCH - Tap ENTER Here</button><div id="linuxList"></div></div>
+<div id="sharkBox" class="scamBox hidden" style="border-color:#00ffff;"><h3>Wireshark Lab</h3><input id="sharkSearch" placeholder="Search wireshark..." oninput="renderShark()"><button class="searchEnter" onclick="renderShark()">🔍 SEARCH - Tap ENTER Here</button><div id="sharkList"></div></div>
+<div id="pyBox" class="scamBox hidden" style="border-color:#ffdd00;"><h3>Python</h3><input id="pySearch" placeholder="Search python..." oninput="renderPy()"><button class="searchEnter" onclick="renderPy()">🔍 SEARCH - Tap ENTER Here</button><div id="pyList"></div></div>
+<div id="phishBox" class="scamBox hidden" style="border-color:#ff6600;"><h3>Phishing Link</h3><input id="phishInput" placeholder="Paste link"><button style="background:#ff6600;color:#fff;" onclick="checkPhish()">CHECK LINK - ENTER</button><div id="phishResult"></div></div>
+<div id="careerBox" class="scamBox hidden" style="border-color:#ff00aa;"><h3>Career Tools</h3><input id="careerSearch" placeholder="Search career..." oninput="renderCareer()"><button class="searchEnter" onclick="renderCareer()">🔍 SEARCH - Tap ENTER Here</button><div id="careerList"></div></div>
+<div id="cyberBox" class="scamBox hidden" style="border-color:#ff0055;"><h3>Cyber Tools</h3><input id="cyberSearch" placeholder="Search cyber..." oninput="renderCyber()"><button class="searchEnter" onclick="renderCyber()">🔍 SEARCH - Tap ENTER Here</button><div id="cyberList"></div></div>
+<div id="subnetBox" class="scamBox hidden" style="border-color:#00ff88;"><h3>Subnetting</h3><p>/24 = 254 hosts.</p><input id="subIP" value="192.168.1.0"><input id="subCIDR" value="24"><button style="background:#00ff88;color:#000;" onclick="calcSubnet()">CALCULATE - ENTER</button><div id="subResult"></div></div>
+<div id="androidBox" class="scamBox hidden" style="border-color:#3ddc84;"><h3>Android</h3><input id="androidSearch" placeholder="Search android..." oninput="renderAndroid()"><button class="searchEnter" onclick="renderAndroid()">🔍 SEARCH - Tap ENTER Here</button><div id="androidList"></div></div>
+<div id="rootBox" class="scamBox hidden" style="border-color:#ffaa00;"><h3>Rooting SOC</h3><input id="rootSearch" placeholder="Search rooting..." oninput="renderRoot()"><button class="searchEnter" onclick="renderRoot()">🔍 SEARCH - Tap ENTER Here</button><div id="rootList"></div></div>
+<div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;"><h3>EXIF</h3><p>Only check YOUR OWN photo.</p><input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()"><button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">CHOOSE MY PHOTO - ENTER</button><div id="exifResult"></div></div>
+<div id="emailBox" class="scamBox hidden" style="border-color:#2563eb;"><h3>Email Checker</h3><textarea id="emailInput" placeholder="Paste email..."></textarea><input id="emailSender" placeholder="Sender email"><button style="background:#2563eb;color:#fff;" onclick="checkEmail()">CHECK EMAIL - ENTER</button><div id="emailResult"></div></div>
+<div id="wifiBox" class="scamBox hidden" style="border-color:#00ffff;"><h3>WiFi Safety</h3><div><input type="checkbox" id="w1" onchange="calcWifi()"> Asked staff for WiFi name</div><div><input type="checkbox" id="w2" onchange="calcWifi()"> WiFi has password</div><div><input type="checkbox" id="w3" onchange="calcWifi()"> No two WiFi same name</div><div><input type="checkbox" id="w4" onchange="calcWifi()"> HTTPS only</div><div><input type="checkbox" id="w5" onchange="calcWifi()"> No banking on public WiFi</div><div id="wifiResult">Tick boxes.</div></div>
+<div id="videoBox" class="scamBox hidden" style="border-color:#ffcc00;"><h3 style="color:#ffcc00;">VIDEO QUIZ 10</h3><div id="videoQuizArea"></div><button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="videoStudy"></div></div>
+<div id="newBox" class="scamBox hidden" style="border-color:#00ff00;"><h3 style="color:#aaffaa;">NEW QUIZ 20</h3><div id="newQuizArea"></div><button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="newStudy"></div></div>
+<div id="megaBox" class="scamBox hidden" style="border-color:#ff0000;"><h3 style="color:#ff8888;">MEGA QUIZ 30</h3><div id="megaQuizArea"></div><button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="megaStudy"></div></div>
 <div id="ultraBox" class="scamBox hidden" style="border-color:#ff00ff;">
 <h3 style="color:#ff88ff;">ULTRA QUIZ 40 + TIMER</h3>
 <div id="ultraTimer" class="timerBox safe hidden">⏱️ Time Left: 30s</div>
 <div id="ultraQuizArea"></div>
-<button style="background:#ff00ff;color:#fff;" onclick="startUltraQuiz()">START ULTRA QUIZ</button>
+<button style="background:#ff00ff;color:#fff;" onclick="startUltraQuiz()">START ULTRA QUIZ - ENTER</button>
 <div style="margin-top:10px;"><button style="background:#222;color:#fff;" onclick="setUltraTime(30)">Timer: 30s</button><button style="background:#222;color:#fff;" onclick="setUltraTime(60)">Timer: 60s</button><button style="background:#222;color:#fff;" onclick="setUltraTime(0)">Timer: OFF</button></div>
 <p id="ultraTimerSetting" style="font-size:12px;margin-top:6px;">Current Timer: 30 seconds</p>
-<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3>
-<div id="ultraStudy"></div>
+<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="ultraStudy"></div>
 </div>
-
-<div id="scannerBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">🔍 SAFE SCANNER</h3><p>Paste link or email FIRST. Do NOT click.</p><input id="scannerLink" placeholder="Paste link or email"><input id="scannerSender" placeholder="Sender email"><button style="background:#00ff88;color:#000;" onclick="scanMain()">SCAN NOW</button><div id="scannerResult"></div></div>
-<div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;"><h3>Share</h3><input id="shareLink" readonly><button style="background:#00ff88;color:#000;" onclick="copyShare()">COPY LINK</button></div>
-
+<div id="scannerBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">🔍 SAFE SCANNER</h3><p>Paste link or email FIRST. Do NOT click.</p><input id="scannerLink" placeholder="Paste link or email"><input id="scannerSender" placeholder="Sender email"><button style="background:#00ff88;color:#000;" onclick="scanMain()">SCAN NOW - ENTER</button><div id="scannerResult"></div></div>
+<div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;"><h3>Share</h3><input id="shareLink" readonly><button style="background:#00ff88;color:#000;" onclick="copyShare()">COPY LINK - ENTER</button></div>
 <div class="quick">
 <button onclick="quickAsk('system master')">System Master</button>
 <button onclick="quickAsk('story mode')">Story Mode</button>
@@ -179,156 +151,72 @@ th { background: #222; color: #00ff88; }
 <div class="chat" id="chat"></div>
 <div class="inputBox">
 <button class="micBtn" onclick="startMic()">Mic</button>
-<input id="inp" placeholder="Ask ROXY: system master, story mode..." onkeypress="if(event.key==='Enter')send()">
+<input id="inp" placeholder="Ask ROXY..." onkeypress="if(event.key==='Enter')send()">
+<button class="enterBtn2" onclick="send()">ENTER ⏎</button>
 <button class="sendBtn" onclick="send()">Send</button>
 </div>
 </div>
 <script>
 let chat=document.getElementById('chat');let inp=document.getElementById('inp');let voiceOn=true;let myName=localStorage.getItem('roxy_name')||'';let savedPin=localStorage.getItem('roxy_pin')||'';let history=JSON.parse(localStorage.getItem('roxy_history')||'[]');
-// MENU - Facebook style
 function openMenu(){ document.getElementById('sideMenu').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
 function closeMenu(){ document.getElementById('sideMenu').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
-function openFromMenu(id){
-  hideAll();
-  document.getElementById(id).classList.remove('hidden');
-  closeMenu();
-  if(id==='systemBox') renderSystemQuotes();
-  if(id==='storyBox') renderStories();
-  if(id==='videoBox') renderVideoStudy();
-  if(id==='newBox') renderNewStudy();
-  if(id==='megaBox') renderMegaStudy();
-  if(id==='ultraBox') renderUltraStudy();
-}
-// SYSTEM MASTER - Inside Roxy
-let SYS_QUOTES=[
-"Operating System is the boss of the computer. Without OS, computer cannot work.",
-"CPU is the brain of the computer. It thinks and decides.",
-"RAM is short memory. When you turn off computer, RAM forgets everything.",
-"ROM is long memory. Even when you turn off computer, ROM still remembers.",
-"Hard Disk is the store room. It keeps your photos, videos, and files.",
-"Motherboard is the mother. All parts connect to the mother.",
-"Kernel is the heart of the OS. It talks to hardware and software.",
-"Driver is a translator. It helps computer talk to printer, mouse, and keyboard.",
-"Software is what you cannot touch, like WhatsApp. Hardware is what you can touch, like phone.",
-"System Update is like medicine. It fixes holes and makes system strong."
-];
-let SYS_QUIZ=[
-{q:'1. What is Operating System?',opts:['Boss of computer','A game','A phone'],ans:0,explain:'OS is boss.'},
-{q:'2. What is CPU?',opts:['Brain','Store room','Mother'],ans:0,explain:'CPU thinks.'},
-{q:'3. What is RAM?',opts:['Long memory','Short memory, forgets when off','Store room'],ans:1,explain:'RAM forgets.'},
-{q:'4. What is ROM?',opts:['Short memory','Long memory, remembers even when off','Game'],ans:1,explain:'ROM remembers.'},
-{q:'5. What is Hard Disk?',opts:['Brain','Store room for photos','Translator'],ans:1,explain:'Keeps files.'},
-{q:'6. What is Motherboard?',opts:['Mother, all parts connect','Brain','Translator'],ans:0,explain:'All parts connect.'},
-{q:'7. What is Kernel?',opts:['Heart of OS','Game','Store room'],ans:0,explain:'Talks to hardware.'},
-{q:'8. What is Driver?',opts:['Car driver','Translator for printer, mouse','Brain'],ans:1,explain:'Helps talk to printer.'},
-{q:'9. Software vs Hardware?',opts:['Software cannot touch, Hardware can touch','Both touch','Both cannot touch'],ans:0,explain:'WhatsApp software, phone hardware.'},
-{q:'10. System Update?',opts:['Medicine, fixes holes','Deletes files','Makes slow'],ans:0,explain:'Update = Medicine.'},
-{q:'11. Windows?',opts:['Operating System','CPU','Hard Disk'],ans:0,explain:'Windows is OS.'},
-{q:'12. Android?',opts:['CPU','Operating System for phones','Printer'],ans:1,explain:'Android OS for phones.'},
-{q:'13. Linux?',opts:['Game','Operating System','Mouse'],ans:1,explain:'Linux is OS.'},
-{q:'14. BIOS?',opts:['First program that starts computer','Game','File'],ans:0,explain:'BIOS wakes computer.'},
-{q:'15. File?',opts:['Photo, document, video saved','CPU','Wire'],ans:0,explain:'File = Saved thing.'},
-{q:'16. Folder?',opts:['Box that keeps many files','CPU','Game'],ans:0,explain:'Folder = Box.'},
-{q:'17. Virus?',opts:['Bad software harms system','Good software','Driver'],ans:0,explain:'Virus harms.'},
-{q:'18. Antivirus?',opts:['Medicine to remove virus','Game','CPU'],ans:0,explain:'Antivirus is doctor.'},
-{q:'19. Password?',opts:['Key to enter system','File','Game'],ans:0,explain:'Password = Key.'},
-{q:'20. Backup?',opts:['Second copy of files','Deleting files','Virus'],ans:0,explain:'Backup = Second copy.'}
-];
+function openFromMenu(id){ hideAll(); document.getElementById(id).classList.remove('hidden'); closeMenu(); if(id==='systemBox') renderSystemQuotes(); if(id==='storyBox') renderStories(); if(id==='videoBox') renderVideoStudy(); if(id==='newBox') renderNewStudy(); if(id==='megaBox') renderMegaStudy(); if(id==='ultraBox') renderUltraStudy(); if(id==='cmdBox') renderCmds(); if(id==='linuxBox') renderLinux(); if(id==='sharkBox') renderShark(); if(id==='pyBox') renderPy(); if(id==='careerBox') renderCareer(); if(id==='cyberBox') renderCyber(); if(id==='androidBox') renderAndroid(); if(id==='rootBox') renderRoot(); if(id==='histBox') renderHistory(); if(id==='shareBox') document.getElementById('shareLink').value=window.location.href; }
+let SYS_QUOTES=["Operating System is the boss of the computer. Without OS, computer cannot work.","CPU is the brain of the computer. It thinks and decides.","RAM is short memory. When you turn off computer, RAM forgets everything.","ROM is long memory. Even when you turn off computer, ROM still remembers.","Hard Disk is the store room. It keeps your photos, videos, and files.","Motherboard is the mother. All parts connect to the mother.","Kernel is the heart of the OS. It talks to hardware and software.","Driver is a translator. It helps computer talk to printer, mouse, and keyboard.","Software is what you cannot touch, like WhatsApp. Hardware is what you can touch, like phone.","System Update is like medicine. It fixes holes and makes system strong."];
+let SYS_QUIZ=[{q:'1. What is OS?',opts:['Boss of computer','A game','A phone'],ans:0,explain:'OS is boss.'},{q:'2. CPU?',opts:['Brain','Store room','Mother'],ans:0,explain:'CPU thinks.'},{q:'3. RAM?',opts:['Long memory','Short memory, forgets when off','Store room'],ans:1,explain:'RAM forgets.'},{q:'4. ROM?',opts:['Short memory','Long memory, remembers even when off','Game'],ans:1,explain:'ROM remembers.'},{q:'5. Hard Disk?',opts:['Brain','Store room for photos','Translator'],ans:1,explain:'Keeps files.'},{q:'6. Motherboard?',opts:['Mother, all parts connect','Brain','Translator'],ans:0,explain:'All parts connect.'},{q:'7. Kernel?',opts:['Heart of OS','Game','Store room'],ans:0,explain:'Talks to hardware.'},{q:'8. Driver?',opts:['Car driver','Translator for printer','Brain'],ans:1,explain:'Helps talk to printer.'},{q:'9. Software vs Hardware?',opts:['Software cannot touch, Hardware can touch','Both touch','Both cannot touch'],ans:0,explain:'WhatsApp software, phone hardware.'},{q:'10. Update?',opts:['Medicine, fixes holes','Deletes files','Makes slow'],ans:0,explain:'Update = Medicine.'},{q:'11. Windows?',opts:['Operating System','CPU','Hard Disk'],ans:0,explain:'Windows is OS.'},{q:'12. Android?',opts:['CPU','OS for phones','Printer'],ans:1,explain:'Android OS for phones.'},{q:'13. Linux?',opts:['Game','Operating System','Mouse'],ans:1,explain:'Linux is OS.'},{q:'14. BIOS?',opts:['First program that starts computer','Game','File'],ans:0,explain:'BIOS wakes computer.'},{q:'15. File?',opts:['Photo, document, video saved','CPU','Wire'],ans:0,explain:'File = Saved thing.'},{q:'16. Folder?',opts:['Box that keeps many files','CPU','Game'],ans:0,explain:'Folder = Box.'},{q:'17. Virus?',opts:['Bad software harms system','Good software','Driver'],ans:0,explain:'Virus harms.'},{q:'18. Antivirus?',opts:['Medicine to remove virus','Game','CPU'],ans:0,explain:'Antivirus is doctor.'},{q:'19. Password?',opts:['Key to enter system','File','Game'],ans:0,explain:'Password = Key.'},{q:'20. Backup?',opts:['Second copy','Deleting files','Virus'],ans:0,explain:'Backup = Second copy.'}];
 let sysIdx=0, sysScore=0;
 function renderSystemQuotes(){ document.getElementById('quotes').innerHTML = SYS_QUOTES.map((q,i)=>`<div class="toolCard" style="border-color:#00ff88;"><b style="color:#aaffaa;">Quote ${i+1}</b><br>"${q}"<br><button style="background:#ff00ff;color:#fff;" onclick="speakQuote(${i})">🔊 HEAR THIS QUOTE SPEAK</button></div>`).join(''); }
 function speakQuote(i){ speak(SYS_QUOTES[i]); }
 function speakAllQuotes(){ speak("System Master Quotes. " + SYS_QUOTES.join(" ")); }
 function startSystemQuiz(){ sysIdx=0; sysScore=0; showSysQ(); }
-function showSysQ(){ let a=document.getElementById('systemQuizArea'); if(sysIdx>=SYS_QUIZ.length){ a.innerHTML=`<h2>You scored ${sysScore} / 20</h2><p>${sysScore===20?"PERFECT! You are SYSTEM MASTER!":sysScore>=15?"Great! Almost Master!":"Good try. Learn quotes again today, test again tomorrow."}</p><button onclick="startSystemQuiz()">TRY AGAIN</button>`; return; } let q=SYS_QUIZ[sysIdx]; a.innerHTML=`<b>Question ${sysIdx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerSys(${i})">${i+1}. ${o}</button>`).join(''); }
+function showSysQ(){ let a=document.getElementById('systemQuizArea'); if(sysIdx>=SYS_QUIZ.length){ a.innerHTML=`<h2>You scored ${sysScore} / 20</h2><p>${sysScore===20?"PERFECT! SYSTEM MASTER!":sysScore>=15?"Great! Almost Master!":"Good try. Learn quotes again today, test again tomorrow."}</p><button onclick="startSystemQuiz()">TRY AGAIN - ENTER</button>`; return; } let q=SYS_QUIZ[sysIdx]; a.innerHTML=`<b>Question ${sysIdx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerSys(${i})">${i+1}. ${o}</button>`).join(''); }
 function answerSys(i){ let q=SYS_QUIZ[sysIdx]; if(i===q.ans){ sysScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } sysIdx++; showSysQ(); }
-// STORIES
-let STORIES=[
-{n:'12. Man-In-The-Middle - STORY',story:'You send letter to friend. Stranger opens letter, reads, changes, closes. Friend thinks letter is from you. In computer: Hacker sits in middle, reads password.',remember:'Remember: Stranger in middle reading letter.'},
-{n:'13. Honeypot - STORY',story:'Farmer puts ONE yam outside, easy to steal. He hides behind tree, watches. Thief steals yam, farmer catches him. SOC puts fake computer to catch hacker.',remember:'Remember: Trap yam.'},
-{n:'14. Botnet - STORY',story:'One man controls 1,000 zombies. All attack one shop. Shop falls. One hacker controls 1,000 hacked computers.',remember:'Remember: One hacker, many zombies.'},
-{n:'15. Rootkit - STORY',story:'Thief hides under your bed. You check room, cannot see him because very deep.',remember:'Remember: Thief under bed.'},
-{n:'16. Logic Bomb - STORY',story:'Bomb in house will explode Friday 12pm. It waits. Bad code waits for date.',remember:'Remember: Bomb waits for date.'},
-{n:'17. Privilege Escalation - STORY',story:'Student can only enter classroom. Principal can enter every room. Student finds Principals key, becomes Principal.',remember:'Remember: Student becomes Principal.'},
-{n:'18. Least Privilege - STORY',story:'Cleaner needs toilet key, NOT vault key. Cashier needs cash box key, NOT vault key.',remember:'Remember: Cleaner gets toilet key, NOT vault key.'},
-{n:'19. Pretexting - STORY',story:'Thief calls: I am from MTN, send OTP. He is NOT from MTN. Fake story = Pretext.',remember:'Remember: Fake story.'}
-];
-let DEFAULT_CMDS=[{t:'Nmap Scan',c:'nmap 192.168.1.1',d:'Check ports.',tag:'nmap'},{t:'Wireshark',c:'wireshark',d:'Capture.',tag:'wireshark'}];
-let TROUBLE=[{n:'1. Disk Full',sym:'No space',cmds:'df -h'},{n:'2. High CPU',sym:'Slow',cmds:'top'}];
-let SHARK=[{n:'1. Capture',what:'Capture packets.',filter:'wireshark'},{n:'2. HTTP',what:'No lock.',filter:'http'}];
-let PY=[{n:'1. Print',what:'Show text.',code:'print("Hello Roland")'}];
-let CAREER=[{n:'1. OS',items:'Linux | Windows',what:'Main system.'}];
-let CYBER=[{n:'1. Scanning',items:'OpenVAS',what:'Find weakness.'}];
-let ANDROID=[{n:'1. bootloader',what:'Starts hardware.'}];
-let ROOT=[{n:'1. Locked',what:'Locked, needs flaw.'}];
-let QUIZ=[{q:'1. Nmap?',opts:['Watch movies','Scan network','Send email'],ans:1}];
+let STORIES=[{n:'12. Man-In-The-Middle',story:'You send letter to friend. Stranger opens letter, reads, changes, closes. Friend thinks letter is from you.',remember:'Remember: Stranger in middle.'},{n:'13. Honeypot',story:'Farmer puts ONE yam outside, easy to steal. He hides behind tree, watches. Thief steals yam, farmer catches him.',remember:'Remember: Trap yam.'},{n:'14. Botnet',story:'One man controls 1,000 zombies. All attack one shop. Shop falls.',remember:'Remember: One hacker, many zombies.'},{n:'15. Rootkit',story:'Thief hides under your bed. You check room, cannot see him because very deep.',remember:'Remember: Thief under bed.'},{n:'16. Logic Bomb',story:'Bomb will explode Friday 12pm. It waits. Bad code waits for date.',remember:'Remember: Bomb waits for date.'},{n:'17. Privilege Escalation',story:'Student can only enter classroom. Principal can enter every room. Student finds Principals key, becomes Principal.',remember:'Remember: Student becomes Principal.'},{n:'18. Least Privilege',story:'Cleaner needs toilet key, NOT vault key. Cashier needs cash box key, NOT vault key.',remember:'Remember: Cleaner gets toilet key, NOT vault key.'},{n:'19. Pretexting',story:'Thief calls: I am from MTN, send OTP. He is NOT from MTN. Fake story = Pretext.',remember:'Remember: Fake story.'}];
+let DEFAULT_CMDS=[{t:'Nmap Scan',c:'nmap 192.168.1.1',d:'Check ports.'},{t:'Wireshark',c:'wireshark',d:'Capture.'},{t:'Python Print',c:'print("Hello Roland")',d:'Show text.'}];
+let TROUBLE=[{n:'1. Disk Full',sym:'No space',cmds:'df -h'},{n:'2. High CPU',sym:'Slow',cmds:'top'},{n:'3. High Memory',sym:'Crashing',cmds:'free -h'},{n:'4. Cannot SSH',sym:'Refused',cmds:'sudo systemctl status ssh'},{n:'5. Port In Use',sym:'In use',cmds:'sudo ss -tlnp | grep 8080'}];
+let SHARK=[{n:'1. Capture',what:'Capture packets.',filter:'wireshark'},{n:'2. HTTP',what:'No lock.',filter:'http'},{n:'3. TLS',what:'Lock.',filter:'tls'},{n:'4. DNS',what:'Translate.',filter:'dns'},{n:'5. IP',what:'One device.',filter:'ip.addr == 192.168.1.10'}];
+let PY=[{n:'1. Print',what:'Show text.',code:'print("Hello Roland")'},{n:'2. Variables',what:'Box.',code:'name = "Roland"'},{n:'3. Input',what:'Ask user.',code:'name = input("Your name? ")'},{n:'4. If Else',what:'Decision.',code:'if age >= 18:\n  print("Adult")'}];
+let CAREER=[{n:'1. OS',items:'Linux | Windows',what:'Main system.'},{n:'2. Networking',items:'Wireshark | DNS',what:'How computers talk.'},{n:'3. Programming',items:'Python',what:'For SOC.'}];
+let CYBER=[{n:'1. Scanning',items:'OpenVAS',what:'Find weakness.'},{n:'2. Pen Test',items:'Wireshark',what:'Legal test.'}];
+let ANDROID=[{n:'1. bootloader',what:'Starts hardware. First program.'},{n:'2. boot',what:'Kernel. Brain of Android.'},{n:'3. system',what:'OS. Android system.'},{n:'4. userdata',what:'Your photos, videos, apps. Your files.'},{n:'5. recovery',what:'Emergency mode. Fix phone.'},{n:'6. cache',what:'Temp files. Can delete.'},{n:'7. radio',what:'SIM, network, calls.'},{n:'8. splash',what:'First logo when phone starts.'}];
+let ROOT=[{n:'1. Locked Bootloader',what:'Locked, needs flaw to unlock. Like locked door.'},{n:'2. adbd',what:'adbd as root = RED FLAG. Danger! Hacker can control.'},{n:'3. Rooting',what:'Getting ADMIN power on phone. Like becoming Principal.'},{n:'4. S-ON',what:'Security ON. Cannot change system.'},{n:'5. S-OFF',what:'Security OFF. Can change system. Dangerous.'}];
 let VIDEO_QUIZ=[{q:'1. Trojan?',opts:['Virus','Trojan Horse','Firewall'],ans:1,explain:'STORY: Game looks good, inside is thief.'},{q:'2. Malware?',opts:['Malware','Hardware','Update'],ans:0,explain:'STORY: Bad software.'},{q:'3. Human Error?',opts:['Fast Internet','Good Password','Human Error'],ans:2,explain:'STORY: Person clicks bad link.'},{q:'4. Encryption?',opts:['Deletes','Makes unreadable','Makes public'],ans:1,explain:'STORY: Secret code.'},{q:'5. Social Engineering?',opts:['Social Engineering','Brute Force','DDoS'],ans:0,explain:'STORY: Tricks YOU.'},{q:'6. VPN?',opts:['Faster','Charge','Encrypt + mask IP'],ans:2,explain:'STORY: Private tunnel.'},{q:'7. GDPR?',opts:['Good Rule','General Data Protection Regulation','Device Rule'],ans:1,explain:'STORY: Law protects data.'},{q:'8. GDPR purpose?',opts:['Sell data','Protect personal data','Track'],ans:1,explain:'STORY: Ask permission.'},{q:'9. Whistleblowing?',opts:['Game','Deleting','Reporting wrongdoing'],ans:2,explain:'STORY: Tell boss about stealing.'},{q:'10. First antivirus?',opts:['Reaper 1972','Norton 1990','McAfee 1987'],ans:0,explain:'STORY: Reaper catches Creeper.'}];
-let NEW_QUIZ=[{q:'1. 2FA?',opts:['One password','Password + OTP','No password'],ans:1,explain:'STORY: Door has 2 locks.'},{q:'2. Firewall?',opts:['Blocks bad, allows good','Faster','Deletes viruses'],ans:0,explain:'STORY: Guard at gate.'}];
-let MEGA_QUIZ=[{q:'12. Man-In-Middle?',opts:['In road','Sits in middle, reads messages','Calls you'],ans:1,explain:'STORY: Stranger opens letter.'},{q:'13. Honeypot?',opts:['Honey pot','Fake computer to trap hackers','Virus'],ans:1,explain:'STORY: Trap yam.'}];
-let ULTRA_QUIZ=[{q:'1. MITRE?',opts:['Antivirus','List of hacker tricks','Virus'],ans:1,explain:'STORY: Book of thief tricks.'},{q:'2. Threat Intel?',opts:['Info about new attacks','Phone app','Hacker tool'],ans:0,explain:'STORY: Weather forecast.'}];
+let NEW_QUIZ=[{q:'1. 2FA?',opts:['One password','Password + OTP','No password'],ans:1,explain:'STORY: Door has 2 locks.'},{q:'2. Firewall?',opts:['Blocks bad, allows good','Faster','Deletes viruses'],ans:0,explain:'STORY: Guard at gate.'},{q:'3. Strong Password?',opts:['123456','Your name','Long + letters + numbers + symbols'],ans:2,explain:'STORY: Iron door.'},{q:'4. Ransomware?',opts:['Game','Locks files + asks money','Free antivirus'],ans:1,explain:'STORY: Thief locks house.'},{q:'5. Spyware?',opts:['Watch movies','Secretly watches you','Camera app'],ans:1,explain:'STORY: Hides in room, watches you.'}];
+let MEGA_QUIZ=[{q:'12. Man-In-Middle?',opts:['In road','Sits in middle, reads messages','Calls you'],ans:1,explain:'STORY: Stranger opens letter.'},{q:'13. Honeypot?',opts:['Honey pot','Fake computer to trap hackers','Virus'],ans:1,explain:'STORY: Trap yam.'},{q:'14. Botnet?',opts:['Robot','Many hacked computers controlled by one hacker','New phone'],ans:1,explain:'STORY: 1000 zombies.'},{q:'15. Rootkit?',opts:['Root plants','Game','Hides deep, antivirus cannot see'],ans:2,explain:'STORY: Thief under bed.'}];
+let ULTRA_QUIZ=[{q:'1. MITRE?',opts:['Antivirus','List of hacker tricks','Virus'],ans:1,explain:'STORY: Book of thief tricks.'},{q:'2. Threat Intel?',opts:['Info about new attacks','Phone app','Hacker tool'],ans:0,explain:'STORY: Weather forecast.'},{q:'3. Zero Trust?',opts:['Trust everyone','Never trust, always check','Trust boss'],ans:1,explain:'STORY: Guard asks ID every time.'}];
 let myCmds=JSON.parse(localStorage.getItem('roxy_cmds')||'[]');
-let quizIdx=0,quizScore=0,videoIdx=0,videoScore=0,newIdx=0,newScore=0,megaIdx=0,megaScore=0,ultraIdx=0,ultraScore=0,ultraTimer=null,ultraTimeLeft=30,ultraTimerSetting=30;
+let videoIdx=0,videoScore=0,newIdx=0,newScore=0,megaIdx=0,megaScore=0,ultraIdx=0,ultraScore=0,ultraTimer=null,ultraTimeLeft=30,ultraTimerSetting=30;
 function allCmds(){ return [...DEFAULT_CMDS,...myCmds]; }
 window.onload=function(){ updateHistCount(); renderStories(); renderSystemQuotes(); renderVideoStudy(); renderNewStudy(); renderMegaStudy(); renderUltraStudy(); if(myName) showChat(true); };
 function doLogin(){ let n=document.getElementById('nameInput').value.trim(); let p=document.getElementById('pinInput').value.trim(); if(!n){alert('Type name');return;} if(!p||p.length<4){alert('Create PIN');return;} if(savedPin&&savedPin!==p){alert('Wrong PIN');return;} myName=n; localStorage.setItem('roxy_name',n); localStorage.setItem('roxy_pin',p); showChat(false); }
 function resetPin(){ if(!confirm('Reset PIN?'))return; localStorage.removeItem('roxy_pin'); localStorage.removeItem('roxy_name'); location.reload(); }
 function doLogout(){ localStorage.removeItem('roxy_name'); localStorage.removeItem('roxy_pin'); location.reload(); }
-function showChat(isBack){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('chatScreen').classList.remove('hidden'); document.getElementById('statusText').innerText='Online - Welcome '+myName+' - Tap ☰ Menu on top'; chat.innerHTML=''; addMsg(isBack?`Welcome back, ${myName}. NEW: Menu is now like Facebook! Tap ☰ on top. System Master is INSIDE now!`:`Hi ${myName}. I am ROXY v7.7. Tap ☰ Menu on top to open everything.`, 'roxy'); }
+function showChat(isBack){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('chatScreen').classList.remove('hidden'); document.getElementById('statusText').innerText='Online - Welcome '+myName+' - Tap ☰ Menu'; chat.innerHTML=''; addMsg(isBack?`Welcome back, ${myName}. NEW: ENTER buttons everywhere! Tap ☰ Menu. System Master INSIDE!`:`Hi ${myName}. I am ROXY v7.8 All Together. Tap ☰ Menu on top.`, 'roxy'); }
 function toggleVoice(){ voiceOn=!voiceOn; let b=document.getElementById('voiceBtn'); b.innerText=voiceOn?'Voice: ON':'Voice: OFF'; }
 function cleanForSpeech(t){ return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); }
 function speak(text){ if(!voiceOn) return; if(!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(cleanForSpeech(text)); window.speechSynthesis.speak(u); }
-function testVoice(){ speak(`Hi ${myName}. Menu is like Facebook now.`); }
 function startMic(){ if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){ alert("Type instead."); return; } let Rec=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=new Rec(); rec.lang='en-US'; rec.onresult=(e)=>{ inp.value=e.results[0][0].transcript; send(); }; rec.start(); }
 function quickAsk(t){ inp.value=t; send(); }
-function hideAll(){ ['systemBox','storyBox','scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox','ultraBox','scannerBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
-function toggleScam(){ hideAll(); document.getElementById('scamBox').classList.remove('hidden'); }
-function toggleHistory(){ hideAll(); document.getElementById('histBox').classList.remove('hidden'); renderHistory(); }
-function toggleCmd(){ hideAll(); document.getElementById('cmdBox').classList.remove('hidden'); renderCmds(); }
-function toggleLinux(){ hideAll(); document.getElementById('linuxBox').classList.remove('hidden'); renderLinux(); }
-function toggleShark(){ hideAll(); document.getElementById('sharkBox').classList.remove('hidden'); renderShark(); }
-function togglePy(){ hideAll(); document.getElementById('pyBox').classList.remove('hidden'); renderPy(); }
-function toggleQuiz(){ hideAll(); document.getElementById('quizBox').classList.remove('hidden'); }
-function togglePhish(){ hideAll(); document.getElementById('phishBox').classList.remove('hidden'); }
-function toggleCareer(){ hideAll(); document.getElementById('careerBox').classList.remove('hidden'); renderCareer(); }
-function toggleDDoS(){ hideAll(); document.getElementById('ddosBox').classList.remove('hidden'); }
-function toggleWin(){ hideAll(); document.getElementById('winBox').classList.remove('hidden'); }
-function toggleCyber(){ hideAll(); document.getElementById('cyberBox').classList.remove('hidden'); renderCyber(); }
-function toggleSubnet(){ hideAll(); document.getElementById('subnetBox').classList.remove('hidden'); }
-function toggleAndroid(){ hideAll(); document.getElementById('androidBox').classList.remove('hidden'); renderAndroid(); }
-function toggleRoot(){ hideAll(); document.getElementById('rootBox').classList.remove('hidden'); renderRoot(); }
-function toggleExif(){ hideAll(); document.getElementById('exifBox').classList.remove('hidden'); }
-function toggleEmail(){ hideAll(); document.getElementById('emailBox').classList.remove('hidden'); }
-function toggleWifi(){ hideAll(); document.getElementById('wifiBox').classList.remove('hidden'); }
-function toggleVideoQuiz(){ hideAll(); document.getElementById('videoBox').classList.remove('hidden'); renderVideoStudy(); }
-function toggleNewQuiz(){ hideAll(); document.getElementById('newBox').classList.remove('hidden'); renderNewStudy(); }
-function toggleMegaQuiz(){ hideAll(); document.getElementById('megaBox').classList.remove('hidden'); renderMegaStudy(); }
-function toggleUltraQuiz(){ hideAll(); document.getElementById('ultraBox').classList.remove('hidden'); renderUltraStudy(); }
-function toggleScanner(){ hideAll(); document.getElementById('scannerBox').classList.remove('hidden'); }
-function toggleShare(){ hideAll(); document.getElementById('shareBox').classList.remove('hidden'); document.getElementById('shareLink').value=window.location.href; }
-function toggleStory(){ hideAll(); document.getElementById('storyBox').classList.remove('hidden'); renderStories(); }
+function hideAll(){ ['systemBox','storyBox','scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','phishBox','careerBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox','ultraBox','scannerBox','shareBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
 function copyShare(){ let v=document.getElementById('shareLink'); v.select(); document.execCommand('copy'); alert('Link Copied.'); }
-function analyzeText(text,sender){ let low=text.toLowerCase(); let score=0; let flags=[]; let checks=[['urgent',25,'Urgent'],['blocked',20,'Blocked'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['verify',20,'Verify now']]; checks.forEach(c=>{ if(low.includes(c[0])){ score+=c[1]; flags.push(c[2]); } }); if((sender||'').toLowerCase().includes('.xyz')){ score+=30; flags.push('Strange sender'); } if(low.includes('.xyz')){ score+=25; flags.push('Strange domain'); } if(score>100) score=100; let verdict=score>=60?"HIGH RISK - DO NOT CLICK":score>=30?"MEDIUM RISK":"LOW RISK"; let color=score>=60?"#ff5555":score>=30?"#ffaa00":"#00ff88"; return {score,flags,verdict,color}; }
+function analyzeText(text,sender){ let low=text.toLowerCase(); let score=0; let flags=[]; let checks=[['urgent',25,'Urgent'],['blocked',20,'Blocked'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['verify',20,'Verify now'],['click here',20,'Click here']]; checks.forEach(c=>{ if(low.includes(c[0])){ score+=c[1]; flags.push(c[2]); } }); if((sender||'').toLowerCase().includes('.xyz')){ score+=30; flags.push('Strange sender'); } if(low.includes('.xyz')){ score+=25; flags.push('Strange domain'); } if(score>100) score=100; let verdict=score>=60?"HIGH RISK - DO NOT CLICK":score>=30?"MEDIUM RISK":"LOW RISK"; let color=score>=60?"#ff5555":score>=30?"#ffaa00":"#00ff88"; return {score,flags,verdict,color}; }
 function scanMain(){ let txt=document.getElementById('scannerLink').value.trim(); let sender=document.getElementById('scannerSender').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,sender); document.getElementById('scannerResult').innerHTML=`<b style="color:${r.color}">${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`; }
-function renderStories(){ let q=(document.getElementById('storySearch').value||'').toLowerCase(); let l=document.getElementById('storyList'); let f=STORIES.filter(x=>(x.n+x.story).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="storyBox"><b>${x.n}</b><br>${x.story}<br><b style="color:#00ff88;">${x.remember}</b><br><button style="background:#ff00ff;color:#fff;" onclick="speakStoryText('${x.remember}')">🔊 HEAR</button></div>`).join(''); }
-function speakStoryText(t){ speak(t); }
+function renderStories(){ let q=(document.getElementById('storySearch').value||'').toLowerCase(); let l=document.getElementById('storyList'); let f=STORIES.filter(x=>(x.n+x.story).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="storyBox"><b>${x.n}</b><br>${x.story}<br><b style="color:#00ff88;">${x.remember}</b><br><button style="background:#ff00ff;color:#fff;" onclick="speak('${x.remember}')">🔊 HEAR</button></div>`).join(''); }
 function renderVideoStudy(){ let el=document.getElementById('videoStudy'); if(!el) return; el.innerHTML=VIDEO_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
 function renderNewStudy(){ let el=document.getElementById('newStudy'); if(!el) return; el.innerHTML=NEW_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
 function renderMegaStudy(){ let el=document.getElementById('megaStudy'); if(!el) return; el.innerHTML=MEGA_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
 function renderUltraStudy(){ let el=document.getElementById('ultraStudy'); if(!el) return; el.innerHTML=ULTRA_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
 function setUltraTime(s){ ultraTimerSetting=s; document.getElementById('ultraTimerSetting').innerText="Current Timer: "+(s===0?"OFF":s+" seconds"); }
 function startVideoQuiz(){ videoIdx=0; videoScore=0; showVideoQ(); }
-function showVideoQ(){ let a=document.getElementById('videoQuizArea'); if(videoIdx>=VIDEO_QUIZ.length){ a.innerHTML=`<h2>${videoScore} / 10</h2><button onclick="startVideoQuiz()">PLAY AGAIN</button>`; return; } let q=VIDEO_QUIZ[videoIdx]; a.innerHTML=`<b>Question ${videoIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerVideo(${i})">${i+1}. ${o}</button>`).join(''); }
+function showVideoQ(){ let a=document.getElementById('videoQuizArea'); if(videoIdx>=VIDEO_QUIZ.length){ a.innerHTML=`<h2>${videoScore} / 10</h2><button onclick="startVideoQuiz()">PLAY AGAIN - ENTER</button>`; return; } let q=VIDEO_QUIZ[videoIdx]; a.innerHTML=`<b>Question ${videoIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerVideo(${i})">${i+1}. ${o}</button>`).join(''); }
 function answerVideo(i){ let q=VIDEO_QUIZ[videoIdx]; if(i===q.ans){ videoScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } videoIdx++; showVideoQ(); }
 function startNewQuiz(){ newIdx=0; newScore=0; showNewQ(); }
-function showNewQ(){ let a=document.getElementById('newQuizArea'); if(newIdx>=NEW_QUIZ.length){ a.innerHTML=`<h2>${newScore} / 20</h2><button onclick="startNewQuiz()">PLAY AGAIN</button>`; return; } let q=NEW_QUIZ[newIdx]; a.innerHTML=`<b>Question ${newIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerNew(${i})">${i+1}. ${o}</button>`).join(''); }
+function showNewQ(){ let a=document.getElementById('newQuizArea'); if(newIdx>=NEW_QUIZ.length){ a.innerHTML=`<h2>${newScore}</h2><button onclick="startNewQuiz()">PLAY AGAIN - ENTER</button>`; return; } let q=NEW_QUIZ[newIdx]; a.innerHTML=`<b>Question ${newIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerNew(${i})">${i+1}. ${o}</button>`).join(''); }
 function answerNew(i){ let q=NEW_QUIZ[newIdx]; if(i===q.ans){ newScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } newIdx++; showNewQ(); }
 function startMegaQuiz(){ megaIdx=0; megaScore=0; showMegaQ(); }
-function showMegaQ(){ let a=document.getElementById('megaQuizArea'); if(megaIdx>=MEGA_QUIZ.length){ a.innerHTML=`<h2>${megaScore} / 30</h2><button onclick="startMegaQuiz()">PLAY AGAIN</button>`; return; } let q=MEGA_QUIZ[megaIdx]; a.innerHTML=`<b>Question ${megaIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerMega(${i})">${i+1}. ${o}</button>`).join(''); }
+function showMegaQ(){ let a=document.getElementById('megaQuizArea'); if(megaIdx>=MEGA_QUIZ.length){ a.innerHTML=`<h2>${megaScore}</h2><button onclick="startMegaQuiz()">PLAY AGAIN - ENTER</button>`; return; } let q=MEGA_QUIZ[megaIdx]; a.innerHTML=`<b>Question ${megaIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerMega(${i})">${i+1}. ${o}</button>`).join(''); }
 function answerMega(i){ let q=MEGA_QUIZ[megaIdx]; if(i===q.ans){ megaScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } megaIdx++; showMegaQ(); }
-function startQuiz(){ quizIdx=0; quizScore=0; showQuizQ(); }
-function showQuizQ(){ let a=document.getElementById('quizArea'); if(quizIdx>=QUIZ.length){ a.innerHTML=`<h2>${quizScore}</h2><button onclick="startQuiz()">PLAY AGAIN</button>`; return; } let q=QUIZ[quizIdx]; a.innerHTML=`<b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerQuiz(${i})">${i+1}. ${o}</button>`).join(''); }
-function answerQuiz(i){ let q=QUIZ[quizIdx]; if(i===q.ans){ quizScore++; speak("Correct."); } else { alert("Wrong."); } quizIdx++; showQuizQ(); }
 function startUltraQuiz(){ ultraIdx=0; ultraScore=0; showUltraQ(); }
-function showUltraQ(){ let a=document.getElementById('ultraQuizArea'); let timerEl=document.getElementById('ultraTimer'); clearInterval(ultraTimer); if(ultraIdx>=ULTRA_QUIZ.length){ timerEl.classList.add('hidden'); a.innerHTML=`<h2>${ultraScore} / 40</h2><button onclick="startUltraQuiz()">PLAY AGAIN</button>`; return; } let q=ULTRA_QUIZ[ultraIdx]; a.innerHTML=`<b>Question ${ultraIdx+1} / 40</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerUltra(${i})">${i+1}. ${o}</button>`).join(''); if(ultraTimerSetting===0){ timerEl.classList.add('hidden'); return; } ultraTimeLeft=ultraTimerSetting; timerEl.classList.remove('hidden'); timerEl.className='timerBox safe'; timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s'; ultraTimer=setInterval(()=>{ ultraTimeLeft--; timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s'; if(ultraTimeLeft<=10) timerEl.className='timerBox'; else if(ultraTimeLeft<=20) timerEl.className='timerBox warn'; if(ultraTimeLeft<=0){ clearInterval(ultraTimer); alert("TIME UP! Correct: "+(q.ans+1)+". "+q.opts[q.ans]); ultraIdx++; showUltraQ(); } },1000); }
+function showUltraQ(){ let a=document.getElementById('ultraQuizArea'); let timerEl=document.getElementById('ultraTimer'); clearInterval(ultraTimer); if(ultraIdx>=ULTRA_QUIZ.length){ timerEl.classList.add('hidden'); a.innerHTML=`<h2>${ultraScore}</h2><button onclick="startUltraQuiz()">PLAY AGAIN - ENTER</button>`; return; } let q=ULTRA_QUIZ[ultraIdx]; a.innerHTML=`<b>Question ${ultraIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerUltra(${i})">${i+1}. ${o}</button>`).join(''); if(ultraTimerSetting===0){ timerEl.classList.add('hidden'); return; } ultraTimeLeft=ultraTimerSetting; timerEl.classList.remove('hidden'); timerEl.className='timerBox safe'; timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s'; ultraTimer=setInterval(()=>{ ultraTimeLeft--; timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s'; if(ultraTimeLeft<=10) timerEl.className='timerBox'; else if(ultraTimeLeft<=20) timerEl.className='timerBox warn'; if(ultraTimeLeft<=0){ clearInterval(ultraTimer); alert("TIME UP! Correct: "+(q.ans+1)+". "+q.opts[q.ans]); ultraIdx++; showUltraQ(); } },1000); }
 function answerUltra(i){ clearInterval(ultraTimer); let q=ULTRA_QUIZ[ultraIdx]; if(i===q.ans){ ultraScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } ultraIdx++; showUltraQ(); }
 function checkScam(){ let txt=document.getElementById('scamInput').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,''); saveToHistory(txt,r.score); document.getElementById('scamResult').innerHTML=`<b>${r.score}/100 - ${r.verdict}</b>`; }
 function checkPhish(){ let url=document.getElementById('phishInput').value.trim(); if(!url){alert('Paste link');return;} let r=analyzeText(url,''); document.getElementById('phishResult').innerHTML=`<b>${r.score}/100 - ${r.verdict}</b>`; }
@@ -336,7 +224,7 @@ function checkEmail(){ let txt=document.getElementById('emailInput').value.trim(
 function calcWifi(){ let ids=['w1','w2','w3','w4','w5']; let c=ids.filter(id=>document.getElementById(id).checked).length; document.getElementById('wifiResult').innerHTML=`<b>WiFi Score: ${c}/5</b>`; }
 function checkExifFile(){ let f=document.getElementById('exifFile').files[0]; if(!f) return; let reader=new FileReader(); reader.onload=function(e){ let bytes=new Uint8Array(e.target.result); let text=""; for(let i=0;i<bytes.length;i++){ let c=bytes[i]; if(c>=32&&c<=126||c==0) text+=String.fromCharCode(c); else text+=" "; } document.getElementById('exifResult').innerHTML=`<b>File:</b> ${f.name}<br><b>GPS:</b> ${text.includes("GPS")?'FOUND':'Not Found'}`; }; reader.readAsArrayBuffer(f.slice(0,600000)); }
 function calcSubnet(){ let ip=document.getElementById('subIP').value.trim(); let cidr=parseInt(document.getElementById('subCIDR').value); let parts=ip.split('.').map(Number); let ipNum=((parts[0]<<24)>>>0)+(parts[1]<<16)+(parts[2]<<8)+parts[3]; let mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0; let net=(ipNum&mask)>>>0; let broad=(net|(~mask>>>0))>>>0; function toIP(n){ return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.'); } let total=Math.pow(2,32-cidr); let usable=cidr>=31?total:total-2; document.getElementById('subResult').innerHTML=`<b>Mask:</b> ${toIP(mask)}<br><b>Network:</b> ${toIP(net)}<br><b>Broadcast:</b> ${toIP(broad)}<br><b>Usable:</b> ${usable}`; }
-function updateHistCount(){ document.getElementById('histCount').innerText=history.length; }
+function updateHistCount(){ let el=document.getElementById('histCount'); if(el) el.innerText=history.length; }
 function saveToHistory(msg,score){ history.unshift({msg:msg.substring(0,120),score:score}); localStorage.setItem('roxy_history',JSON.stringify(history)); updateHistCount(); }
 function renderHistory(){ let l=document.getElementById('histList'); if(history.length===0){ l.innerHTML='<p>No history yet.</p>'; return; } l.innerHTML=history.map(h=>`<div class="toolCard"><b>${h.score}/100</b><br>${h.msg}</div>`).join(''); }
 function clearHistory(){ history=[]; localStorage.removeItem('roxy_history'); updateHistCount(); renderHistory(); }
@@ -347,10 +235,10 @@ function renderPy(){ let q=(document.getElementById('pySearch').value||'').toLow
 function renderCareer(){ let q=(document.getElementById('careerSearch').value||'').toLowerCase(); let l=document.getElementById('careerList'); let f=CAREER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join(''); }
 function renderCyber(){ let q=(document.getElementById('cyberSearch').value||'').toLowerCase(); let l=document.getElementById('cyberList'); let f=CYBER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join(''); }
 function renderAndroid(){ let q=(document.getElementById('androidSearch').value||'').toLowerCase(); let l=document.getElementById('androidList'); let f=ANDROID.filter(x=>(x.n+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
-function renderRoot(){ let q=(document.getElementById('rootSearch').value||'').toLowerCase(); let l=document.getElementById('rootList'); let f=ROOT.filter(x=>(x.n+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
+function renderRoot(){ let q=(document.getElementById('rootSearch').value||'').toLowerCase(); let l=document.getElementById('rootList'); if(!q){ l.innerHTML=ROOT.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); return; } let f=ROOT.filter(x=>(x.n+x.what).toLowerCase().includes(q)); if(f.length===0){ l.innerHTML=`<div class="toolCard"><b>No result for "${q}"</b><br>Try: adbd, locked, rooting, s-on, s-off<br><button style="background:#00ff88;color:#000;" onclick="document.getElementById('rootSearch').value='';renderRoot()">SHOW ALL - ENTER</button></div>`; return; } l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
 function addMsg(text,who){ let d=document.createElement('div'); d.className='msg '+who; d.innerHTML=`<b>${who==='me'?myName:'ROXY'}:</b> ${text}<span class="time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
 function send(){ let t=inp.value.trim(); if(!t) return; addMsg(t,'me'); inp.value=''; setTimeout(()=>{ let ans=getReply(t); addMsg(ans,'roxy'); speak(ans); },500); }
-function getReply(text){ let t=text.toLowerCase(); if(t.includes('system')) return `System Master is INSIDE now! Tap ☰ Menu on top, then tap System Master. Learn quotes today, test tomorrow. CPU is brain, RAM is short memory.`; if(t.includes('story')) return `Story Mode: Tap ☰ Menu, then Story Mode. Stories like yam, letter, zombies.`; if(t.includes('menu')) return `Menu is like Facebook now! Tap ☰ on top right. Small list on one side. More space on front.`; if(t.includes('thank')) return `You are welcome, ${myName}. You design ROXY with me!`; if(t==="hi"||t==="hello") return `Hi ${myName}. Tap ☰ Menu on top!`; return `Tap ☰ Menu on top. Ask me: system master, story mode, menu.`; }
+function getReply(text){ let t=text.toLowerCase(); if(t.includes('system')) return `System Master is INSIDE! Tap ☰ Menu, then System Master. CPU is brain, RAM is short memory.`; if(t.includes('story')) return `Story Mode: Tap ☰ Menu, then Story Mode. Stories like yam, letter, zombies.`; if(t.includes('menu')) return `Menu is like Facebook! Tap ☰ on top right. Small list on one side. More space!`; if(t.includes('enter')) return `ENTER buttons are everywhere now! Green SEARCH button under search, Yellow ENTER button in chat.`; if(t.includes('thank')) return `You are welcome, ${myName}. You design ROXY with me!`; if(t==="hi"||t==="hello") return `Hi ${myName}. Tap ☰ Menu on top!`; return `Tap ☰ Menu on top. Ask me: system master, story mode, enter.`; }
 </script>
 </body>
 </html>
