@@ -3,365 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v7.3 - Mega 30 Quiz</title>
+<title>ROXY v7.4 - Scattered Answers + Scanner</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-body {
-  background: #0a0a0a;
-  color: #fff;
-  font-family: Arial;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-.header {
-  background: #111;
-  padding: 15px;
-  text-align: center;
-  border-bottom: 1px solid #222;
-}
-.header h1 {
-  color: #00ff88;
-  font-size: 22px;
-}
-.header h1 span {
-  color: #ff0055;
-}
-.header p {
-  font-size: 12px;
-  color: #888;
-}
-.status {
-  color: #00ff88;
-  font-size: 12px;
-}
-.login {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-  gap: 14px;
-  text-align: center;
-}
-.login h2 {
-  color: #00ff88;
-  font-size: 28px;
-}
-.login p {
-  color: #aaa;
-  font-size: 14px;
-}
-.login input {
-  width: 100%;
-  max-width: 320px;
-  padding: 14px;
-  background: #111;
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 12px;
-  outline: none;
-  font-size: 16px;
-}
-.login button {
-  width: 100%;
-  max-width: 320px;
-  padding: 14px;
-  background: #00ff88;
-  color: #000;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-}
-.resetBtn {
-  background: #222 !important;
-  color: #ffaaaa !important;
-  border: 1px solid #555 !important;
-  font-size: 13px !important;
-  padding: 10px !important;
-}
-.voiceBar {
-  display: flex;
-  gap: 6px;
-  justify-content: center;
-  padding: 8px;
-  background: #111;
-  flex-wrap: wrap;
-}
-.voiceBar button {
-  background: #00ff88;
-  color: #000;
-  border: none;
-  padding: 8px 11px;
-  border-radius: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 12px;
-}
-.voiceBar button.off {
-  background: #333;
-  color: #fff;
-}
-.chat {
-  flex: 1;
-  overflow-y: auto;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.msg {
-  max-width: 88%;
-  padding: 12px 14px;
-  border-radius: 15px;
-  font-size: 15px;
-  line-height: 1.45;
-}
-.me {
-  background: #00ff88;
-  color: #000;
-  align-self: flex-end;
-  border-bottom-right-radius: 5px;
-}
-.roxy {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  align-self: flex-start;
-  border-bottom-left-radius: 5px;
-}
-.roxy b {
-  color: #00ff88;
-}
-.time {
-  font-size: 10px;
-  color: #888;
-  display: block;
-  margin-top: 4px;
-}
-.inputBox {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  background: #111;
-  border-top: 1px solid #222;
-}
-.inputBox input {
-  flex: 1;
-  padding: 13px;
-  background: #000;
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 25px;
-  outline: none;
-}
-.sendBtn {
-  background: #00ff88;
-  color: #000;
-  border: none;
-  padding: 0 18px;
-  border-radius: 25px;
-  font-weight: bold;
-  font-size: 18px;
-  cursor: pointer;
-}
-.micBtn {
-  background: #ff0055;
-  color: #fff;
-  border: none;
-  padding: 0 15px;
-  border-radius: 25px;
-  font-size: 18px;
-  cursor: pointer;
-}
-.quick {
-  display: flex;
-  gap: 6px;
-  padding: 8px 12px;
-  background: #111;
-  overflow-x: auto;
-}
-.quick button {
-  background: #1a1a1a;
-  color: #fff;
-  border: 1px solid #333;
-  padding: 8px 12px;
-  border-radius: 20px;
-  white-space: nowrap;
-  cursor: pointer;
-  font-size: 12px;
-}
-.hidden {
-  display: none !important;
-}
-.logout {
-  background: #ff0055 !important;
-  color: #fff !important;
-}
-.scamBox {
-  background: #1a1a1a;
-  border: 1px solid #ffaa00;
-  border-radius: 15px;
-  padding: 12px;
-  margin: 0 12px 8px;
-}
-.scamBox h3 {
-  color: #ffaa00;
-  font-size: 15px;
-  margin-bottom: 6px;
-}
-.scamBox textarea,
-.scamBox input {
-  width: 100%;
-  background: #000;
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 10px;
-  padding: 10px;
-  min-height: 40px;
-  outline: none;
-  font-family: Arial;
-  font-size: 14px;
-  margin-top: 6px;
-}
-.scamBox button {
-  background: #ffaa00;
-  color: #000;
-  border: none;
-  padding: 10px;
-  border-radius: 10px;
-  font-weight: bold;
-  width: 100%;
-  margin-top: 8px;
-  cursor: pointer;
-}
-.histItem {
-  background: #000;
-  border: 1px solid #333;
-  border-radius: 10px;
-  padding: 10px;
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.clearBtn {
-  background: #ff0055 !important;
-  color: #fff !important;
-  margin-top: 8px;
-}
-.cmdCard {
-  background: #000;
-  border: 1px solid #333;
-  border-radius: 10px;
-  padding: 10px;
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.cmdCard code {
-  background: #111;
-  color: #00ff88;
-  padding: 6px 8px;
-  border-radius: 6px;
-  display: block;
-  margin: 6px 0;
-  word-break: break-all;
-  font-size: 13px;
-}
-.toolCard {
-  background: #000;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 12px;
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.toolCard code {
-  background: #111;
-  color: #00ff88;
-  padding: 4px 6px;
-  border-radius: 5px;
-  display: block;
-  margin: 4px 0;
-  word-break: break-all;
-}
-.quizOpt {
-  background: #000;
-  color: #fff;
-  border: 1px solid #333;
-  padding: 10px;
-  border-radius: 10px;
-  width: 100%;
-  text-align: left;
-  margin-top: 6px;
-  cursor: pointer;
-  font-size: 14px;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  margin-top: 8px;
-}
-th,
-td {
-  border: 1px solid #333;
-  padding: 6px;
-  text-align: center;
-}
-th {
-  background: #222;
-  color: #00ff88;
-}
-.good {
-  color: #00ff88;
-}
-.bad {
-  color: #ff5555;
-}
-.stepBox {
-  background: #000;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 12px;
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 1.7;
-}
-.checkItem {
-  background: #000;
-  border: 1px solid #333;
-  border-radius: 10px;
-  padding: 10px;
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-.checkItem input {
-  width: 20px !important;
-  height: 20px;
-  min-height: 20px !important;
-  accent-color: #00ff88;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; display: flex; flex-direction: column; }
+.header { background: #111; padding: 15px; text-align: center; border-bottom: 1px solid #222; }
+.header h1 { color: #00ff88; font-size: 22px; }
+.header h1 span { color: #ff0055; }
+.header p { font-size: 12px; color: #888; }
+.status { color: #00ff88; font-size: 12px; }
+.login { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 25px; gap: 14px; text-align: center; }
+.login h2 { color: #00ff88; font-size: 28px; }
+.login p { color: #aaa; font-size: 14px; }
+.login input { width: 100%; max-width: 320px; padding: 14px; background: #111; color: #fff; border: 1px solid #333; border-radius: 12px; outline: none; font-size: 16px; }
+.login button { width: 100%; max-width: 320px; padding: 14px; background: #00ff88; color: #000; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; }
+.resetBtn { background: #222 !important; color: #ffaaaa !important; border: 1px solid #555 !important; font-size: 13px !important; padding: 10px !important; }
+.voiceBar { display: flex; gap: 6px; justify-content: center; padding: 8px; background: #111; flex-wrap: wrap; }
+.voiceBar button { background: #00ff88; color: #000; border: none; padding: 8px 11px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 12px; }
+.voiceBar button.off { background: #333; color: #fff; }
+.chat { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 88%; padding: 12px 14px; border-radius: 15px; font-size: 15px; line-height: 1.45; }
+.me { background: #00ff88; color: #000; align-self: flex-end; border-bottom-right-radius: 5px; }
+.roxy { background: #1a1a1a; border: 1px solid #333; align-self: flex-start; border-bottom-left-radius: 5px; }
+.roxy b { color: #00ff88; }
+.time { font-size: 10px; color: #888; display: block; margin-top: 4px; }
+.inputBox { display: flex; gap: 8px; padding: 12px; background: #111; border-top: 1px solid #222; }
+.inputBox input { flex: 1; padding: 13px; background: #000; color: #fff; border: 1px solid #333; border-radius: 25px; outline: none; }
+.sendBtn { background: #00ff88; color: #000; border: none; padding: 0 18px; border-radius: 25px; font-weight: bold; font-size: 18px; cursor: pointer; }
+.micBtn { background: #ff0055; color: #fff; border: none; padding: 0 15px; border-radius: 25px; font-size: 18px; cursor: pointer; }
+.quick { display: flex; gap: 6px; padding: 8px 12px; background: #111; overflow-x: auto; }
+.quick button { background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 8px 12px; border-radius: 20px; white-space: nowrap; cursor: pointer; font-size: 12px; }
+.hidden { display: none !important; }
+.logout { background: #ff0055 !important; color: #fff !important; }
+.scamBox { background: #1a1a1a; border: 1px solid #ffaa00; border-radius: 15px; padding: 12px; margin: 0 12px 8px; }
+.scamBox h3 { color: #ffaa00; font-size: 15px; margin-bottom: 6px; }
+.scamBox textarea, .scamBox input { width: 100%; background: #000; color: #fff; border: 1px solid #333; border-radius: 10px; padding: 10px; min-height: 40px; outline: none; font-family: Arial; font-size: 14px; margin-top: 6px; }
+.scamBox button { background: #ffaa00; color: #000; border: none; padding: 10px; border-radius: 10px; font-weight: bold; width: 100%; margin-top: 8px; cursor: pointer; }
+.toolCard { background: #000; border: 1px solid #333; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.5; }
+.toolCard code { background: #111; color: #00ff88; padding: 4px 6px; border-radius: 5px; display: block; margin: 4px 0; word-break: break-all; }
+.quizOpt { background: #000; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 10px; width: 100%; text-align: left; margin-top: 6px; cursor: pointer; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+th, td { border: 1px solid #333; padding: 6px; text-align: center; }
+th { background: #222; color: #00ff88; }
+.good { color: #00ff88; }
+.bad { color: #ff5555; }
+.checkItem { background: #000; border: 1px solid #333; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 13px; line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
+.checkItem input { width: 20px !important; height: 20px; min-height: 20px !important; accent-color: #00ff88; }
 </style>
 </head>
 <body>
 <div class="header">
-<h1>ROXY <span>CHAT v7.3</span> - Mega 30 Quiz Edition</h1>
-<p>Clean English | 60 Questions Total: Video 10 + New 20 + Mega 30 | Linux + Nmap + Wireshark + Python + Email + WiFi + EXIF | By Roland, Nigeria</p>
+<h1>ROXY <span>CHAT v7.4</span> - Scattered Answers + Scanner</h1>
+<p>Clean English | Answers Now Scattered | 60 Questions + Safe Scanner Tool Inside Learning | By Roland, Nigeria</p>
 <p class="status" id="statusText">Online</p>
 </div>
-
 <div class="login" id="loginScreen">
 <h2>Welcome to ROXY</h2>
 <p>Type your name to enter.</p>
@@ -369,27 +64,25 @@ th {
 <input id="pinInput" placeholder="Create a 4-digit PIN" maxlength="4" inputmode="numeric">
 <button onclick="doLogin()">Enter Chat</button>
 <button class="resetBtn" onclick="resetPin()">Forgot PIN? Tap to Reset</button>
-<p style="font-size:11px;">Do not use your real bank password. Use a simple PIN only.</p>
 </div>
-
 <div id="chatScreen" class="hidden" style="display:flex;flex-direction:column;flex:1;">
 <div class="voiceBar">
 <button id="voiceBtn" onclick="toggleVoice()">Voice: ON</button>
 <button onclick="testVoice()">Test Voice</button>
 <button style="background:#ffaa00;color:#000;" onclick="toggleScam()">Scam Checker</button>
 <button style="background:#00aaff;color:#fff;" onclick="toggleHistory()">History (<span id="histCount">0</span>)</button>
-<button style="background:#aa00ff;color:#fff;" onclick="toggleCmd()">Commands (<span id="cmdCount">0</span>)</button>
+<button style="background:#aa00ff;color:#fff;" onclick="toggleCmd()">Commands</button>
 <button style="background:#ff0055;color:#fff;" onclick="toggleLinux()">Linux Fix</button>
 <button style="background:#00ffff;color:#000;" onclick="toggleShark()">Wireshark</button>
 <button style="background:#ffdd00;color:#000;" onclick="togglePy()">Python</button>
 <button style="background:#00ff00;color:#000;" onclick="toggleQuiz()">Quiz</button>
 <button style="background:#ff6600;color:#fff;" onclick="togglePhish()">Phishing Link</button>
 <button style="background:#ff00aa;color:#fff;" onclick="toggleCareer()">Career Tools</button>
-<button style="background:#dc2626;color:#fff;" onclick="toggleDDoS()">Attacks By Layer</button>
-<button style="background:#2563eb;color:#fff;" onclick="toggleWin()">Windows Shortcuts</button>
+<button style="background:#dc2626;color:#fff;" onclick="toggleDDoS()">Attacks</button>
+<button style="background:#2563eb;color:#fff;" onclick="toggleWin()">Windows</button>
 <button style="background:#ff0055;color:#fff;" onclick="toggleCyber()">Cyber Tools</button>
 <button style="background:#00ff88;color:#000;" onclick="toggleSubnet()">Subnetting</button>
-<button style="background:#3ddc84;color:#000;" onclick="toggleAndroid()">Android Partitions</button>
+<button style="background:#3ddc84;color:#000;" onclick="toggleAndroid()">Android</button>
 <button style="background:#ffaa00;color:#000;" onclick="toggleRoot()">Rooting SOC</button>
 <button style="background:#ff00aa;color:#fff;" onclick="toggleExif()">EXIF Privacy</button>
 <button style="background:#2563eb;color:#fff;" onclick="toggleEmail()">Email Checker</button>
@@ -397,219 +90,84 @@ th {
 <button style="background:#ffcc00;color:#000;" onclick="toggleVideoQuiz()">VIDEO QUIZ - 10 Qs</button>
 <button style="background:#00ff00;color:#000;" onclick="toggleNewQuiz()">NEW QUIZ - 20 Qs</button>
 <button style="background:#ff0000;color:#fff;" onclick="toggleMegaQuiz()">MEGA QUIZ - 30 Qs 🔥</button>
+<button style="background:#00ff88;color:#000;" onclick="toggleScanner()">🔍 SAFE SCANNER - Under Learning</button>
 <button style="background:#00ff88;color:#000;" onclick="toggleShare()">Share</button>
 <button class="logout" onclick="doLogout()">Logout</button>
 </div>
 
-<div id="scamBox" class="scamBox hidden">
-<h3>ROXY Scam Checker</h3>
-<textarea id="scamInput" placeholder="Paste a message here"></textarea>
-<button onclick="checkScam()">CHECK NOW</button>
-<div id="scamResult"></div>
-</div>
-
-<div id="histBox" class="scamBox hidden" style="border-color:#00aaff;">
-<h3 style="color:#00aaff;">Scam History</h3>
-<div id="histList"></div>
-<button class="clearBtn" onclick="clearHistory()">Clear All History</button>
-</div>
-
-<div id="cmdBox" class="scamBox hidden" style="border-color:#aa00ff;">
-<h3 style="color:#c26bff;">ROXY Command Vault</h3>
-<input id="cmdSearch" placeholder="Search for a command..." oninput="renderCmds()">
-<div id="cmdList"></div>
-<h3 style="color:#c26bff;margin-top:12px;">Save My Own Command</h3>
-<input id="newCmdTitle" placeholder="Title">
-<input id="newCmdText" placeholder="Command">
-<input id="newCmdDesc" placeholder="What does it do?">
-<button style="background:#aa00ff;color:#fff;" onclick="saveMyCmd()">SAVE COMMAND</button>
-</div>
-
-<div id="linuxBox" class="scamBox hidden" style="border-color:#ff0055;">
-<h3 style="color:#ffaaaa;">TOP 10 Linux Troubleshooting</h3>
-<input id="linuxSearch" placeholder="Search..." oninput="renderLinux()">
-<div id="linuxList"></div>
-</div>
-
-<div id="sharkBox" class="scamBox hidden" style="border-color:#00ffff;">
-<h3 style="color:#aaffff;">WIRESHARK LAB</h3>
-<input id="sharkSearch" placeholder="Search..." oninput="renderShark()">
-<div id="sharkList"></div>
-</div>
-
-<div id="pyBox" class="scamBox hidden" style="border-color:#ffdd00;">
-<h3 style="color:#ffee88;">PYTHON FOR SOC</h3>
-<input id="pySearch" placeholder="Search..." oninput="renderPy()">
-<div id="pyList"></div>
-</div>
-
-<div id="quizBox" class="scamBox hidden" style="border-color:#00ff00;">
-<h3 style="color:#aaffaa;">ROXY SOC QUIZ</h3>
-<div id="quizArea"></div>
-<button style="background:#00ff00;color:#000;" onclick="startQuiz()">START QUIZ</button>
-</div>
-
-<div id="phishBox" class="scamBox hidden" style="border-color:#ff6600;">
-<h3 style="color:#ffaa88;">PHISHING LINK CHECKER</h3>
-<input id="phishInput" placeholder="Paste a link">
-<button style="background:#ff6600;color:#fff;" onclick="checkPhish()">CHECK LINK NOW</button>
-<div id="phishResult"></div>
-</div>
-
-<div id="careerBox" class="scamBox hidden" style="border-color:#ff00aa;">
-<h3 style="color:#ff88cc;">CAREER TOOLS</h3>
-<input id="careerSearch" placeholder="Search..." oninput="renderCareer()">
-<div id="careerList"></div>
-</div>
-
-<div id="ddosBox" class="scamBox hidden" style="border-color:#dc2626;">
-<h3 style="color:#ffaaaa;">Attacks By Layer</h3>
-<p style="font-size:13px;line-height:1.6;">
-<b>Layer 3 and 4:</b> Attack the whole network.<br>
-<b>Layer 7:</b> Attack one app.<br>
-<b>IP Address:</b> A house address, for example 192.168.1.10
-</p>
-<button style="background:#dc2626;color:#fff;" onclick="askDDoS()">Ask ROXY AI</button>
-<div id="ddosAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="winBox" class="scamBox hidden" style="border-color:#2563eb;">
-<h3 style="color:#aaccff;">Windows Shortcuts</h3>
-<p style="font-size:13px;line-height:1.8;">Ctrl + C = Copy, Ctrl + V = Paste, Windows + L = Lock, Windows + E = Files</p>
-<button style="background:#2563eb;color:#fff;" onclick="askWin()">Ask ROXY AI</button>
-<div id="winAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="cyberBox" class="scamBox hidden" style="border-color:#ff0055;">
-<h3 style="color:#ff88aa;">CYBER SECURITY TOOLS</h3>
-<input id="cyberSearch" placeholder="Search..." oninput="renderCyber()">
-<div id="cyberList"></div>
-<button style="background:#ff0055;color:#fff;" onclick="askCyber()">Ask ROXY AI</button>
-<div id="cyberAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="subnetBox" class="scamBox hidden" style="border-color:#00ff88;">
-<h3 style="color:#aaffcc;">Subnetting Sheet</h3>
-<p style="font-size:13px;">/24 = 254 hosts, /25 = 126, /26 = 62, /27 = 30. Always minus 2.</p>
-<input id="subIP" placeholder="IP address" value="192.168.1.0">
-<input id="subCIDR" placeholder="CIDR" value="24" inputmode="numeric">
-<button style="background:#00ff88;color:#000;" onclick="calcSubnet()">CALCULATE</button>
-<div id="subResult" style="margin-top:10px;font-size:13px;"></div>
-<button style="background:#00ff88;color:#000;" onclick="askSubnet()">Ask ROXY AI</button>
-<div id="subnetAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="androidBox" class="scamBox hidden" style="border-color:#3ddc84;">
-<h3 style="color:#aaffcc;">Android Partition Layout</h3>
-<input id="androidSearch" placeholder="Search..." oninput="renderAndroid()">
-<div id="androidList"></div>
-<button style="background:#3ddc84;color:#000;" onclick="askAndroid()">Ask ROXY AI</button>
-<div id="androidAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="rootBox" class="scamBox hidden" style="border-color:#ffaa00;">
-<h3 style="color:#ffcc88;">Rooting - SOC Good vs Bad</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">As a SOC analyst, your job is to DETECT and PROTECT.</p>
-<input id="rootSearch" placeholder="Search..." oninput="renderRoot()">
-<div id="rootList"></div>
-<button style="background:#ffaa00;color:#000;" onclick="askRoot()">Ask ROXY AI</button>
-<div id="rootAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;">
-<h3 style="color:#ff88cc;">GPS and EXIF Data - Protect Yourself</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">RULE: Only check YOUR OWN photo.</p>
-<input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()" style="background:#000;padding:10px;">
-<button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">CHOOSE MY OWN PHOTO</button>
-<div id="exifResult" style="margin-top:10px;font-size:13px;line-height:1.6;"></div>
-<button style="background:#00ff88;color:#000;" onclick="toggleRemoveGuide()">HOW TO REMOVE EXIF - TAP TO OPEN</button>
-<div id="removeGuide" class="hidden" style="margin-top:10px;">
-<div class="stepBox"><h3>iPhone</h3><p>Settings, Privacy, Location Services, Camera, Never. Or Share, Options, Turn OFF Location. Or Screenshot Trick.</p></div>
-<div class="stepBox"><h3>Android</h3><p>Camera, Settings, Location tags OFF. Or Use EXIF Eraser app. Or Screenshot Trick.</p></div>
-</div>
-<button style="background:#ff00aa;color:#fff;" onclick="askExif()">Ask ROXY AI</button>
-<div id="exifAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="emailBox" class="scamBox hidden" style="border-color:#2563eb;">
-<h3 style="color:#aaccff;">PHISHING EMAIL CHECKER</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">Never type your real password or OTP here.</p>
-<textarea id="emailInput" placeholder="Paste the email text here..." style="min-height:90px;"></textarea>
-<input id="emailSender" placeholder="Sender email">
-<button style="background:#2563eb;color:#fff;" onclick="checkEmail()">CHECK EMAIL NOW</button>
-<div id="emailResult" style="margin-top:10px;font-size:13px;line-height:1.6;"></div>
-<button style="background:#2563eb;color:#fff;" onclick="askEmail()">Ask ROXY AI</button>
-<div id="emailAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
-
-<div id="wifiBox" class="scamBox hidden" style="border-color:#00ffff;">
-<h3 style="color:#aaffff;">WiFi SAFETY CHECKER</h3>
-<p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">Free WiFi can be a trap. Fake WiFi with same name = Evil Twin.</p>
-<div class="checkItem"><input type="checkbox" id="w1" onchange="calcWifi()"><div><b>1. I asked the staff for the correct WiFi name</b></div></div>
-<div class="checkItem"><input type="checkbox" id="w2" onchange="calcWifi()"><div><b>2. The WiFi has a password (WPA2 or WPA3)</b></div></div>
-<div class="checkItem"><input type="checkbox" id="w3" onchange="calcWifi()"><div><b>3. There are NOT two WiFi networks with the same name</b></div></div>
-<div class="checkItem"><input type="checkbox" id="w4" onchange="calcWifi()"><div><b>4. I will use HTTPS only (lock icon)</b></div></div>
-<div class="checkItem"><input type="checkbox" id="w5" onchange="calcWifi()"><div><b>5. I will NOT do banking or enter OTP on public WiFi</b></div></div>
-<div class="checkItem"><input type="checkbox" id="w6" onchange="calcWifi()"><div><b>6. I will turn OFF Auto-Connect and Forget the WiFi after</b></div></div>
-<div class="checkItem"><input type="checkbox" id="w7" onchange="calcWifi()"><div><b>7. I am using a VPN if I have one</b></div></div>
-<div id="wifiResult" style="margin-top:12px;font-size:13px;line-height:1.6;background:#000;padding:12px;border-radius:10px;border:1px solid #333;"><b>Tick the boxes to see your WiFi Safety Score.</b></div>
-<button style="background:#00ffff;color:#000;" onclick="askWifi()">Ask ROXY AI</button>
-<div id="wifiAI" style="margin-top:8px;font-size:13px;"></div>
-</div>
+<div id="scamBox" class="scamBox hidden"><h3>ROXY Scam Checker</h3><textarea id="scamInput" placeholder="Paste a message here"></textarea><button onclick="checkScam()">CHECK NOW</button><div id="scamResult"></div></div>
+<div id="histBox" class="scamBox hidden" style="border-color:#00aaff;"><h3 style="color:#00aaff;">Scam History</h3><div id="histList"></div><button style="background:#ff0055;color:#fff;" onclick="clearHistory()">Clear All History</button></div>
+<div id="cmdBox" class="scamBox hidden" style="border-color:#aa00ff;"><h3 style="color:#c26bff;">Command Vault</h3><input id="cmdSearch" placeholder="Search..." oninput="renderCmds()"><div id="cmdList"></div></div>
+<div id="linuxBox" class="scamBox hidden" style="border-color:#ff0055;"><h3 style="color:#ffaaaa;">TOP 10 Linux Troubleshooting</h3><input id="linuxSearch" placeholder="Search..." oninput="renderLinux()"><div id="linuxList"></div></div>
+<div id="sharkBox" class="scamBox hidden" style="border-color:#00ffff;"><h3 style="color:#aaffff;">WIRESHARK LAB</h3><input id="sharkSearch" placeholder="Search..." oninput="renderShark()"><div id="sharkList"></div></div>
+<div id="pyBox" class="scamBox hidden" style="border-color:#ffdd00;"><h3 style="color:#ffee88;">PYTHON FOR SOC</h3><input id="pySearch" placeholder="Search..." oninput="renderPy()"><div id="pyList"></div></div>
+<div id="quizBox" class="scamBox hidden" style="border-color:#00ff00;"><h3 style="color:#aaffaa;">ROXY SOC QUIZ - SCATTERED</h3><div id="quizArea"></div><button style="background:#00ff00;color:#000;" onclick="startQuiz()">START QUIZ</button><div id="quizScanner"></div></div>
+<div id="phishBox" class="scamBox hidden" style="border-color:#ff6600;"><h3 style="color:#ffaa88;">PHISHING LINK CHECKER</h3><input id="phishInput" placeholder="Paste a link"><button style="background:#ff6600;color:#fff;" onclick="checkPhish()">CHECK LINK NOW</button><div id="phishResult"></div></div>
+<div id="careerBox" class="scamBox hidden" style="border-color:#ff00aa;"><h3 style="color:#ff88cc;">CAREER TOOLS</h3><input id="careerSearch" placeholder="Search..." oninput="renderCareer()"><div id="careerList"></div></div>
+<div id="ddosBox" class="scamBox hidden" style="border-color:#dc2626;"><h3 style="color:#ffaaaa;">Attacks By Layer</h3><p style="font-size:13px;line-height:1.6;">Layer 3 and 4 attack the whole network. Layer 7 attacks one app.</p><button style="background:#dc2626;color:#fff;" onclick="askDDoS()">Ask ROXY AI</button><div id="ddosAI"></div></div>
+<div id="winBox" class="scamBox hidden" style="border-color:#2563eb;"><h3 style="color:#aaccff;">Windows Shortcuts</h3><p style="font-size:13px;line-height:1.8;">Ctrl + C = Copy, Ctrl + V = Paste, Windows + L = Lock, Windows + E = Files</p><button style="background:#2563eb;color:#fff;" onclick="askWin()">Ask ROXY AI</button><div id="winAI"></div></div>
+<div id="cyberBox" class="scamBox hidden" style="border-color:#ff0055;"><h3 style="color:#ff88aa;">CYBER TOOLS</h3><input id="cyberSearch" placeholder="Search..." oninput="renderCyber()"><div id="cyberList"></div><button style="background:#ff0055;color:#fff;" onclick="askCyber()">Ask ROXY AI</button><div id="cyberAI"></div></div>
+<div id="subnetBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">Subnetting</h3><p style="font-size:13px;">/24 = 254 hosts. Always minus 2.</p><input id="subIP" value="192.168.1.0"><input id="subCIDR" value="24"><button style="background:#00ff88;color:#000;" onclick="calcSubnet()">CALCULATE</button><div id="subResult"></div></div>
+<div id="androidBox" class="scamBox hidden" style="border-color:#3ddc84;"><h3 style="color:#aaffcc;">Android Partitions</h3><input id="androidSearch" placeholder="Search..." oninput="renderAndroid()"><div id="androidList"></div></div>
+<div id="rootBox" class="scamBox hidden" style="border-color:#ffaa00;"><h3 style="color:#ffcc88;">Rooting - SOC Good vs Bad</h3><input id="rootSearch" placeholder="Search..." oninput="renderRoot()"><div id="rootList"></div></div>
+<div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;"><h3 style="color:#ff88cc;">EXIF Privacy</h3><p style="font-size:12px;color:#ffaaaa;background:#2a0000;padding:8px;border-radius:8px;">RULE: Only check YOUR OWN photo.</p><input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()"><button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">CHOOSE MY OWN PHOTO</button><div id="exifResult"></div></div>
+<div id="emailBox" class="scamBox hidden" style="border-color:#2563eb;"><h3 style="color:#aaccff;">PHISHING EMAIL CHECKER</h3><textarea id="emailInput" placeholder="Paste email text..." style="min-height:90px;"></textarea><input id="emailSender" placeholder="Sender email"><button style="background:#2563eb;color:#fff;" onclick="checkEmail()">CHECK EMAIL NOW</button><div id="emailResult"></div></div>
+<div id="wifiBox" class="scamBox hidden" style="border-color:#00ffff;"><h3 style="color:#aaffff;">WiFi SAFETY CHECKER</h3><div class="checkItem"><input type="checkbox" id="w1" onchange="calcWifi()"><div><b>1. I asked staff for correct WiFi name</b></div></div><div class="checkItem"><input type="checkbox" id="w2" onchange="calcWifi()"><div><b>2. WiFi has password</b></div></div><div class="checkItem"><input type="checkbox" id="w3" onchange="calcWifi()"><div><b>3. No two WiFi with same name</b></div></div><div class="checkItem"><input type="checkbox" id="w4" onchange="calcWifi()"><div><b>4. I will use HTTPS only</b></div></div><div class="checkItem"><input type="checkbox" id="w5" onchange="calcWifi()"><div><b>5. No banking on public WiFi</b></div></div><div class="checkItem"><input type="checkbox" id="w6" onchange="calcWifi()"><div><b>6. Turn OFF Auto-Connect</b></div></div><div class="checkItem"><input type="checkbox" id="w7" onchange="calcWifi()"><div><b>7. Using VPN if I have one</b></div></div><div id="wifiResult" style="margin-top:12px;background:#000;padding:12px;border-radius:10px;">Tick boxes to see score.</div></div>
 
 <div id="videoBox" class="scamBox hidden" style="border-color:#ffcc00;">
-<h3 style="color:#ffcc00;">VIDEO QUIZ - 10 Questions From Your Video</h3>
+<h3 style="color:#ffcc00;">VIDEO QUIZ - 10 Questions - ANSWERS SCATTERED!</h3>
 <div id="videoQuizArea"></div>
-<button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ - 10 QUESTIONS</button>
-<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - 10 Answers</h3>
+<button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ</button>
+<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3>
 <div id="videoStudy"></div>
-<button style="background:#ffcc00;color:#000;" onclick="askVideo()">Ask ROXY AI</button>
-<div id="videoAI" style="margin-top:8px;font-size:13px;"></div>
+<div class="toolCard" style="border-color:#ffcc00;"><b>🔍 TRY IT NOW - Safe Scanner Under Learning</b><br>Paste a link below, it will check if it is bad. This is the tool you asked for!<br><input id="scan1" placeholder="Paste a link, example: https://gtb-login-verify.xyz"><button style="background:#ffcc00;color:#000;" onclick="quickScan('scan1','scanRes1')">SCAN THIS LINK NOW</button><div id="scanRes1"></div></div>
 </div>
 
 <div id="newBox" class="scamBox hidden" style="border-color:#00ff00;">
-<h3 style="color:#aaffaa;">NEW QUIZ - 20 Questions</h3>
+<h3 style="color:#aaffaa;">NEW QUIZ - 20 Questions - ANSWERS SCATTERED!</h3>
 <div id="newQuizArea"></div>
-<button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ - 20 QUESTIONS</button>
-<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - 20 Answers</h3>
+<button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ</button>
+<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3>
 <div id="newStudy"></div>
-<button style="background:#00ff00;color:#000;" onclick="askNew()">Ask ROXY AI</button>
-<div id="newAI" style="margin-top:8px;font-size:13px;"></div>
+<div class="toolCard" style="border-color:#00ff00;"><b>🔍 TRY IT NOW - Safe Scanner</b><br><input id="scan2" placeholder="Paste an email text, example: Your account will be blocked, send OTP"><button style="background:#00ff00;color:#000;" onclick="quickScan('scan2','scanRes2')">SCAN THIS MESSAGE NOW</button><div id="scanRes2"></div></div>
 </div>
 
 <div id="megaBox" class="scamBox hidden" style="border-color:#ff0000;">
-<h3 style="color:#ff8888;">MEGA QUIZ - 30 HARD Questions - NEW!</h3>
-<p style="font-size:13px;line-height:1.6;">These are HARDER. SQL Injection, XSS, Vishing, Smishing, MFA Fatigue, Hash, Honeypot, Botnet, CIA Triad, SIEM, and more. Read Study Guide first, then try. Can you get 30/30?</p>
+<h3 style="color:#ff8888;">MEGA QUIZ - 30 HARD Questions - ANSWERS SCATTERED!</h3>
+<p style="font-size:13px;line-height:1.6;">Now you cannot just press Number 1. You must READ. Good luck, Legend!</p>
 <div id="megaQuizArea"></div>
-<button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ - 30 QUESTIONS</button>
-<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - All 30 Answers With Simple Explanation</h3>
+<button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ</button>
+<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3>
 <div id="megaStudy"></div>
-<button style="background:#ff0000;color:#fff;" onclick="askMega()">Ask ROXY AI - Explain Mega Quiz</button>
-<div id="megaAI" style="margin-top:8px;font-size:13px;"></div>
+<div class="toolCard" style="border-color:#ff0000;"><b>🔍 TRY IT NOW - Safe Scanner Under Learning - Phishing Lab</b><br>Someone sent you a link? Paste it here FIRST. Do NOT click it. Let ROXY check it.<br><input id="scan3" placeholder="Paste link or email here"><input id="scan3sender" placeholder="Sender email if you have it, example: support@gtb-login-verify.xyz"><button style="background:#ff0000;color:#fff;" onclick="quickScanFull()">SCAN LINK + EMAIL NOW</button><div id="scanRes3"></div></div>
 </div>
 
-<div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;">
-<h3 style="color:#aaffcc;">Share ROXY</h3>
-<input id="shareLink" readonly>
-<button style="background:#00ff88;color:#000;" onclick="copyShare()">COPY LINK</button>
+<div id="scannerBox" class="scamBox hidden" style="border-color:#00ff88;">
+<h3 style="color:#aaffcc;">🔍 SAFE LINK + EMAIL SCANNER - Learning Tool</h3>
+<p style="font-size:13px;line-height:1.6;">This is the tool you asked for, Roland. It lives UNDER the Learning Program. If someone sends you a link or email, paste it here FIRST. Do NOT click it. Let ROXY check it.<br><br><b>How to use:</b><br>1. Copy the link or email text<br>2. Paste it in Box 1<br>3. Paste sender email in Box 2 if you have it<br>4. Tap SCAN NOW</p>
+<input id="scannerLink" placeholder="Paste link or email text here, example: https://gtb-login-verify.xyz or Dear customer, send OTP...">
+<input id="scannerSender" placeholder="Sender email, example: support@gtb-login-verify.xyz">
+<button style="background:#00ff88;color:#000;" onclick="scanMain()">SCAN NOW - Is It Safe?</button>
+<div id="scannerResult" style="margin-top:10px;font-size:13px;line-height:1.6;"></div>
+<h3 style="color:#00ff88;margin-top:12px;">GOOD Signs</h3>
+<table><tr><th>Sign</th><th>Meaning</th></tr><tr><td>Real domain @gtbank.com</td><td class="good">Official</td></tr><tr><td>No rush</td><td class="good">Calm</td></tr><tr><td>No OTP ask</td><td class="good">Safe</td></tr></table>
+<h3 style="color:#ff5555;margin-top:10px;">BAD Signs</h3>
+<table><tr><th>Sign</th><th>Meaning</th></tr><tr><td>Urgent, Blocked, 24 hours</td><td class="bad">Fear</td></tr><tr><td>Click here, Verify now</td><td class="bad">Fake link</td></tr><tr><td>Send OTP, Password, BVN</td><td class="bad">Steal account</td></tr><tr><td>.xyz, login-verify</td><td class="bad">Fake domain</td></tr></table>
 </div>
+
+<div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;"><h3>Share ROXY</h3><input id="shareLink" readonly><button style="background:#00ff88;color:#000;" onclick="copyShare()">COPY LINK</button></div>
 
 <div class="quick">
 <button onclick="quickAsk('mega quiz')">Mega Quiz 30</button>
+<button onclick="quickAsk('scanner')">Scanner</button>
 <button onclick="quickAsk('sql injection')">SQL Injection</button>
-<button onclick="quickAsk('xss')">XSS</button>
 <button onclick="quickAsk('vishing')">Vishing</button>
-<button onclick="quickAsk('smishing')">Smishing</button>
 <button onclick="quickAsk('mfa fatigue')">MFA Fatigue</button>
-<button onclick="quickAsk('honeypot')">Honeypot</button>
-<button onclick="quickAsk('cia triad')">CIA Triad</button>
-<button onclick="quickAsk('siem')">SIEM</button>
-<button onclick="quickAsk('cyber hygiene')">Cyber Hygiene</button>
 </div>
 <div class="chat" id="chat"></div>
 <div class="inputBox">
 <button class="micBtn" onclick="startMic()">Mic</button>
-<input id="inp" placeholder="Ask ROXY: mega quiz, sql injection, xss, vishing..." onkeypress="if(event.key==='Enter')send()">
+<input id="inp" placeholder="Ask ROXY: mega quiz, scanner, sql injection..." onkeypress="if(event.key==='Enter')send()">
 <button class="sendBtn" onclick="send()">Send</button>
 </div>
 </div>
@@ -620,344 +178,226 @@ let voiceOn = true;
 let myName = localStorage.getItem('roxy_name') || '';
 let savedPin = localStorage.getItem('roxy_pin') || '';
 let history = JSON.parse(localStorage.getItem('roxy_history') || '[]');
-let DEFAULT_CMDS = [
-{t:'Nmap - Scan One Device',c:'nmap 192.168.1.1',d:'Check which ports are open.',tag:'nmap'},
-{t:'Nmap - Scan All Devices',c:'nmap -sn 192.168.1.0/24',d:'Find all devices on your WiFi.',tag:'nmap'},
-{t:'Wireshark - Capture',c:'wireshark',d:'Open Wireshark, select WiFi, click Start.',tag:'wireshark'},
-{t:'Python - Print Hello',c:'print("Hello Roland")',d:'print() shows something on the screen.',tag:'python'},
-{t:'Linux - Disk Full Check',c:'df -h',d:'Check which partition is full.',tag:'linux'},
-{t:'Linux - Check CPU',c:'top',d:'See which program is using the CPU.',tag:'linux'}
-];
-let TROUBLE = [
-{n:'1. Disk Full',sym:'No space left',steps:'Check disk',cmds:'df -h'},
-{n:'2. High CPU',sym:'Server is slow',steps:'Check top',cmds:'top'},
-{n:'3. High Memory',sym:'Apps are crashing',steps:'Check free',cmds:'free -h'},
-{n:'4. Cannot SSH',sym:'Connection refused',steps:'Check SSH',cmds:'sudo systemctl status ssh'},
-{n:'5. Port In Use',sym:'Address already in use',steps:'Find port',cmds:'sudo ss -tlnp | grep 8080'},
-{n:'6. Permission Denied',sym:'Cannot write file',steps:'Check owner',cmds:'ls -l file.txt'},
-{n:'7. DNS Not Working',sym:'Cannot resolve google.com',steps:'Check resolv.conf',cmds:'cat /etc/resolv.conf'},
-{n:'8. Service Not Starting',sym:'Failed to start nginx',steps:'Check logs',cmds:'sudo systemctl status nginx'},
-{n:'9. Disk Read Only',sym:'Read-only file system',steps:'Check dmesg',cmds:'dmesg | tail'},
-{n:'10. Forgotten Password',sym:'Cannot login',steps:'Boot recovery',cmds:'passwd username'}
-];
-let SHARK = [
-{n:'1. Start Capture',what:'Wireshark captures packets.',how:'Open Wireshark',filter:'wireshark',tip:'Only YOUR OWN WiFi.'},
-{n:'2. Filter HTTP',what:'HTTP = No lock.',how:'Type http',filter:'http',tip:'Shows website names.'},
-{n:'3. Filter TLS',what:'HTTPS = Lock icon.',how:'Type tls',filter:'tls',tip:'Encrypted.'},
-{n:'4. Filter DNS',what:'DNS translates google.com to IP.',how:'Type dns',filter:'dns',tip:'See websites.'},
-{n:'5. Filter IP',what:'Show one device only.',how:'Type ip.addr == 192.168.1.10',filter:'ip.addr == 192.168.1.10',tip:'Find one phone.'},
-{n:'6. Filter TCP',what:'TCP = Reliable.',how:'Type tcp',filter:'tcp',tip:'Most websites use TCP.'},
-{n:'7. Filter UDP',what:'UDP = Fast.',how:'Type udp',filter:'udp',tip:'Video calls use UDP.'},
-{n:'8. Follow TCP Stream',what:'See full conversation.',how:'Right-click, Follow, TCP Stream',filter:'Follow TCP Stream',tip:'See full chat.'},
-{n:'9. Filter ARP',what:'ARP asks: Who has this IP?',how:'Type arp',filter:'arp',tip:'Detect spoofing.'},
-{n:'10. Filter ICMP',what:'Ping = Are you alive?',how:'Type icmp',filter:'icmp',tip:'Ping test.'}
-];
-let PY = [
-{n:'1. Print',what:'print() shows something on the screen.',code:'print("Hello Roland")',tip:'Try change name.'},
-{n:'2. Variables',what:'A variable is a box.',code:'name = "Roland"\nprint(name)',tip:'name is the box.'},
-{n:'3. Input',what:'Ask the user to type.',code:'name = input("Your name? ")\nprint("Hi " + name)',tip:'User will type.'},
-{n:'4. If / Else',what:'If true, do this, else do that.',code:'age = 18\nif age >= 18:\n  print("Adult")\nelse:\n  print("Child")',tip:'Decision.'},
-{n:'5. For Loop',what:'Repeat many times.',code:'for i in range(3):\n  print("Hi")',tip:'Repeat 3 times.'},
-{n:'6. While Loop',what:'Repeat while true.',code:'x = 0\nwhile x < 3:\n  print(x)\n  x = x + 1',tip:'Be careful.'},
-{n:'7. List',what:'Many boxes together.',code:'fruits = ["mango", "orange"]\nprint(fruits[0])',tip:'Index starts from 0.'},
-{n:'8. Function',what:'Reusable block.',code:'def greet(name):\n  print("Hi " + name)\ngreet("Roland")',tip:'Call any time.'},
-{n:'9. Try / Except',what:'Catch error, do not crash.',code:'try:\n  print(10/0)\nexcept:\n  print("Cannot divide by zero")',tip:'Safe code.'},
-{n:'10. SOC Example',what:'Simple SOC script.',code:'import socket\nprint("Checking...")',tip:'For SOC automation.'}
-];
+let DEFAULT_CMDS = [{t:'Nmap Scan',c:'nmap 192.168.1.1',d:'Check open ports.',tag:'nmap'},{t:'Nmap All',c:'nmap -sn 192.168.1.0/24',d:'Find devices.',tag:'nmap'},{t:'Wireshark',c:'wireshark',d:'Capture packets.',tag:'wireshark'},{t:'Python Print',c:'print("Hello Roland")',d:'Show text.',tag:'python'},{t:'Linux Disk',c:'df -h',d:'Check disk full.',tag:'linux'}];
+let TROUBLE = [{n:'1. Disk Full',sym:'No space left',cmds:'df -h'},{n:'2. High CPU',sym:'Server slow',cmds:'top'},{n:'3. High Memory',sym:'Apps crashing',cmds:'free -h'},{n:'4. Cannot SSH',sym:'Connection refused',cmds:'sudo systemctl status ssh'},{n:'5. Port In Use',sym:'Address in use',cmds:'sudo ss -tlnp | grep 8080'},{n:'6. Permission Denied',sym:'Cannot write',cmds:'ls -l file.txt'},{n:'7. DNS Not Working',sym:'Cannot resolve',cmds:'cat /etc/resolv.conf'},{n:'8. Service Not Starting',sym:'Failed nginx',cmds:'sudo systemctl status nginx'},{n:'9. Disk Read Only',sym:'Read-only',cmds:'dmesg | tail'},{n:'10. Forgotten Password',sym:'Cannot login',cmds:'passwd username'}];
+let SHARK = [{n:'1. Capture',what:'Capture packets.',filter:'wireshark'},{n:'2. HTTP',what:'No lock.',filter:'http'},{n:'3. TLS',what:'Lock icon.',filter:'tls'},{n:'4. DNS',what:'Translate google.com to IP.',filter:'dns'},{n:'5. IP',what:'One device.',filter:'ip.addr == 192.168.1.10'},{n:'6. TCP',what:'Reliable.',filter:'tcp'},{n:'7. UDP',what:'Fast.',filter:'udp'},{n:'8. Follow Stream',what:'Full conversation.',filter:'Follow TCP Stream'},{n:'9. ARP',what:'Who has IP?',filter:'arp'},{n:'10. ICMP',what:'Ping.',filter:'icmp'}];
+let PY = [{n:'1. Print',what:'Show text.',code:'print("Hello Roland")'},{n:'2. Variables',what:'Box to keep.',code:'name = "Roland"'},{n:'3. Input',what:'Ask user.',code:'name = input("Your name? ")'},{n:'4. If Else',what:'Decision.',code:'if age >= 18:\n  print("Adult")'},{n:'5. For Loop',what:'Repeat.',code:'for i in range(3):\n  print("Hi")'},{n:'6. While Loop',what:'Repeat while true.',code:'x = 0\nwhile x < 3:\n  print(x)\n  x = x + 1'},{n:'7. List',what:'Many boxes.',code:'fruits = ["mango", "orange"]'},{n:'8. Function',what:'Reusable.',code:'def greet(name):\n  print("Hi " + name)'},{n:'9. Try Except',what:'Catch error.',code:'try:\n  print(10/0)\nexcept:\n  print("Error")'},{n:'10. SOC',what:'SOC script.',code:'import socket'}];
+let CAREER = [{n:'1. OS',items:'Linux | Windows | Kali',what:'Main system.'},{n:'2. Networking',items:'Wireshark | TCP/IP | DNS',what:'How computers talk.'},{n:'3. Programming',items:'Python | Bash',what:'Python for SOC.'},{n:'4. Web',items:'Burp | OWASP',what:'Test websites.'},{n:'5. Pen Test',items:'Kali | Nmap',what:'Legal hacking.'},{n:'6. SOC',items:'Splunk | ELK',what:'Watch 24/7.'},{n:'7. Cloud',items:'AWS | Azure',what:'Cloud.'},{n:'8. OSINT',items:'Shodan | Maltego',what:'Public info.'},{n:'9. Forensics',items:'Autopsy',what:'After attack.'},{n:'10. Soft Skills',items:'Report Writing',what:'Clear report.'}];
+let CYBER = [{n:'1. Scanning',items:'OpenVAS | Nikto',what:'Find weakness.'},{n:'2. Pen Test',items:'Wireshark | NetCat',what:'Legal test.'},{n:'3. Mobile',items:'Frida | MobSF',what:'Check Android.'},{n:'4. Reporting',items:'Dradis | Faraday',what:'Report.'}];
+let ANDROID = [{n:'1. bootloader',what:'Starts hardware.'},{n:'2. splash',what:'Logo.'},{n:'3. boot',what:'Kernel.'},{n:'4. recovery',what:'Maintenance.'},{n:'5. system',what:'OS.'},{n:'6. userdata',what:'Photos.'},{n:'7. cache',what:'Temp.'},{n:'8. radio',what:'SIM.'}];
+let ROOT = [{n:'1. Locked Bootloader',what:'Locked, needs flaw.'},{n:'2. Signature',what:'Check at boot.'},{n:'3. Official Unlock',what:'Token, OEM.'},{n:'4. Soft Root',what:'Root via flaw.'},{n:'5. adbd',what:'adbd as root = RED FLAG.'},{n:'6. S-ON / S-OFF',what:'S-ON Temporary, S-OFF Permanent.'}];
+
+// SCATTERED QUIZZES - Correct answer is NOT always Number 1!
 let QUIZ = [
-{q:'1. What does Nmap do?',opts:['Scan a network for open ports','Watch movies','Send email'],ans:0},
+{q:'1. What does Nmap do?',opts:['Watch movies','Scan a network for open ports','Send email'],ans:1},
 {q:'2. What is Wireshark?',opts:['A tool to capture packets','A tool to cook rice','A tool to play games'],ans:0},
-{q:'3. What does DNS do?',opts:['Translate google.com to an IP address','Translate English to French','Make a phone faster'],ans:0},
-{q:'4. Which command checks disk full?',opts:['df -h','top','ping'],ans:0},
-{q:'5. Which port is SSH?',opts:['22','80','443'],ans:0},
+{q:'3. What does DNS do?',opts:['Translate English to French','Make phone faster','Translate google.com to an IP address'],ans:2},
+{q:'4. Which command checks disk full?',opts:['ping','df -h','top'],ans:1},
+{q:'5. Which port is SSH?',opts:['80','443','22'],ans:2},
 {q:'6. Which port is HTTP?',opts:['80','22','53'],ans:0},
-{q:'7. In Python, what does print() do?',opts:['Show something on the screen','Delete a file','Hack a phone'],ans:0},
-{q:'8. Link "gtb-login-verify.xyz" - what do you do?',opts:['Do not click, check first','Click quickly','Send your PIN'],ans:0},
+{q:'7. In Python, what does print() do?',opts:['Delete a file','Hack a phone','Show something on the screen'],ans:2},
+{q:'8. Link gtb-login-verify.xyz - what do you do?',opts:['Click quickly','Do not click, check first','Send your PIN'],ans:1},
 {q:'9. What is Phishing?',opts:['A fake link to steal a password','Real fishing','A new phone'],ans:0},
-{q:'10. What is SOC?',opts:['Security Operations Center','A shop for clothes','A school of cooking'],ans:0}
+{q:'10. What is SOC?',opts:['A shop','Security Operations Center','A school of cooking'],ans:1}
 ];
 let VIDEO_QUIZ = [
-{q:'1. What type of malware disguises itself as a legitimate software?',opts:['Trojan Horse','Virus','Firewall'],ans:0,explain:'Trojan Horse looks like a good program, but inside it is bad.'},
-{q:'2. Malicious software that attackers installed is called?',opts:['Malware','Hardware','Software Update'],ans:0,explain:'Malware is short for Malicious Software.'},
-{q:'3. One of the major causes of successful cyber attacks is?',opts:['Human Error','Fast Internet','Good Password'],ans:0,explain:'Most attacks succeed because a person makes a mistake.'},
-{q:'4. What does data encrypting do?',opts:['Makes data unreadable to unauthorized people','Deletes data','Makes data public'],ans:0,explain:'Encryption turns your message into a secret code.'},
-{q:'5. The most commonly used strategy in cyber attacks is?',opts:['Social Engineering','Brute Force','DDoS'],ans:0,explain:'Social Engineering tricks the person, not the computer.'},
-{q:'6. What is one of the main purposes of using a VPN?',opts:['Encrypt traffic and mask IP','Make phone faster','Charge battery'],ans:0,explain:'VPN hides your location and encrypts what you send.'},
-{q:'7. What does GDPR stand for?',opts:['General Data Protection Regulation','Good Data Private Rule','General Device Protection Rule'],ans:0,explain:'GDPR is a law in Europe. It protects personal data.'},
-{q:'8. What is the main purpose of GDPR?',opts:['Protect personal data and privacy','Sell personal data','Track people'],ans:0,explain:'Companies must ask permission before they use your data.'},
-{q:'9. What is whistleblowing?',opts:['Reporting suspected wrongdoing','Blowing a whistle in a game','Deleting files'],ans:0,explain:'If you see bad things at work, you report them.'},
-{q:'10. What was the first antivirus program ever created?',opts:['Reaper in 1972 by Ray Tomlinson','Norton in 1990','McAfee in 1987'],ans:0,explain:'Reaper removed the Creeper virus.'}
+{q:'1. What type of malware disguises itself as legitimate software?',opts:['Virus','Trojan Horse','Firewall'],ans:1,explain:'Trojan Horse looks like good program, inside it is bad.'},
+{q:'2. Malicious software is called?',opts:['Malware','Hardware','Software Update'],ans:0,explain:'Malware = Malicious Software.'},
+{q:'3. Major cause of successful attacks?',opts:['Fast Internet','Good Password','Human Error'],ans:2,explain:'Most attacks succeed because a person makes a mistake.'},
+{q:'4. What does encrypting do?',opts:['Deletes data','Makes data unreadable to unauthorized people','Makes data public'],ans:1,explain:'Encryption turns message into secret code.'},
+{q:'5. Most commonly used strategy?',opts:['Social Engineering','Brute Force','DDoS'],ans:0,explain:'Social Engineering tricks the person.'},
+{q:'6. Main purpose of VPN?',opts:['Make phone faster','Charge battery','Encrypt traffic and mask IP'],ans:2,explain:'VPN hides location and encrypts.'},
+{q:'7. What does GDPR stand for?',opts:['Good Data Private Rule','General Data Protection Regulation','General Device Protection Rule'],ans:1,explain:'GDPR = General Data Protection Regulation.'},
+{q:'8. Main purpose of GDPR?',opts:['Sell data','Protect personal data and privacy','Track people'],ans:1,explain:'Companies must ask permission.'},
+{q:'9. What is whistleblowing?',opts:['Blowing whistle in game','Deleting files','Reporting suspected wrongdoing'],ans:2,explain:'Report bad things at work.'},
+{q:'10. First antivirus?',opts:['Reaper in 1972 by Ray Tomlinson','Norton 1990','McAfee 1987'],ans:0,explain:'Reaper removed Creeper virus.'}
 ];
 let NEW_QUIZ = [
-{q:'1. What is Two-Factor Authentication (2FA)?',opts:['A second check to prove it is really you - Password + OTP','Only one password','No password at all'],ans:0,explain:'2FA = Password + OTP code from your phone.'},
-{q:'2. What does a Firewall do?',opts:['Blocks bad traffic and allows good traffic','Makes phone faster','Deletes viruses'],ans:0,explain:'Firewall is like a security guard.'},
-{q:'3. What is a Strong Password?',opts:['Long, with letters, numbers, symbols, different for each account','123456','Your name'],ans:0,explain:'Example: Mango@2026!Safe is strong.'},
-{q:'4. What is Ransomware?',opts:['Malware that locks your files and asks for money','A game','A free antivirus'],ans:0,explain:'Ransomware holds your files hostage.'},
-{q:'5. What is Spyware?',opts:['Malware that secretly watches you and steals information','Software to watch movies','A camera app'],ans:0,explain:'Spyware spies on you without you knowing.'},
-{q:'6. What is Adware?',opts:['Software that shows too many unwanted adverts / pop-ups','Software to block ads','A music app'],ans:0,explain:'Adware is annoying and can hide malware.'},
-{q:'7. What is a Brute Force Attack?',opts:['Attacker tries many passwords one by one until one works','Attacker calls you on phone','Attacker breaks your phone'],ans:0,explain:'Like trying every key on a door.'},
-{q:'8. What is a DDoS Attack?',opts:['Many computers send too much traffic at once to crash a website','One person sends one email','A computer virus'],ans:0,explain:'The website becomes too busy and stops working.'},
-{q:'9. What is an IP Address?',opts:['The address of a device on a network, example 192.168.1.10','The name of a website','Your phone number'],ans:0,explain:'IP Address is like a house address.'},
-{q:'10. What is a URL?',opts:['The address of a website, example https://www.google.com','Your email password','A type of virus'],ans:0,explain:'URL is the address you type to go to a website.'},
-{q:'11. What does HTTPS mean?',opts:['HyperText Transfer Protocol Secure - with lock icon','HyperText Transfer Protocol Slow','High Tech Transfer Protocol System'],ans:0,explain:'The S means Secure.'},
-{q:'12. What is a Cookie on a website?',opts:['A small file that remembers you','A food you eat','A virus'],ans:0,explain:'Cookie remembers you are logged in.'},
-{q:'13. What is a Backup?',opts:['A second copy of your important files','Deleting your files','A new phone'],ans:0,explain:'If ransomware locks your files, backup saves you.'},
-{q:'14. Why must you Update your phone and apps?',opts:['Updates fix security holes','Updates make phone slower','Updates delete photos'],ans:0,explain:'Hackers use old holes. Update = Close the hole.'},
-{q:'15. What is a Keylogger?',opts:['A tool that records everything you type on a keyboard','A tool to lock your phone','A music player'],ans:0,explain:'Keylogger can steal your password as you type it.'},
-{q:'16. What is a Computer Worm?',opts:['Malware that spreads by itself from one computer to another','A real worm','A cable'],ans:0,explain:'Worm moves alone, without you clicking.'},
-{q:'17. What is a Zero-Day Attack?',opts:['An attack on a new hole that nobody knows about yet, no fix yet','An attack after 100 days','An attack on Day 0 of the year'],ans:0,explain:'Day Zero = Zero days to fix it.'},
-{q:'18. What is an Insider Threat?',opts:['Danger from someone inside the company','Danger from outside hackers only','Danger from the internet'],ans:0,explain:'Example: A worker steals company data.'},
-{q:'19. What is Shoulder Surfing?',opts:['Someone watches your shoulder to see your password or PIN as you type','Surfing on the beach','Looking at your shoulder in a photo'],ans:0,explain:'Always cover your hand when you type PIN at ATM.'},
-{q:'20. What is a Digital Footprint?',opts:['Everything you leave online - photos, comments, likes, posts','Your shoe print','Your fingerprint'],ans:0,explain:'Once you post it online, it stays.'}
+{q:'1. What is 2FA?',opts:['Only one password','A second check - Password + OTP','No password'],ans:1,explain:'2FA = Password + OTP.'},
+{q:'2. What does Firewall do?',opts:['Blocks bad traffic and allows good traffic','Makes phone faster','Deletes viruses'],ans:0,explain:'Firewall = Security guard.'},
+{q:'3. What is Strong Password?',opts:['123456','Your name','Long, letters + numbers + symbols, different for each account'],ans:2,explain:'Example: Mango@2026!Safe is strong.'},
+{q:'4. What is Ransomware?',opts:['A game','Malware that locks files and asks for money','Free antivirus'],ans:1,explain:'Holds files hostage.'},
+{q:'5. What is Spyware?',opts:['Software to watch movies','Malware that secretly watches you','Camera app'],ans:1,explain:'Spies on you.'},
+{q:'6. What is Adware?',opts:['Music app','Software to block ads','Software that shows too many unwanted adverts'],ans:2,explain:'Annoying and can hide malware.'},
+{q:'7. What is Brute Force?',opts:['Attacker tries many passwords one by one until one works','Attacker calls you','Attacker breaks phone'],ans:0,explain:'Trying every key.'},
+{q:'8. What is DDoS?',opts:['One email','A virus','Many computers send too much traffic to crash website'],ans:2,explain:'Website becomes too busy.'},
+{q:'9. What is IP Address?',opts:['Phone number','Address of device, example 192.168.1.10','Name of website'],ans:1,explain:'Like house address.'},
+{q:'10. What is URL?',opts:['Password','Virus','Address of website, example https://www.google.com'],ans:2,explain:'Address you type.'},
+{q:'11. What does HTTPS mean?',opts:['HyperText Transfer Protocol Secure','HyperText Transfer Protocol Slow','High Tech System'],ans:0,explain:'S = Secure.'},
+{q:'12. What is Cookie?',opts:['Food','Virus','Small file that remembers you'],ans:2,explain:'Remembers you are logged in.'},
+{q:'13. What is Backup?',opts:['Deleting files','Second copy of important files','New phone'],ans:1,explain:'Backup saves you from ransomware.'},
+{q:'14. Why Update?',opts:['Make phone slower','Updates fix security holes','Delete photos'],ans:1,explain:'Update = Close the hole.'},
+{q:'15. What is Keylogger?',opts:['Music player','Tool to lock phone','Tool that records everything you type'],ans:2,explain:'Steals password as you type.'},
+{q:'16. What is Worm?',opts:['Real worm','Malware that spreads by itself','Cable'],ans:1,explain:'Moves alone.'},
+{q:'17. What is Zero-Day?',opts:['Attack after 100 days','Attack on new hole nobody knows, no fix yet','Attack on Day 0'],ans:1,explain:'Zero days to fix.'},
+{q:'18. What is Insider Threat?',opts:['Danger from outside only','Danger from someone inside company','Danger from internet'],ans:1,explain:'Worker steals data.'},
+{q:'19. What is Shoulder Surfing?',opts:['Surfing on beach','Someone watches your shoulder to see PIN','Looking at photo'],ans:1,explain:'Cover hand at ATM.'},
+{q:'20. What is Digital Footprint?',opts:['Shoe print','Everything you leave online - photos, comments, likes','Fingerprint'],ans:1,explain:'Once posted, it stays.'}
 ];
 let MEGA_QUIZ = [
-{q:'1. What is SQL Injection?',opts:['Attacker puts bad code inside a website form to steal data from the database','Attacker calls you on phone','Attacker steals your phone'],ans:0,explain:'In login box, he types code instead of name, and website gives him all passwords.'},
-{q:'2. What is XSS - Cross-Site Scripting?',opts:['Attacker puts bad JavaScript code inside a website, so it runs in another person browser','Attacker breaks the screen','A type of virus'],ans:0,explain:'It can steal cookies or show fake login.'},
-{q:'3. What is Phishing?',opts:['Fake email or message that looks real, to trick you to click and give password','Real fishing for fish','A new phone'],ans:0,explain:'Phishing tricks you to click and give password.'},
-{q:'4. What is Spear Phishing?',opts:['Phishing that targets ONE specific person, using their real name and job','Phishing for fish in the sea','Phishing for many people'],ans:0,explain:'It is more dangerous because it looks personal.'},
-{q:'5. What is Vishing?',opts:['Phishing by VOICE call','Phishing by video','Phishing by email'],ans:0,explain:'Voice + Phishing = Vishing. Attacker calls and pretends to be from bank.'},
-{q:'6. What is Smishing?',opts:['Phishing by SMS text message','Phishing by email','Phishing by call'],ans:0,explain:'SMS + Phishing = Smishing. Example: Your package is blocked, click here.'},
-{q:'7. What is MFA Fatigue Attack?',opts:['Attacker sends MANY MFA notifications again and again until you get tired and press Approve','Attacker steals your phone','Attacker guesses your password'],ans:0,explain:'Never approve a login you did not start.'},
-{q:'8. What is a Password Manager?',opts:['A safe app that remembers all your strong passwords for you','A book to write passwords','A hacker tool'],ans:0,explain:'You remember ONE master password, it remembers the rest.'},
-{q:'9. What is a Hash?',opts:['A one-way scramble of a password','A type of food','A virus'],ans:0,explain:'You can turn 1234 into hash, but you cannot turn hash back to 1234. Websites store hashes.'},
-{q:'10. What is Salting a Password?',opts:['Adding random letters to a password before hashing it, to make it harder to crack','Adding salt to food','Deleting password'],ans:0,explain:'Salt makes every hash different, even if two people have same password.'},
-{q:'11. Brute Force vs Dictionary Attack?',opts:['Brute Force tries EVERY combination. Dictionary tries only common words','Both are the same','Brute Force is slower'],ans:0,explain:'Dictionary is faster because it tries password123, qwerty first.'},
-{q:'12. What is a Man-In-The-Middle Attack?',opts:['Attacker sits in the middle between you and website, and reads or changes messages','Attacker stands in the middle of the road','Attacker calls you'],ans:0,explain:'Like someone reading your letter before it reaches your friend.'},
-{q:'13. What is a Honeypot?',opts:['A fake computer that looks easy to hack, to trap hackers and study them','A pot of honey','A type of virus'],ans:0,explain:'SOC uses it to learn how hackers attack.'},
-{q:'14. What is a Botnet?',opts:['Many hacked computers controlled by one hacker, used together to attack','A robot','A new phone'],ans:0,explain:'Owners do not know their computers are in the botnet.'},
-{q:'15. What is a Rootkit?',opts:['Malware that hides deep inside the system, so antivirus cannot see it','A tool to root plants','A game'],ans:0,explain:'It hides like a root under the ground.'},
-{q:'16. What is a Logic Bomb?',opts:['Bad code that waits for a date or event, then it attacks','A real bomb','A firework'],ans:0,explain:'Example: It waits until Friday, then deletes files.'},
-{q:'17. What is Privilege Escalation?',opts:['Attacker starts as normal user, then finds a way to become ADMIN','Attacker climbs a ladder','Attacker runs fast'],ans:0,explain:'Normal user cannot delete system files, Admin can.'},
-{q:'18. What is Least Privilege?',opts:['Give a person ONLY the access they need for their job, nothing more','Give everyone ADMIN','Give no one access'],ans:0,explain:'A cleaner does not need the key to the bank vault.'},
-{q:'19. What is Pretexting?',opts:['Attacker creates a FAKE story to trick you','Attacker sends a text','Attacker calls police'],ans:0,explain:'Example: I am IT support, I need your password to fix your computer.'},
-{q:'20. What is Baiting?',opts:['Attacker leaves a USB drive with malware, hoping you will pick it up and plug it in','Fishing with bait','A game'],ans:0,explain:'Curiosity is the bait.'},
-{q:'21. What is Tailgating / Piggybacking?',opts:['Attacker follows you through a secure door before it closes, without a card','Attacker follows you on Instagram','Attacker runs behind you'],ans:0,explain:'He walks close behind you through the door.'},
-{q:'22. What does a VPN NOT do?',opts:['VPN hides traffic, but does NOT make you 100% anonymous, and does NOT protect you if you click a bad link','VPN makes you invisible','VPN deletes viruses'],ans:0,explain:'VPN is a tunnel, not a magic shield.'},
-{q:'23. What is the CIA Triad?',opts:['Confidentiality, Integrity, Availability','Central Intelligence Agency','Confidential, Important, Available'],ans:0,explain:'Confidentiality = Only right people can see data. Integrity = Data is correct. Availability = Data is there when you need it.'},
-{q:'24. What is Incident Response?',opts:['Steps SOC follows when attack happens: Find it, Stop it, Fix it, Learn from it','Calling police only','Deleting everything'],ans:0,explain:'Like a firefighter plan.'},
-{q:'25. What is a SIEM?',opts:['A system that collects logs from all computers and alerts SOC when it sees something bad','A type of phone','A virus'],ans:0,explain:'Example: Splunk, ELK. SIEM is the eyes of SOC.'},
-{q:'26. Vulnerability vs Threat vs Risk?',opts:['Vulnerability = A hole. Threat = Someone who can use hole. Risk = Chance hole will be used + damage','They are all the same','Risk = Hole'],ans:0,explain:'Hole + Hacker = Risk.'},
-{q:'27. What is Patch Management?',opts:['Finding holes, testing fix, and installing fix on all computers quickly','Fixing clothes','Deleting apps'],ans:0,explain:'Patch = Bandage for the hole.'},
-{q:'28. What is Penetration Testing?',opts:['Legal hacking with permission, to find holes BEFORE real hackers find them','Illegal hacking','Hacking without permission'],ans:0,explain:'You must have written permission first.'},
-{q:'29. What is the Dark Web?',opts:['A part of internet you cannot find on Google, you need special software like Tor','A website with dark color','A virus'],ans:0,explain:'Good: Journalists hide. Bad: Hackers sell stolen passwords.'},
-{q:'30. What is Cyber Hygiene?',opts:['Daily good habits: Strong password, 2FA, Update, Backup, Do not click bad links','Washing your hands','Cleaning your phone'],ans:0,explain:'Like brushing your teeth, but for your computer.'}
-];
-let CAREER = [
-{n:'1. OS',items:'Linux | Windows | Kali',what:'OS is the main system.',tip:'Start with Linux.'},
-{n:'2. Networking',items:'Wireshark | TCP/IP | DNS',what:'How computers talk.',tip:'Try DNS.'},
-{n:'3. Programming',items:'Python | Bash',what:'Python for SOC.',tip:'Try print.'},
-{n:'4. Web Security',items:'Burp | OWASP',what:'Test websites.',tip:'Only YOUR OWN.'},
-{n:'5. Pen Test',items:'Kali | Metasploit | Nmap',what:'Legal hacking.',tip:'Try Nmap.'},
-{n:'6. SOC',items:'Splunk | ELK | Suricata',what:'Watch network 24/7.',tip:'YOUR job.'},
-{n:'7. Cloud',items:'AWS | Azure | Docker',what:'Cloud computers.',tip:'Learn AWS.'},
-{n:'8. OSINT',items:'Shodan | Maltego',what:'Public information.',tip:'Do not hack.'},
-{n:'9. Forensics',items:'Autopsy | Volatility',what:'After attack, find what happened.',tip:'Save evidence.'},
-{n:'10. Soft Skills',items:'Report Writing',what:'Write clear report.',tip:'Practice.'}
-];
-let CYBER = [
-{n:'1. Vulnerability Scanning',items:'OpenVAS | Wapiti | Nikto',what:'Find weakness BEFORE hacker.',tip:'YOUR OWN lab.'},
-{n:'2. Pen Testing',items:'Wireshark | Ettercap | NetCat',what:'Legal test.',tip:'Learn Wireshark.'},
-{n:'3. Mobile Security',items:'Drozer | Frida | MobSF',what:'Check Android apps.',tip:'YOUR OWN app.'},
-{n:'4. Reporting',items:'Dradis | Faraday',what:'Write professional report.',tip:'Practice.'}
-];
-let ANDROID = [
-{n:'1. bootloader',what:'Starts hardware, starts kernel.',tip:'First thing that runs.'},
-{n:'2. splash',what:'First logo.',tip:'Logo you see first.'},
-{n:'3. boot',what:'Kernel + ramdisk.',tip:'If damaged, phone will not boot.'},
-{n:'4. recovery',what:'Minimal boot, maintenance.',tip:'Emergency mode.'},
-{n:'5. system',what:'Android system.',tip:'OS is here.'},
-{n:'6. userdata',what:'Internal storage, /data.',tip:'Your photos.'},
-{n:'7. cache',what:'Utility, logs.',tip:'Temp files.'},
-{n:'8. radio',what:'Baseband, telephony.',tip:'SIM network.'}
-];
-let ROOT = [
-{n:'1. Locked Boot Loader',what:'Locked, no legal unlock, attacker needs a flaw.',tip:'Locked = defence.'},
-{n:'2. Signature Checks',what:'Check at boot or flashing.',tip:'If fail, no boot.'},
-{n:'3. Official Unlock',what:'Token, OEM, unlock key.',tip:'No official unlock = STOP.'},
-{n:'4. Soft Root',what:'Root via flaw, software only.',tip:'Patch quickly.'},
-{n:'5. Abusing adbd',what:'adbd starts as root then drops to shell.',tip:'adbd as root = RED FLAG.'},
-{n:'6. NAND S-ON / S-OFF',what:'S-ON = Temporary. S-OFF = Permanent.',tip:'Temporary is lost after reboot.'},
-{n:'7. Persisting Soft Root',what:'Soft root + no NAND lock = persist.',tip:'Monitor changes.'},
-{n:'8. History',what:'Wunderbar, Volez, Exploid, RageAgainstTheCage, Zimperlich',tip:'Pattern: Missing check = escalation.'}
+{q:'1. What is SQL Injection?',opts:['Attacker calls you','Attacker puts bad code inside website form to steal data','Attacker steals phone'],ans:1,explain:'In login box, he types code, website gives passwords.'},
+{q:'2. What is XSS?',opts:['Attacker breaks screen','Attacker puts bad JavaScript inside website, runs in another browser','Virus'],ans:1,explain:'Can steal cookies.'},
+{q:'3. What is Phishing?',opts:['Real fishing','Fake email that looks real, to trick you to give password','New phone'],ans:1,explain:'Tricks you to click.'},
+{q:'4. What is Spear Phishing?',opts:['Phishing for fish','Phishing for many people','Phishing that targets ONE specific person with real name and job'],ans:2,explain:'More dangerous, looks personal.'},
+{q:'5. What is Vishing?',opts:['Phishing by VOICE call','Phishing by video','Phishing by email'],ans:0,explain:'Voice + Phishing = Vishing.'},
+{q:'6. What is Smishing?',opts:['Phishing by email','Phishing by SMS text message','Phishing by call'],ans:1,explain:'SMS + Phishing = Smishing.'},
+{q:'7. What is MFA Fatigue?',opts:['Attacker steals phone','Attacker sends MANY MFA notifications until you get tired and press Approve','Attacker guesses password'],ans:1,explain:'Never approve login you did not start.'},
+{q:'8. What is Password Manager?',opts:['Book to write passwords','Safe app that remembers all strong passwords','Hacker tool'],ans:1,explain:'You remember ONE master password.'},
+{q:'9. What is Hash?',opts:['Type of food','Virus','One-way scramble of password'],ans:2,explain:'Cannot turn hash back to password.'},
+{q:'10. What is Salting?',opts:['Adding salt to food','Adding random letters before hashing to make harder to crack','Deleting password'],ans:1,explain:'Makes every hash different.'},
+{q:'11. Brute Force vs Dictionary?',opts:['Both same','Brute Force tries EVERY combination. Dictionary tries only common words','Brute Force slower'],ans:1,explain:'Dictionary tries password123 first.'},
+{q:'12. What is Man-In-The-Middle?',opts:['Attacker stands in road','Attacker sits in middle between you and website, reads messages','Attacker calls you'],ans:1,explain:'Like reading your letter.'},
+{q:'13. What is Honeypot?',opts:['Pot of honey','Fake computer to trap hackers and study them','Virus'],ans:1,explain:'SOC uses to learn attacks.'},
+{q:'14. What is Botnet?',opts:['Robot','Many hacked computers controlled by one hacker','New phone'],ans:1,explain:'Owners do not know.'},
+{q:'15. What is Rootkit?',opts:['Tool to root plants','Game','Malware that hides deep, antivirus cannot see it'],ans:2,explain:'Hides like root under ground.'},
+{q:'16. What is Logic Bomb?',opts:['Real bomb','Bad code that waits for date, then attacks','Firework'],ans:1,explain:'Waits until Friday, then deletes.'},
+{q:'17. What is Privilege Escalation?',opts:['Climbs ladder','Attacker starts as normal user, then becomes ADMIN','Runs fast'],ans:1,explain:'Normal cannot delete system, Admin can.'},
+{q:'18. What is Least Privilege?',opts:['Give everyone ADMIN','Give no one access','Give ONLY access needed for job'],ans:2,explain:'Cleaner does not need bank vault key.'},
+{q:'19. What is Pretexting?',opts:['Sends text','Creates FAKE story to trick you','Calls police'],ans:1,explain:'I am IT support, need your password.'},
+{q:'20. What is Baiting?',opts:['Fishing with bait','Leaves USB with malware, hoping you pick it up','Game'],ans:1,explain:'Curiosity is bait.'},
+{q:'21. What is Tailgating?',opts:['Follows on Instagram','Attacker follows you through secure door without card','Runs behind you'],ans:1,explain:'Walks close behind you.'},
+{q:'22. What does VPN NOT do?',opts:['VPN hides traffic, but does NOT make 100% anonymous, does NOT protect if you click bad link','VPN makes invisible','VPN deletes viruses'],ans:0,explain:'VPN is tunnel, not magic shield.'},
+{q:'23. What is CIA Triad?',opts:['Central Intelligence','Confidentiality, Integrity, Availability','Confidential, Important, Available'],ans:1,explain:'Confidentiality = Only right people see. Integrity = Correct. Availability = There when need.'},
+{q:'24. What is Incident Response?',opts:['Calling police only','Steps: Find it, Stop it, Fix it, Learn from it','Deleting everything'],ans:1,explain:'Like firefighter plan.'},
+{q:'25. What is SIEM?',opts:['Type of phone','System that collects logs and alerts SOC','Virus'],ans:1,explain:'Splunk, ELK. Eyes of SOC.'},
+{q:'26. Vulnerability vs Threat vs Risk?',opts:['All same','Vulnerability = Hole. Threat = Someone who can use hole. Risk = Chance + damage','Risk = Hole'],ans:1,explain:'Hole + Hacker = Risk.'},
+{q:'27. What is Patch Management?',opts:['Fixing clothes','Finding holes, testing fix, installing fix quickly','Deleting apps'],ans:1,explain:'Patch = Bandage.'},
+{q:'28. What is Penetration Testing?',opts:['Illegal hacking','Hacking without permission','Legal hacking with permission, to find holes BEFORE real hackers'],ans:2,explain:'Must have written permission.'},
+{q:'29. What is Dark Web?',opts:['Website with dark color','Part of internet you cannot find on Google, need Tor','Virus'],ans:1,explain:'Good: Journalists hide. Bad: Hackers sell passwords.'},
+{q:'30. What is Cyber Hygiene?',opts:['Washing hands','Daily good habits: Strong password, 2FA, Update, Backup, No bad links','Cleaning phone'],ans:1,explain:'Like brushing teeth for computer.'}
 ];
 let myCmds = JSON.parse(localStorage.getItem('roxy_cmds') || '[]');
-let quizIdx = 0;
-let quizScore = 0;
-let videoIdx = 0;
-let videoScore = 0;
-let newIdx = 0;
-let newScore = 0;
-let megaIdx = 0;
-let megaScore = 0;
-function allCmds() {
-  return [...DEFAULT_CMDS.map(c => ({...c, mine:false})), ...myCmds.map((c,i) => ({...c, mine:true, idx:i}))];
+let quizIdx = 0, quizScore = 0, videoIdx = 0, videoScore = 0, newIdx = 0, newScore = 0, megaIdx = 0, megaScore = 0;
+function allCmds(){ return [...DEFAULT_CMDS.map(c=>({...c})), ...myCmds]; }
+window.onload = function(){ updateHistCount(); renderVideoStudy(); renderNewStudy(); renderMegaStudy(); if(myName) showChat(true); };
+function doLogin(){ let n=document.getElementById('nameInput').value.trim(); let p=document.getElementById('pinInput').value.trim(); if(!n){alert('Type name');return;} if(!p||p.length<4){alert('Create 4-digit PIN');return;} if(savedPin&&savedPin!==p){alert('Wrong PIN');return;} myName=n; localStorage.setItem('roxy_name',n); localStorage.setItem('roxy_pin',p); showChat(false); }
+function resetPin(){ if(!confirm('Reset PIN?'))return; localStorage.removeItem('roxy_pin'); localStorage.removeItem('roxy_name'); location.reload(); }
+function doLogout(){ localStorage.removeItem('roxy_name'); localStorage.removeItem('roxy_pin'); location.reload(); }
+function showChat(isBack){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('chatScreen').classList.remove('hidden'); document.getElementById('statusText').innerText='Online - Welcome '+myName; chat.innerHTML=''; addMsg(isBack?`Welcome back, ${myName}. NEW: Answers are now SCATTERED! No more all Number 1. Plus new Scanner tool under Learning!`:`Hi ${myName}. I am ROXY v7.4 Scattered Edition.`, 'roxy'); }
+function toggleVoice(){ voiceOn=!voiceOn; let b=document.getElementById('voiceBtn'); b.innerText=voiceOn?'Voice: ON':'Voice: OFF'; b.className=voiceOn?'':'off'; }
+function cleanForSpeech(t){ return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); }
+function speak(text){ if(!voiceOn) return; if(!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(cleanForSpeech(text)); window.speechSynthesis.speak(u); }
+function testVoice(){ speak(`Hi ${myName}. Answers are now scattered.`); }
+function startMic(){ if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){ alert("Type instead."); return; } let Rec=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=new Rec(); rec.lang='en-US'; rec.onresult=(e)=>{ inp.value=e.results[0][0].transcript; send(); }; rec.start(); }
+function quickAsk(t){ inp.value=t; send(); }
+function hideAll(){ ['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox','scannerBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
+function toggleScam(){ let b=document.getElementById('scamBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleHistory(){ let b=document.getElementById('histBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderHistory(); } }
+function toggleCmd(){ let b=document.getElementById('cmdBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderCmds(); } }
+function toggleLinux(){ let b=document.getElementById('linuxBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderLinux(); } }
+function toggleShark(){ let b=document.getElementById('sharkBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderShark(); } }
+function togglePy(){ let b=document.getElementById('pyBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderPy(); } }
+function toggleQuiz(){ let b=document.getElementById('quizBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function togglePhish(){ let b=document.getElementById('phishBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleCareer(){ let b=document.getElementById('careerBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderCareer(); } }
+function toggleDDoS(){ let b=document.getElementById('ddosBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleWin(){ let b=document.getElementById('winBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleCyber(){ let b=document.getElementById('cyberBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderCyber(); } }
+function toggleSubnet(){ let b=document.getElementById('subnetBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleAndroid(){ let b=document.getElementById('androidBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderAndroid(); } }
+function toggleRoot(){ let b=document.getElementById('rootBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderRoot(); } }
+function toggleExif(){ let b=document.getElementById('exifBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleEmail(){ let b=document.getElementById('emailBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleWifi(){ let b=document.getElementById('wifiBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleVideoQuiz(){ let b=document.getElementById('videoBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderVideoStudy(); } }
+function toggleNewQuiz(){ let b=document.getElementById('newBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderNewStudy(); } }
+function toggleMegaQuiz(){ let b=document.getElementById('megaBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderMegaStudy(); } }
+function toggleScanner(){ let b=document.getElementById('scannerBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
+function toggleShare(){ let b=document.getElementById('shareBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); document.getElementById('shareLink').value=window.location.href; } }
+function copyShare(){ let v=document.getElementById('shareLink'); v.select(); document.execCommand('copy'); alert('Link Copied.'); }
+function askDDoS(){ document.getElementById('ddosAI').innerHTML="Layer 3 and 4 attack road. Layer 7 attacks shop."; }
+function askWin(){ document.getElementById('winAI').innerHTML="Windows + L locks computer."; }
+function askCyber(){ document.getElementById('cyberAI').innerHTML="Scan, Test, Mobile, Report."; }
+// NEW SCANNER LOGIC - The tool you asked for!
+function analyzeText(text, sender){
+  let low = text.toLowerCase();
+  let score = 0; let flags = [];
+  let checks = [['urgent',25,'Urgent / Rush'],['blocked',20,'Blocked threat'],['24 hour',15,'24 hours'],['verify',20,'Verify now'],['click here',20,'Click here'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['congratulations',15,'Fake prize'],['dear customer',10,'Dear Customer - no name']];
+  checks.forEach(c=>{ if(low.includes(c[0])){ score+=c[1]; flags.push(c[2]); } });
+  let s = (sender||'').toLowerCase();
+  if(s.includes('.xyz')||s.includes('login-')||s.includes('-verify')){ score+=30; flags.push('Strange sender: '+s); }
+  if(low.includes('.xyz')||low.includes('login-verify')||low.includes('gtb-login')){ score+=25; flags.push('Strange domain in text'); }
+  if(low.includes('http://') && !low.includes('https://')){ score+=10; flags.push('Uses http, not https - no lock'); }
+  if(score>100) score=100;
+  let verdict = score>=60 ? "HIGH RISK - LIKELY PHISHING. DO NOT CLICK. DO NOT SEND OTP." : score>=30 ? "MEDIUM RISK - Be careful. Do not click yet. Ask ROXY." : "LOW RISK - Looks calm, but still be careful.";
+  let color = score>=60 ? "#ff5555" : score>=30 ? "#ffaa00" : "#00ff88";
+  return {score, flags, verdict, color};
 }
-window.onload = function() {
-  updateHistCount();
-  updateCmdCount();
-  renderVideoStudy();
-  renderNewStudy();
-  renderMegaStudy();
-  if (myName) { showChat(true); }
-};
-function doLogin() {
-  let n = document.getElementById('nameInput').value.trim();
-  let p = document.getElementById('pinInput').value.trim();
-  if (!n) { alert('Type your name first.'); return; }
-  if (!p || p.length < 4) { alert('Create a 4-digit PIN.'); return; }
-  if (savedPin && savedPin !== p) { alert('Wrong PIN.'); return; }
-  myName = n;
-  localStorage.setItem('roxy_name', n);
-  localStorage.setItem('roxy_pin', p);
-  showChat(false);
+function quickScan(inputId, resId){
+  let txt = document.getElementById(inputId).value.trim();
+  if(!txt){ alert('Paste a link or message first.'); return; }
+  let r = analyzeText(txt, '');
+  document.getElementById(resId).innerHTML = `<b style="color:${r.color}">Score: ${r.score}/100 - ${r.verdict}</b><br>${r.flags.length?r.flags.join('<br>'):'No red flag words found.'}`;
+  speak(r.score>=60 ? "High risk. Do not click." : "Scan done.");
 }
-function resetPin() {
-  if (!confirm('Reset PIN?')) return;
-  localStorage.removeItem('roxy_pin');
-  localStorage.removeItem('roxy_name');
-  location.reload();
+function quickScanFull(){
+  let txt = document.getElementById('scan3').value.trim();
+  let sender = document.getElementById('scan3sender').value.trim();
+  if(!txt){ alert('Paste a link or email first.'); return; }
+  let r = analyzeText(txt, sender);
+  document.getElementById('scanRes3').innerHTML = `<b style="color:${r.color}">Score: ${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`;
+  speak("Scan done.");
 }
-function doLogout() {
-  localStorage.removeItem('roxy_name');
-  localStorage.removeItem('roxy_pin');
-  location.reload();
+function scanMain(){
+  let txt = document.getElementById('scannerLink').value.trim();
+  let sender = document.getElementById('scannerSender').value.trim();
+  if(!txt){ alert('Paste a link or email first.'); return; }
+  let r = analyzeText(txt, sender);
+  document.getElementById('scannerResult').innerHTML = `<b style="color:${r.color};font-size:16px;">Score: ${r.score}/100</b><br><b>${r.verdict}</b><br><br><b>Red Flags Found:</b><br>${r.flags.length?r.flags.join('<br>'):'No red flag words found. Still be careful.'}<br><br><b>What to do now:</b><br>${r.score>=60?'1. DO NOT CLICK<br>2. DO NOT SEND OTP<br>3. Delete the message<br>4. Tell a trusted adult': '1. Still do not click quickly<br>2. Check sender carefully<br>3. Go to the real app yourself, do not use the link'}`;
+  speak(r.score>=60 ? "High risk. Do not click." : "Scan done.");
 }
-function showChat(isBack) {
-  document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('chatScreen').classList.remove('hidden');
-  document.getElementById('statusText').innerText = 'Online - Welcome ' + myName;
-  chat.innerHTML = '';
-  addMsg(isBack ? `Welcome back, ${myName}. NEW: MEGA QUIZ 30 HARD Questions are now inside! Can you get 30/30?` : `Hi ${myName}. I am ROXY v7.3 Mega Quiz Edition.`, 'roxy');
-}
-function toggleVoice() {
-  voiceOn = !voiceOn;
-  let b = document.getElementById('voiceBtn');
-  b.innerText = voiceOn ? 'Voice: ON' : 'Voice: OFF';
-  b.className = voiceOn ? '' : 'off';
-}
-function cleanForSpeech(t) {
-  return t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-}
-function speak(text) {
-  if (!voiceOn) return;
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  let u = new SpeechSynthesisUtterance(cleanForSpeech(text));
-  window.speechSynthesis.speak(u);
-}
-function testVoice() {
-  speak(`Hi ${myName}. Mega Quiz 30 is ready.`);
-}
-function startMic() {
-  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-    alert("Your browser does not support microphone. Please type instead.");
-    return;
-  }
-  let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec = new Rec();
-  rec.lang = 'en-US';
-  rec.onresult = (e) => { inp.value = e.results[0][0].transcript; send(); };
-  rec.start();
-}
-function quickAsk(t) { inp.value = t; send(); }
-function hideAll() {
-  ['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox'].forEach(id => document.getElementById(id).classList.add('hidden'));
-}
-function toggleScam() { let b = document.getElementById('scamBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleHistory() { let b = document.getElementById('histBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderHistory(); } }
-function toggleCmd() { let b = document.getElementById('cmdBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderCmds(); } }
-function toggleLinux() { let b = document.getElementById('linuxBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderLinux(); } }
-function toggleShark() { let b = document.getElementById('sharkBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderShark(); } }
-function togglePy() { let b = document.getElementById('pyBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderPy(); } }
-function toggleQuiz() { let b = document.getElementById('quizBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); } }
-function togglePhish() { let b = document.getElementById('phishBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleCareer() { let b = document.getElementById('careerBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderCareer(); } }
-function toggleDDoS() { let b = document.getElementById('ddosBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleWin() { let b = document.getElementById('winBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleCyber() { let b = document.getElementById('cyberBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderCyber(); } }
-function toggleSubnet() { let b = document.getElementById('subnetBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleAndroid() { let b = document.getElementById('androidBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderAndroid(); } }
-function toggleRoot() { let b = document.getElementById('rootBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderRoot(); } }
-function toggleExif() { let b = document.getElementById('exifBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleEmail() { let b = document.getElementById('emailBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleWifi() { let b = document.getElementById('wifiBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) b.classList.remove('hidden'); }
-function toggleVideoQuiz() { let b = document.getElementById('videoBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderVideoStudy(); } }
-function toggleNewQuiz() { let b = document.getElementById('newBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderNewStudy(); } }
-function toggleMegaQuiz() { let b = document.getElementById('megaBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); renderMegaStudy(); } }
-function toggleRemoveGuide() { let g = document.getElementById('removeGuide'); g.classList.toggle('hidden'); }
-function toggleShare() { let b = document.getElementById('shareBox'); let w = b.classList.contains('hidden'); hideAll(); if (w) { b.classList.remove('hidden'); document.getElementById('shareLink').value = window.location.href; } }
-function copyShare() { let v = document.getElementById('shareLink'); v.select(); document.execCommand('copy'); alert('Link Copied.'); }
-function askDDoS() { document.getElementById('ddosAI').innerHTML = "Layer 3 and 4 attack the road. Layer 7 attacks the shop."; speak("Layer 3 and 4 attack the road."); }
-function askWin() { document.getElementById('winAI').innerHTML = "Windows + L locks the computer."; speak("Windows L locks the computer."); }
-function askCyber() { document.getElementById('cyberAI').innerHTML = "Scan, Test, Mobile, Report."; speak("Scan, Test, Mobile, Report."); }
-function askSubnet() { document.getElementById('subnetAI').innerHTML = "/24 = 254 hosts. Always minus 2."; speak("Subnetting is dividing a network."); }
-function askAndroid() { document.getElementById('androidAI').innerHTML = "Bootloader is the gate keeper."; speak("Bootloader is the gate keeper."); }
-function askRoot() { document.getElementById('rootAI').innerHTML = "GOOD: Official unlock. BAD: adbd stays as root."; speak("Good is official unlock. Bad is adbd stays as root."); }
-function askExif() { document.getElementById('exifAI').innerHTML = "EXIF is hidden information inside a photo. Check YOUR OWN photo, turn OFF location."; speak("EXIF is hidden information inside a photo."); }
-function askEmail() { document.getElementById('emailAI').innerHTML = "Phishing Email: Fear + Rush + Fake Link + Ask for OTP = SCAM. A real bank NEVER asks for OTP by email."; speak("Phishing email uses fear, rush, fake link, and asks for OTP."); }
-function askWifi() { document.getElementById('wifiAI').innerHTML = "Evil Twin: A hacker creates a fake WiFi with the SAME name."; speak("Evil Twin is a fake WiFi with the same name."); }
-function askVideo() { document.getElementById('videoAI').innerHTML = "Video Quiz: Trojan Horse, Malware, Human Error, Encryption, Social Engineering, VPN, GDPR, Privacy, Whistleblowing, Reaper."; speak("Video Quiz: Trojan Horse, Malware, Human Error."); }
-function askNew() { document.getElementById('newAI').innerHTML = "New Quiz: 2FA, Firewall, Ransomware, Spyware, Brute Force, DDoS, Keylogger, Zero-Day, Shoulder Surfing."; speak("New quiz: 2FA, Firewall, Ransomware."); }
-function askMega() { document.getElementById('megaAI').innerHTML = "Mega Quiz: SQL Injection, XSS, Spear Phishing, Vishing, Smishing, MFA Fatigue, Password Manager, Hash, Salt, Man-In-The-Middle, Honeypot, Botnet, Rootkit, Logic Bomb, Privilege Escalation, Least Privilege, Pretexting, Baiting, Tailgating, VPN limits, CIA Triad, Incident Response, SIEM, Vulnerability Threat Risk, Patch Management, Pen Testing, Dark Web, Cyber Hygiene."; speak("Mega Quiz: SQL Injection, XSS, Vishing, Smishing, MFA Fatigue, Honeypot, Botnet, CIA Triad, SIEM."); }
-function renderVideoStudy() { let el = document.getElementById('videoStudy'); if (!el) return; el.innerHTML = VIDEO_QUIZ.map(q => `<div class="toolCard" style="border-color:#ffcc00;"><b style="color:#ffcc00;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
-function renderNewStudy() { let el = document.getElementById('newStudy'); if (!el) return; el.innerHTML = NEW_QUIZ.map(q => `<div class="toolCard" style="border-color:#00ff00;"><b style="color:#aaffaa;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
-function renderMegaStudy() { let el = document.getElementById('megaStudy'); if (!el) return; el.innerHTML = MEGA_QUIZ.map(q => `<div class="toolCard" style="border-color:#ff0000;"><b style="color:#ff8888;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
-function startVideoQuiz() { videoIdx = 0; videoScore = 0; showVideoQ(); }
-function showVideoQ() { let area = document.getElementById('videoQuizArea'); if (videoIdx >= VIDEO_QUIZ.length) { area.innerHTML = `<h2>You scored ${videoScore} / 10</h2><button onclick="startVideoQuiz()">PLAY AGAIN</button>`; return; } let q = VIDEO_QUIZ[videoIdx]; area.innerHTML = `<b>Question ${videoIdx+1} / 10</b><br><b>${q.q}</b>` + q.opts.map((o,i) => `<button class="quizOpt" onclick="answerVideo(${i})">${o}</button>`).join(''); }
-function answerVideo(i) { let q = VIDEO_QUIZ[videoIdx]; if (i === q.ans) { videoScore++; speak("Correct."); alert("Correct! " + q.explain); } else { alert("Wrong. Correct: " + q.opts[q.ans] + ". " + q.explain); } videoIdx++; showVideoQ(); }
-function startNewQuiz() { newIdx = 0; newScore = 0; showNewQ(); }
-function showNewQ() { let area = document.getElementById('newQuizArea'); if (newIdx >= NEW_QUIZ.length) { area.innerHTML = `<h2>You scored ${newScore} / 20</h2><button onclick="startNewQuiz()">PLAY AGAIN</button>`; return; } let q = NEW_QUIZ[newIdx]; area.innerHTML = `<b>Question ${newIdx+1} / 20</b><br><b>${q.q}</b>` + q.opts.map((o,i) => `<button class="quizOpt" onclick="answerNew(${i})">${o}</button>`).join(''); }
-function answerNew(i) { let q = NEW_QUIZ[newIdx]; if (i === q.ans) { newScore++; speak("Correct."); alert("Correct! " + q.explain); } else { alert("Wrong. Correct: " + q.opts[q.ans] + ". " + q.explain); } newIdx++; showNewQ(); }
-function startMegaQuiz() { megaIdx = 0; megaScore = 0; showMegaQ(); }
-function showMegaQ() { let area = document.getElementById('megaQuizArea'); if (megaIdx >= MEGA_QUIZ.length) { let msg = megaScore === 30 ? "PERFECT! 30 out of 30. You are a Cyber MASTER!" : megaScore >= 25 ? "Excellent! Almost perfect. You are a Pro!" : megaScore >= 20 ? "Great work! Read Study Guide and try again for 30." : "Good try. Read Study Guide 2 times and try again."; area.innerHTML = `<h2>You scored ${megaScore} / 30</h2><p>${msg}</p><button onclick="startMegaQuiz()">PLAY AGAIN</button>`; return; } let q = MEGA_QUIZ[megaIdx]; area.innerHTML = `<b>Question ${megaIdx+1} / 30</b><br><b>${q.q}</b>` + q.opts.map((o,i) => `<button class="quizOpt" onclick="answerMega(${i})">${o}</button>`).join(''); }
-function answerMega(i) { let q = MEGA_QUIZ[megaIdx]; if (i === q.ans) { megaScore++; speak("Correct."); alert("Correct! " + q.explain); } else { alert("Wrong. Correct: " + q.opts[q.ans] + ". " + q.explain); } megaIdx++; showMegaQ(); }
-function checkScam() { let txt = document.getElementById('scamInput').value.trim(); if (!txt) { alert('Paste a message first.'); return; } let s = txt.toLowerCase().includes('otp') ? 80 : 20; saveToHistory(txt, s); document.getElementById('scamResult').innerHTML = `<b>Score: ${s}/100</b>`; }
-function checkPhish() { let url = document.getElementById('phishInput').value.trim(); if (!url) { alert('Paste a link.'); return; } let s = url.toLowerCase().includes('.xyz') ? 80 : 20; document.getElementById('phishResult').innerHTML = `<b>Danger: ${s}/100</b>`; }
-function startQuiz() { quizIdx = 0; quizScore = 0; showQuizQ(); }
-function showQuizQ() { let area = document.getElementById('quizArea'); if (quizIdx >= QUIZ.length) { area.innerHTML = `<h2>You scored ${quizScore}/10.</h2><button onclick="startQuiz()">PLAY AGAIN</button>`; return; } let q = QUIZ[quizIdx]; area.innerHTML = `<b>Question ${quizIdx+1}/10</b><br><b>${q.q}</b>` + q.opts.map((o,i) => `<button class="quizOpt" onclick="answerQuiz(${i})">${o}</button>`).join(''); }
-function answerQuiz(i) { let q = QUIZ[quizIdx]; if (i === q.ans) { quizScore++; speak("Correct."); } else { alert("Wrong. Correct: " + q.opts[q.ans]); } quizIdx++; showQuizQ(); }
-function checkEmail() { let txt = document.getElementById('emailInput').value.trim(); let sender = document.getElementById('emailSender').value.trim().toLowerCase(); if (!txt) { alert('Paste the email text first.'); return; } let low = txt.toLowerCase(); let score = 0; let flags = []; let checks = [['urgent',25,'Urgent'],['blocked',20,'Blocked'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['verify',20,'Verify now']]; checks.forEach(c => { if (low.includes(c[0])) { score += c[1]; flags.push(c[2]); } }); if (sender.includes('.xyz')) { score += 30; flags.push('Strange sender'); } if (score > 100) score = 100; document.getElementById('emailResult').innerHTML = `<b>Score: ${score}/100</b><br>${flags.join('<br>')}`; speak("Email check done."); }
-function calcWifi() { let ids = ['w1','w2','w3','w4','w5','w6','w7']; let checked = ids.filter(id => document.getElementById(id).checked).length; let score = Math.round((checked/7)*100); document.getElementById('wifiResult').innerHTML = `<b>WiFi Score: ${score}/100 (${checked}/7)</b>`; }
-function checkExifFile() { let file = document.getElementById('exifFile').files[0]; if (!file) return; let reader = new FileReader(); reader.onload = function(e) { let bytes = new Uint8Array(e.target.result); let text = ""; for (let i = 0; i < bytes.length; i++) { let c = bytes[i]; if (c >= 32 && c <= 126 || c == 0) text += String.fromCharCode(c); else text += " "; } let hasGPS = text.includes("GPS"); document.getElementById('exifResult').innerHTML = `<b>File:</b> ${file.name}<br><b>GPS:</b> ${hasGPS ? 'FOUND - DO NOT SHARE' : 'Not Found'}`; }; reader.readAsArrayBuffer(file.slice(0,600000)); }
-function calcSubnet() { let ip = document.getElementById('subIP').value.trim(); let cidr = parseInt(document.getElementById('subCIDR').value); if (!ip || isNaN(cidr)) { alert('Type an IP and CIDR.'); return; } let parts = ip.split('.').map(Number); let ipNum = ((parts[0] << 24) >>> 0) + (parts[1] << 16) + (parts[2] << 8) + parts[3]; let mask = cidr === 0 ? 0 : (0xFFFFFFFF << (32-cidr)) >>> 0; let net = (ipNum & mask) >>> 0; let broad = (net | (~mask >>> 0)) >>> 0; function toIP(n) { return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'); } let total = Math.pow(2, 32-cidr); let usable = cidr >= 31 ? total : total - 2; document.getElementById('subResult').innerHTML = `<b>Mask:</b> ${toIP(mask)}<br><b>Network:</b> ${toIP(net)}<br><b>Broadcast:</b> ${toIP(broad)}<br><b>Usable:</b> ${usable}`; }
-function updateHistCount() { document.getElementById('histCount').innerText = history.length; }
-function updateCmdCount() { document.getElementById('cmdCount').innerText = allCmds().length; }
-function saveToHistory(msg, score) { history.unshift({msg: msg.substring(0,120), score: score}); localStorage.setItem('roxy_history', JSON.stringify(history)); updateHistCount(); }
-function renderHistory() { let list = document.getElementById('histList'); if (history.length === 0) { list.innerHTML = '<p>No history yet.</p>'; return; } list.innerHTML = history.map(h => `<div class="histItem"><b>${h.score}/100</b><br>${h.msg}</div>`).join(''); }
-function clearHistory() { history = []; localStorage.removeItem('roxy_history'); updateHistCount(); renderHistory(); }
-function renderCmds() { let q = (document.getElementById('cmdSearch').value || '').toLowerCase(); let list = document.getElementById('cmdList'); let f = allCmds().filter(c => (c.t + c.c + c.d).toLowerCase().includes(q)); list.innerHTML = f.map(c => `<div class="cmdCard"><b>${c.t}</b><code>${c.c}</code><br>${c.d}</div>`).join(''); }
-function renderLinux() { let q = (document.getElementById('linuxSearch').value || '').toLowerCase(); let list = document.getElementById('linuxList'); let f = TROUBLE.filter(x => (x.n + x.sym + x.cmds).toLowerCase().includes(q)); list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.sym}<br><code>${x.cmds}</code></div>`).join(''); }
-function renderShark() { let q = (document.getElementById('sharkSearch').value || '').toLowerCase(); let list = document.getElementById('sharkList'); let f = SHARK.filter(x => (x.n + x.what + x.filter).toLowerCase().includes(q)); list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.filter}</code></div>`).join(''); }
-function renderPy() { let q = (document.getElementById('pySearch').value || '').toLowerCase(); let list = document.getElementById('pyList'); let f = PY.filter(x => (x.n + x.what + x.code).toLowerCase().includes(q)); list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.code}</code></div>`).join(''); }
-function renderCareer() { let q = (document.getElementById('careerSearch').value || '').toLowerCase(); let list = document.getElementById('careerList'); let f = CAREER.filter(x => (x.n + x.items + x.what).toLowerCase().includes(q)); list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join(''); }
-function renderCyber() { let q = (document.getElementById('cyberSearch').value || '').toLowerCase(); let list = document.getElementById('cyberList'); let f = CYBER.filter(x => (x.n + x.items + x.what).toLowerCase().includes(q)); list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}<br>${x.tip}</div>`).join(''); }
-function renderAndroid() { let q = (document.getElementById('androidSearch').value || '').toLowerCase(); let list = document.getElementById('androidList'); let f = ANDROID.filter(x => (x.n + x.what).toLowerCase().includes(q)); list.innerHTML = f.map(x => `<div class="toolCard"><b>${x.n}</b><br>${x.what}<br>${x.tip}</div>`).join(''); }
-function renderRoot() { let q = (document.getElementById('rootSearch').value || '').toLowerCase(); let list = document.getElementById('rootList'); let f = ROOT.filter(x => (x.n + x.what + x.tip).toLowerCase().includes(q)); list.innerHTML = f.map(x => `<div class="toolCard" style="border-color:#ffaa00;"><b style="color:#ffcc88;">${x.n}</b><br>${x.what}<br><span style="color:#ffcc88;">${x.tip}</span></div>`).join(''); }
-function saveMyCmd() { let t = document.getElementById('newCmdTitle').value.trim(); let c = document.getElementById('newCmdText').value.trim(); let d = document.getElementById('newCmdDesc').value.trim() || 'My saved command'; if (!t || !c) { alert('Type a Title and a Command.'); return; } myCmds.unshift({t:t, c:c, d:d, tag:'mine'}); localStorage.setItem('roxy_cmds', JSON.stringify(myCmds)); updateCmdCount(); renderCmds(); alert('Saved.'); }
-function addMsg(text, who) { let d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = `<b>${who === 'me' ? myName : 'ROXY'}:</b> ${text}<span class="time">${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>`; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; }
-function send() { let t = inp.value.trim(); if (!t) return; addMsg(t, 'me'); inp.value = ''; setTimeout(() => { let ans = getReply(t); addMsg(ans, 'roxy'); speak(ans); }, 500); }
-function getReply(text) {
-  let t = text.toLowerCase();
-  if (t.includes('mega quiz') || t.includes('mega')) return `Mega Quiz: 30 HARD Questions. Tap MEGA QUIZ - 30 Qs. Topics: SQL Injection, XSS, Vishing, Smishing, MFA Fatigue, Hash, Honeypot, Botnet, CIA Triad, SIEM.`;
-  if (t.includes('sql')) return `SQL Injection: Attacker puts bad code inside a website form to steal data from database.`;
-  if (t.includes('xss')) return `XSS: Attacker puts bad JavaScript inside a website, so it runs in another person browser.`;
-  if (t.includes('vishing')) return `Vishing: Phishing by VOICE call. Attacker calls and pretends to be from bank.`;
-  if (t.includes('smishing')) return `Smishing: Phishing by SMS text message.`;
-  if (t.includes('mfa fatigue')) return `MFA Fatigue: Attacker sends MANY MFA notifications until you get tired and press Approve. Never approve a login you did not start.`;
-  if (t.includes('honeypot')) return `Honeypot: Fake computer to trap hackers and study them.`;
-  if (t.includes('cia')) return `CIA Triad: Confidentiality, Integrity, Availability.`;
-  if (t.includes('siem')) return `SIEM: System that collects logs and alerts SOC. Example: Splunk, ELK.`;
-  if (t.includes('cyber hygiene')) return `Cyber Hygiene: Daily good habits: Strong password, 2FA, Update, Backup, Do not click bad links.`;
-  if (t.includes('new quiz')) return `New Quiz: 20 Questions. Tap NEW QUIZ.`;
-  if (t.includes('video quiz')) return `Video Quiz: 10 Questions from your video. Tap VIDEO QUIZ.`;
-  if (t.includes('trojan')) return `Trojan Horse: Looks like good program, inside it is bad.`;
-  if (t.includes('gdpr')) return `GDPR: General Data Protection Regulation. Protects personal data.`;
-  if (t.includes('vpn')) return `VPN: Encrypts traffic and masks IP. But NOT 100% anonymous.`;
-  if (t.includes('email')) return `Phishing Email: Fear + Rush + Fake Link + OTP = SCAM.`;
-  if (t.includes('wifi')) return `WiFi: Evil Twin is fake WiFi with same name.`;
-  if (t === "hi" || t === "hello") return `Hi ${myName}. Ask me: mega quiz, sql injection, xss, vishing.`;
-  if (t.includes('thank')) return `You are welcome, ${myName}.`;
-  return `Ask me: mega quiz, sql injection, xss, vishing, smishing, mfa fatigue, honeypot, cia triad, siem.`;
+function renderVideoStudy(){ let el=document.getElementById('videoStudy'); if(!el) return; el.innerHTML=VIDEO_QUIZ.map(q=>`<div class="toolCard" style="border-color:#ffcc00;"><b style="color:#ffcc00;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function renderNewStudy(){ let el=document.getElementById('newStudy'); if(!el) return; el.innerHTML=NEW_QUIZ.map(q=>`<div class="toolCard" style="border-color:#00ff00;"><b style="color:#aaffaa;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function renderMegaStudy(){ let el=document.getElementById('megaStudy'); if(!el) return; el.innerHTML=MEGA_QUIZ.map(q=>`<div class="toolCard" style="border-color:#ff0000;"><b style="color:#ff8888;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function startVideoQuiz(){ videoIdx=0; videoScore=0; showVideoQ(); }
+function showVideoQ(){ let a=document.getElementById('videoQuizArea'); if(videoIdx>=VIDEO_QUIZ.length){ a.innerHTML=`<h2>You scored ${videoScore} / 10</h2><button onclick="startVideoQuiz()">PLAY AGAIN</button>`; return; } let q=VIDEO_QUIZ[videoIdx]; a.innerHTML=`<b>Question ${videoIdx+1} / 10</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerVideo(${i})">${i+1}. ${o}</button>`).join(''); }
+function answerVideo(i){ let q=VIDEO_QUIZ[videoIdx]; if(i===q.ans){ videoScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } videoIdx++; showVideoQ(); }
+function startNewQuiz(){ newIdx=0; newScore=0; showNewQ(); }
+function showNewQ(){ let a=document.getElementById('newQuizArea'); if(newIdx>=NEW_QUIZ.length){ a.innerHTML=`<h2>You scored ${newScore} / 20</h2><button onclick="startNewQuiz()">PLAY AGAIN</button>`; return; } let q=NEW_QUIZ[newIdx]; a.innerHTML=`<b>Question ${newIdx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerNew(${i})">${i+1}. ${o}</button>`).join(''); }
+function answerNew(i){ let q=NEW_QUIZ[newIdx]; if(i===q.ans){ newScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } newIdx++; showNewQ(); }
+function startMegaQuiz(){ megaIdx=0; megaScore=0; showMegaQ(); }
+function showMegaQ(){ let a=document.getElementById('megaQuizArea'); if(megaIdx>=MEGA_QUIZ.length){ let msg=megaScore===30?"PERFECT! 30 out of 30. You are a Cyber MASTER! You really learned, not just pressed 1!":megaScore>=25?"Excellent! Almost perfect.":"Good try. Read Study Guide and try again."; a.innerHTML=`<h2>You scored ${megaScore} / 30</h2><p>${msg}</p><button onclick="startMegaQuiz()">PLAY AGAIN</button>`; return; } let q=MEGA_QUIZ[megaIdx]; a.innerHTML=`<b>Question ${megaIdx+1} / 30</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerMega(${i})">${i+1}. ${o}</button>`).join(''); }
+function answerMega(i){ let q=MEGA_QUIZ[megaIdx]; if(i===q.ans){ megaScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } megaIdx++; showMegaQ(); }
+function startQuiz(){ quizIdx=0; quizScore=0; showQuizQ(); }
+function showQuizQ(){ let a=document.getElementById('quizArea'); if(quizIdx>=QUIZ.length){ a.innerHTML=`<h2>You scored ${quizScore}/10</h2><button onclick="startQuiz()">PLAY AGAIN</button>`; return; } let q=QUIZ[quizIdx]; a.innerHTML=`<b>Question ${quizIdx+1}/10</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerQuiz(${i})">${i+1}. ${o}</button>`).join(''); }
+function answerQuiz(i){ let q=QUIZ[quizIdx]; if(i===q.ans){ quizScore++; speak("Correct."); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } quizIdx++; showQuizQ(); }
+function checkScam(){ let txt=document.getElementById('scamInput').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,''); saveToHistory(txt,r.score); document.getElementById('scamResult').innerHTML=`<b style="color:${r.color}">Score: ${r.score}/100 - ${r.verdict}</b>`; }
+function checkPhish(){ let url=document.getElementById('phishInput').value.trim(); if(!url){alert('Paste link');return;} let r=analyzeText(url,''); document.getElementById('phishResult').innerHTML=`<b style="color:${r.color}">Score: ${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`; }
+function checkEmail(){ let txt=document.getElementById('emailInput').value.trim(); let sender=document.getElementById('emailSender').value.trim(); if(!txt){alert('Paste email');return;} let r=analyzeText(txt,sender); document.getElementById('emailResult').innerHTML=`<b style="color:${r.color}">Score: ${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`; }
+function calcWifi(){ let ids=['w1','w2','w3','w4','w5','w6','w7']; let c=ids.filter(id=>document.getElementById(id).checked).length; let s=Math.round((c/7)*100); document.getElementById('wifiResult').innerHTML=`<b>WiFi Score: ${s}/100 (${c}/7)</b>`; }
+function checkExifFile(){ let f=document.getElementById('exifFile').files[0]; if(!f) return; let reader=new FileReader(); reader.onload=function(e){ let bytes=new Uint8Array(e.target.result); let text=""; for(let i=0;i<bytes.length;i++){ let c=bytes[i]; if(c>=32&&c<=126||c==0) text+=String.fromCharCode(c); else text+=" "; } let hasGPS=text.includes("GPS"); document.getElementById('exifResult').innerHTML=`<b>File:</b> ${f.name}<br><b>GPS:</b> ${hasGPS?'FOUND - DO NOT SHARE':'Not Found'}`; }; reader.readAsArrayBuffer(f.slice(0,600000)); }
+function calcSubnet(){ let ip=document.getElementById('subIP').value.trim(); let cidr=parseInt(document.getElementById('subCIDR').value); let parts=ip.split('.').map(Number); let ipNum=((parts[0]<<24)>>>0)+(parts[1]<<16)+(parts[2]<<8)+parts[3]; let mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0; let net=(ipNum&mask)>>>0; let broad=(net|(~mask>>>0))>>>0; function toIP(n){ return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.'); } let total=Math.pow(2,32-cidr); let usable=cidr>=31?total:total-2; document.getElementById('subResult').innerHTML=`<b>Mask:</b> ${toIP(mask)}<br><b>Network:</b> ${toIP(net)}<br><b>Broadcast:</b> ${toIP(broad)}<br><b>Usable:</b> ${usable}`; }
+function updateHistCount(){ document.getElementById('histCount').innerText=history.length; }
+function saveToHistory(msg,score){ history.unshift({msg:msg.substring(0,120),score:score}); localStorage.setItem('roxy_history',JSON.stringify(history)); updateHistCount(); }
+function renderHistory(){ let l=document.getElementById('histList'); if(history.length===0){ l.innerHTML='<p>No history yet.</p>'; return; } l.innerHTML=history.map(h=>`<div class="toolCard"><b>${h.score}/100</b><br>${h.msg}</div>`).join(''); }
+function clearHistory(){ history=[]; localStorage.removeItem('roxy_history'); updateHistCount(); renderHistory(); }
+function renderCmds(){ let q=(document.getElementById('cmdSearch').value||'').toLowerCase(); let l=document.getElementById('cmdList'); let f=allCmds().filter(c=>(c.t+c.c+c.d).toLowerCase().includes(q)); l.innerHTML=f.map(c=>`<div class="toolCard"><b>${c.t}</b><code>${c.c}</code><br>${c.d}</div>`).join(''); }
+function renderLinux(){ let q=(document.getElementById('linuxSearch').value||'').toLowerCase(); let l=document.getElementById('linuxList'); let f=TROUBLE.filter(x=>(x.n+x.sym+x.cmds).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.sym}<br><code>${x.cmds}</code></div>`).join(''); }
+function renderShark(){ let q=(document.getElementById('sharkSearch').value||'').toLowerCase(); let l=document.getElementById('sharkList'); let f=SHARK.filter(x=>(x.n+x.what+x.filter).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.filter}</code></div>`).join(''); }
+function renderPy(){ let q=(document.getElementById('pySearch').value||'').toLowerCase(); let l=document.getElementById('pyList'); let f=PY.filter(x=>(x.n+x.what+x.code).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}<br><code>${x.code}</code></div>`).join(''); }
+function renderCareer(){ let q=(document.getElementById('careerSearch').value||'').toLowerCase(); let l=document.getElementById('careerList'); let f=CAREER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join(''); }
+function renderCyber(){ let q=(document.getElementById('cyberSearch').value||'').toLowerCase(); let l=document.getElementById('cyberList'); let f=CYBER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join(''); }
+function renderAndroid(){ let q=(document.getElementById('androidSearch').value||'').toLowerCase(); let l=document.getElementById('androidList'); let f=ANDROID.filter(x=>(x.n+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
+function renderRoot(){ let q=(document.getElementById('rootSearch').value||'').toLowerCase(); let l=document.getElementById('rootList'); let f=ROOT.filter(x=>(x.n+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
+function addMsg(text,who){ let d=document.createElement('div'); d.className='msg '+who; d.innerHTML=`<b>${who==='me'?myName:'ROXY'}:</b> ${text}<span class="time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
+function send(){ let t=inp.value.trim(); if(!t) return; addMsg(t,'me'); inp.value=''; setTimeout(()=>{ let ans=getReply(t); addMsg(ans,'roxy'); speak(ans); },500); }
+function getReply(text){
+  let t=text.toLowerCase();
+  if(t.includes('scanner')||t.includes('scan')) return `Scanner: Paste the link or email in the Scanner box FIRST. Do NOT click it. ROXY will give you a Score / 100. If it is HIGH RISK, delete it.`;
+  if(t.includes('mega quiz')) return `Mega Quiz: 30 HARD Questions, answers are now SCATTERED. You must read! Tap MEGA QUIZ.`;
+  if(t.includes('sql')) return `SQL Injection: Attacker puts bad code in website form to steal data.`;
+  if(t.includes('xss')) return `XSS: Attacker puts bad JavaScript in website.`;
+  if(t.includes('vishing')) return `Vishing: Phishing by VOICE call.`;
+  if(t.includes('smishing')) return `Smishing: Phishing by SMS.`;
+  if(t.includes('mfa fatigue')) return `MFA Fatigue: Many notifications until you get tired and press Approve. Never approve what you did not start.`;
+  if(t.includes('honeypot')) return `Honeypot: Fake computer to trap hackers.`;
+  if(t.includes('cia')) return `CIA Triad: Confidentiality, Integrity, Availability.`;
+  if(t.includes('siem')) return `SIEM: Collects logs, alerts SOC. Splunk, ELK.`;
+  if(t.includes('new quiz')) return `New Quiz: 20 Questions, answers scattered now.`;
+  if(t.includes('video quiz')) return `Video Quiz: 10 Questions, answers scattered now.`;
+  if(t.includes('thank')) return `You are welcome, ${myName}. You found a real bug!`;
+  if(t==="hi"||t==="hello") return `Hi ${myName}. Ask me: mega quiz, scanner, sql injection.`;
+  return `Ask me: mega quiz, scanner, sql injection, vishing, mfa fatigue.`;
 }
 </script>
 </body>
