@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v7.5 - Ultra 40 + Timer</title>
+<title>ROXY v7.6 - Story Mode</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; display: flex; flex-direction: column; }
@@ -42,6 +42,8 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 .toolCard { background: #000; border: 1px solid #333; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.5; }
 .toolCard code { background: #111; color: #00ff88; padding: 4px 6px; border-radius: 5px; display: block; margin: 4px 0; word-break: break-all; }
 .quizOpt { background: #000; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 10px; width: 100%; text-align: left; margin-top: 6px; cursor: pointer; font-size: 14px; }
+.storyBox { background: #001a00; border: 1px solid #00ff88; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.6; }
+.storyBox b { color: #aaffaa; }
 .timerBox { background: #ff0000; color: #fff; padding: 10px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; margin-top: 8px; }
 .timerBox.safe { background: #00ff88; color: #000; }
 .timerBox.warn { background: #ffaa00; color: #000; }
@@ -56,12 +58,12 @@ th { background: #222; color: #00ff88; }
 </head>
 <body>
 <div class="header">
-<h1>ROXY <span>CHAT v7.5</span> - Ultra 40 + Timer</h1>
-<p>100 Questions Total | Ultra 40 + Timer 30s | Answers Scattered | By Roland, Nigeria</p>
+<h1>ROXY <span>CHAT v7.6</span> - Story Mode</h1>
+<p>Now With Stories! Not Just Short Definitions | By Roland, Nigeria</p>
 <p class="status" id="statusText">Online</p>
 </div>
 <div class="login" id="loginScreen">
-<h2>Welcome to ROXY</h2>
+<h2>Welcome to ROXY - Story Mode</h2>
 <p>Type your name to enter.</p>
 <input id="nameInput" placeholder="Your name, for example Roland" maxlength="20">
 <input id="pinInput" placeholder="Create a 4-digit PIN" maxlength="4" inputmode="numeric">
@@ -72,6 +74,7 @@ th { background: #222; color: #00ff88; }
 <div class="voiceBar">
 <button id="voiceBtn" onclick="toggleVoice()">Voice: ON</button>
 <button onclick="testVoice()">Test Voice</button>
+<button style="background:#ff00ff;color:#fff;" onclick="toggleStory()">📖 STORY MODE - Hard Ones Explained</button>
 <button style="background:#ffaa00;color:#000;" onclick="toggleScam()">Scam Checker</button>
 <button style="background:#00aaff;color:#fff;" onclick="toggleHistory()">History (<span id="histCount">0</span>)</button>
 <button style="background:#aa00ff;color:#fff;" onclick="toggleCmd()">Commands</button>
@@ -99,6 +102,13 @@ th { background: #222; color: #00ff88; }
 <button class="logout" onclick="doLogout()">Logout</button>
 </div>
 
+<div id="storyBox" class="scamBox hidden" style="border-color:#ff00ff;">
+<h3 style="color:#ff88ff;">📖 STORY MODE - The Hard Ones You Circled - Explained With Stories</h3>
+<p style="font-size:13px;line-height:1.6;">Tap a story to hear it. Read it like a story, not like a textbook. If you see the picture in your head, you will remember it.</p>
+<input id="storySearch" placeholder="Search story, for example: honeypot, man in middle, pretexting..." oninput="renderStories()">
+<div id="storyList"></div>
+</div>
+
 <div id="scamBox" class="scamBox hidden"><h3>Scam Checker</h3><textarea id="scamInput" placeholder="Paste a message"></textarea><button onclick="checkScam()">CHECK NOW</button><div id="scamResult"></div></div>
 <div id="histBox" class="scamBox hidden" style="border-color:#00aaff;"><h3>History</h3><div id="histList"></div><button style="background:#ff0055;color:#fff;" onclick="clearHistory()">Clear</button></div>
 <div id="cmdBox" class="scamBox hidden" style="border-color:#aa00ff;"><h3>Command Vault</h3><input id="cmdSearch" placeholder="Search..." oninput="renderCmds()"><div id="cmdList"></div></div>
@@ -118,118 +128,192 @@ th { background: #222; color: #00ff88; }
 <div id="emailBox" class="scamBox hidden" style="border-color:#2563eb;"><h3>Email Checker</h3><textarea id="emailInput" placeholder="Paste email..."></textarea><input id="emailSender" placeholder="Sender email"><button style="background:#2563eb;color:#fff;" onclick="checkEmail()">CHECK EMAIL</button><div id="emailResult"></div></div>
 <div id="wifiBox" class="scamBox hidden" style="border-color:#00ffff;"><h3>WiFi Safety</h3><div class="checkItem"><input type="checkbox" id="w1" onchange="calcWifi()"><div><b>Asked staff for WiFi name</b></div></div><div class="checkItem"><input type="checkbox" id="w2" onchange="calcWifi()"><div><b>WiFi has password</b></div></div><div class="checkItem"><input type="checkbox" id="w3" onchange="calcWifi()"><div><b>No two WiFi same name</b></div></div><div class="checkItem"><input type="checkbox" id="w4" onchange="calcWifi()"><div><b>HTTPS only</b></div></div><div class="checkItem"><input type="checkbox" id="w5" onchange="calcWifi()"><div><b>No banking on public WiFi</b></div></div><div class="checkItem"><input type="checkbox" id="w6" onchange="calcWifi()"><div><b>Forget WiFi after</b></div></div><div class="checkItem"><input type="checkbox" id="w7" onchange="calcWifi()"><div><b>Using VPN</b></div></div><div id="wifiResult">Tick boxes.</div></div>
 
-<div id="videoBox" class="scamBox hidden" style="border-color:#ffcc00;"><h3 style="color:#ffcc00;">VIDEO QUIZ 10 - SCATTERED</h3><div id="videoQuizArea"></div><button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3><div id="videoStudy"></div></div>
-<div id="newBox" class="scamBox hidden" style="border-color:#00ff00;"><h3 style="color:#aaffaa;">NEW QUIZ 20 - SCATTERED</h3><div id="newQuizArea"></div><button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3><div id="newStudy"></div></div>
-<div id="megaBox" class="scamBox hidden" style="border-color:#ff0000;"><h3 style="color:#ff8888;">MEGA QUIZ 30 - SCATTERED</h3><div id="megaQuizArea"></div><button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3><div id="megaStudy"></div></div>
+<div id="videoBox" class="scamBox hidden" style="border-color:#ffcc00;"><h3 style="color:#ffcc00;">VIDEO QUIZ 10 - STORY MODE</h3><div id="videoQuizArea"></div><button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - With Stories</h3><div id="videoStudy"></div></div>
+<div id="newBox" class="scamBox hidden" style="border-color:#00ff00;"><h3 style="color:#aaffaa;">NEW QUIZ 20 - STORY MODE</h3><div id="newQuizArea"></div><button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - With Stories</h3><div id="newStudy"></div></div>
+<div id="megaBox" class="scamBox hidden" style="border-color:#ff0000;"><h3 style="color:#ff8888;">MEGA QUIZ 30 - STORY MODE - The 8 You Circled Are Now Stories!</h3><div id="megaQuizArea"></div><button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - With Stories</h3><div id="megaStudy"></div><div class="toolCard" style="border-color:#ff0000;"><b>🔍 Scanner Under Learning</b><br><input id="scanMega" placeholder="Paste link or email"><button style="background:#ff0000;color:#fff;" onclick="quickScanMega()">SCAN NOW</button><div id="scanMegaRes"></div></div></div>
 
 <div id="ultraBox" class="scamBox hidden" style="border-color:#ff00ff;">
-<h3 style="color:#ff88ff;">ULTRA QUIZ - 40 HARD Questions + TIMER 30 Seconds!</h3>
-<p style="font-size:13px;line-height:1.6;">⚠️ WARNING: This is ULTRA HARD. You have ONLY 30 seconds per question. If time runs out, it is WRONG. No time to Google. You must KNOW it. Read Study Guide first, then try. Timer starts when you tap START.</p>
+<h3 style="color:#ff88ff;">ULTRA QUIZ 40 + TIMER 30s - STORY MODE</h3>
 <div id="ultraTimer" class="timerBox safe hidden">⏱️ Time Left: 30s</div>
 <div id="ultraQuizArea"></div>
-<button style="background:#ff00ff;color:#fff;" onclick="startUltraQuiz()">START ULTRA QUIZ - 40 QUESTIONS + TIMER</button>
-<div style="margin-top:10px;">
-<button style="background:#222;color:#fff;" onclick="setUltraTime(30)">Timer: 30s - HARD</button>
-<button style="background:#222;color:#fff;" onclick="setUltraTime(60)">Timer: 60s - MEDIUM</button>
-<button style="background:#222;color:#fff;" onclick="setUltraTime(0)">Timer: OFF - Practice</button>
-</div>
+<button style="background:#ff00ff;color:#fff;" onclick="startUltraQuiz()">START ULTRA QUIZ</button>
+<div style="margin-top:10px;"><button style="background:#222;color:#fff;" onclick="setUltraTime(30)">Timer: 30s - HARD</button><button style="background:#222;color:#fff;" onclick="setUltraTime(60)">Timer: 60s - MEDIUM</button><button style="background:#222;color:#fff;" onclick="setUltraTime(0)">Timer: OFF - Practice</button></div>
 <p id="ultraTimerSetting" style="font-size:12px;margin-top:6px;">Current Timer: 30 seconds per question</p>
-<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - All 40 Answers</h3>
+<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - With Stories</h3>
 <div id="ultraStudy"></div>
-<div class="toolCard" style="border-color:#ff00ff;"><b>🔍 Scanner Under Learning</b><br><input id="scanUltra" placeholder="Paste link or email"><button style="background:#ff00ff;color:#fff;" onclick="quickScanUltra()">SCAN NOW</button><div id="scanUltraRes"></div></div>
-<button style="background:#ff00ff;color:#fff;" onclick="askUltra()">Ask ROXY AI - Explain Ultra</button>
-<div id="ultraAI" style="margin-top:8px;font-size:13px;"></div>
 </div>
 
 <div id="scannerBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">🔍 SAFE SCANNER</h3><p>Paste link or email FIRST. Do NOT click.</p><input id="scannerLink" placeholder="Paste link or email"><input id="scannerSender" placeholder="Sender email"><button style="background:#00ff88;color:#000;" onclick="scanMain()">SCAN NOW</button><div id="scannerResult"></div></div>
 <div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;"><h3>Share</h3><input id="shareLink" readonly><button style="background:#00ff88;color:#000;" onclick="copyShare()">COPY LINK</button></div>
 
 <div class="quick">
+<button onclick="quickAsk('story mode')">Story Mode</button>
+<button onclick="quickAsk('honeypot story')">Honeypot Story</button>
+<button onclick="quickAsk('man in middle story')">Man In Middle Story</button>
+<button onclick="quickAsk('pretexting story')">Pretexting Story</button>
 <button onclick="quickAsk('ultra quiz')">Ultra 40</button>
-<button onclick="quickAsk('scanner')">Scanner</button>
-<button onclick="quickAsk('mitre')">MITRE</button>
-<button onclick="quickAsk('zero trust')">Zero Trust</button>
-<button onclick="quickAsk('c2 server')">C2 Server</button>
 </div>
 <div class="chat" id="chat"></div>
 <div class="inputBox">
 <button class="micBtn" onclick="startMic()">Mic</button>
-<input id="inp" placeholder="Ask ROXY: ultra quiz, mitre, zero trust..." onkeypress="if(event.key==='Enter')send()">
+<input id="inp" placeholder="Ask ROXY: story mode, honeypot story..." onkeypress="if(event.key==='Enter')send()">
 <button class="sendBtn" onclick="send()">Send</button>
 </div>
 </div>
 <script>
 let chat=document.getElementById('chat');let inp=document.getElementById('inp');let voiceOn=true;let myName=localStorage.getItem('roxy_name')||'';let savedPin=localStorage.getItem('roxy_pin')||'';let history=JSON.parse(localStorage.getItem('roxy_history')||'[]');
-let DEFAULT_CMDS=[{t:'Nmap Scan',c:'nmap 192.168.1.1',d:'Check ports.',tag:'nmap'},{t:'Nmap All',c:'nmap -sn 192.168.1.0/24',d:'Find devices.',tag:'nmap'},{t:'Wireshark',c:'wireshark',d:'Capture.',tag:'wireshark'},{t:'Python Print',c:'print("Hello Roland")',d:'Show text.',tag:'python'}];
-let TROUBLE=[{n:'1. Disk Full',sym:'No space',cmds:'df -h'},{n:'2. High CPU',sym:'Slow',cmds:'top'},{n:'3. High Memory',sym:'Crashing',cmds:'free -h'},{n:'4. Cannot SSH',sym:'Refused',cmds:'sudo systemctl status ssh'},{n:'5. Port In Use',sym:'In use',cmds:'sudo ss -tlnp | grep 8080'},{n:'6. Permission',sym:'Cannot write',cmds:'ls -l file.txt'},{n:'7. DNS',sym:'Cannot resolve',cmds:'cat /etc/resolv.conf'},{n:'8. Service',sym:'Failed nginx',cmds:'sudo systemctl status nginx'},{n:'9. Read Only',sym:'Read-only',cmds:'dmesg | tail'},{n:'10. Password',sym:'Cannot login',cmds:'passwd username'}];
-let SHARK=[{n:'1. Capture',what:'Capture packets.',filter:'wireshark'},{n:'2. HTTP',what:'No lock.',filter:'http'},{n:'3. TLS',what:'Lock.',filter:'tls'},{n:'4. DNS',what:'Translate.',filter:'dns'},{n:'5. IP',what:'One device.',filter:'ip.addr == 192.168.1.10'},{n:'6. TCP',what:'Reliable.',filter:'tcp'},{n:'7. UDP',what:'Fast.',filter:'udp'},{n:'8. Follow',what:'Full conversation.',filter:'Follow TCP Stream'},{n:'9. ARP',what:'Who has IP?',filter:'arp'},{n:'10. ICMP',what:'Ping.',filter:'icmp'}];
-let PY=[{n:'1. Print',what:'Show text.',code:'print("Hello Roland")'},{n:'2. Variables',what:'Box.',code:'name = "Roland"'},{n:'3. Input',what:'Ask user.',code:'name = input("Your name? ")'},{n:'4. If Else',what:'Decision.',code:'if age >= 18:\n  print("Adult")'},{n:'5. For Loop',what:'Repeat.',code:'for i in range(3):\n  print("Hi")'},{n:'6. While',what:'Repeat while true.',code:'x=0\nwhile x<3:\n  print(x)\n  x=x+1'},{n:'7. List',what:'Many boxes.',code:'fruits=["mango"]'},{n:'8. Function',what:'Reusable.',code:'def greet(n):\n  print("Hi "+n)'},{n:'9. Try',what:'Catch error.',code:'try:\n  print(10/0)\nexcept:\n  print("Error")'},{n:'10. SOC',what:'SOC script.',code:'import socket'}];
-let CAREER=[{n:'1. OS',items:'Linux | Windows',what:'Main system.'},{n:'2. Networking',items:'Wireshark | DNS',what:'How computers talk.'},{n:'3. Programming',items:'Python',what:'For SOC.'},{n:'4. Web',items:'Burp | OWASP',what:'Test websites.'},{n:'5. Pen Test',items:'Kali | Nmap',what:'Legal hacking.'},{n:'6. SOC',items:'Splunk | ELK',what:'Watch 24/7.'},{n:'7. Cloud',items:'AWS',what:'Cloud.'},{n:'8. OSINT',items:'Shodan',what:'Public info.'},{n:'9. Forensics',items:'Autopsy',what:'After attack.'},{n:'10. Soft Skills',items:'Report',what:'Clear report.'}];
-let CYBER=[{n:'1. Scanning',items:'OpenVAS',what:'Find weakness.'},{n:'2. Pen Test',items:'Wireshark',what:'Legal test.'},{n:'3. Mobile',items:'Frida',what:'Check Android.'},{n:'4. Reporting',items:'Dradis',what:'Report.'}];
-let ANDROID=[{n:'1. bootloader',what:'Starts hardware.'},{n:'2. splash',what:'Logo.'},{n:'3. boot',what:'Kernel.'},{n:'4. recovery',what:'Maintenance.'},{n:'5. system',what:'OS.'},{n:'6. userdata',what:'Photos.'},{n:'7. cache',what:'Temp.'},{n:'8. radio',what:'SIM.'}];
-let ROOT=[{n:'1. Locked',what:'Locked, needs flaw.'},{n:'2. Signature',what:'Check at boot.'},{n:'3. Official Unlock',what:'Token, OEM.'},{n:'4. Soft Root',what:'Root via flaw.'},{n:'5. adbd',what:'adbd as root = RED FLAG.'},{n:'6. S-ON',what:'Temporary.'}];
-let QUIZ=[{q:'1. What does Nmap do?',opts:['Watch movies','Scan network for open ports','Send email'],ans:1},{q:'2. What is Wireshark?',opts:['Tool to capture packets','Cook rice','Play games'],ans:0},{q:'3. What does DNS do?',opts:['Translate English','Make faster','Translate google.com to IP'],ans:2},{q:'4. Disk full command?',opts:['ping','df -h','top'],ans:1},{q:'5. SSH port?',opts:['80','443','22'],ans:2},{q:'6. HTTP port?',opts:['80','22','53'],ans:0},{q:'7. print() in Python?',opts:['Delete file','Hack phone','Show something'],ans:2},{q:'8. Link gtb-login-verify.xyz?',opts:['Click quickly','Do not click, check first','Send PIN'],ans:1},{q:'9. Phishing?',opts:['Fake link to steal password','Real fishing','New phone'],ans:0},{q:'10. SOC?',opts:['Shop','Security Operations Center','Cooking school'],ans:1}];
-let VIDEO_QUIZ=[{q:'1. Trojan Horse?',opts:['Virus','Trojan Horse','Firewall'],ans:1,explain:'Looks good, inside bad.'},{q:'2. Malware?',opts:['Malware','Hardware','Update'],ans:0,explain:'Malicious Software.'},{q:'3. Major cause?',opts:['Fast Internet','Good Password','Human Error'],ans:2,explain:'Person makes mistake.'},{q:'4. Encrypting?',opts:['Deletes','Makes unreadable','Makes public'],ans:1,explain:'Secret code.'},{q:'5. Most used strategy?',opts:['Social Engineering','Brute Force','DDoS'],ans:0,explain:'Tricks person.'},{q:'6. VPN purpose?',opts:['Faster','Charge','Encrypt traffic + mask IP'],ans:2,explain:'Hides location.'},{q:'7. GDPR?',opts:['Good Data Rule','General Data Protection Regulation','Device Rule'],ans:1,explain:'Protects data.'},{q:'8. GDPR purpose?',opts:['Sell data','Protect personal data','Track people'],ans:1,explain:'Ask permission.'},{q:'9. Whistleblowing?',opts:['Blowing whistle game','Deleting','Reporting wrongdoing'],ans:2,explain:'Report bad.'},{q:'10. First antivirus?',opts:['Reaper 1972 Ray Tomlinson','Norton 1990','McAfee 1987'],ans:0,explain:'Reaper removed Creeper.'}];
-let NEW_QUIZ=[{q:'1. 2FA?',opts:['One password','Second check - Password + OTP','No password'],ans:1,explain:'Password + OTP.'},{q:'2. Firewall?',opts:['Blocks bad, allows good','Faster','Deletes viruses'],ans:0,explain:'Security guard.'},{q:'3. Strong Password?',opts:['123456','Your name','Long + letters + numbers + symbols'],ans:2,explain:'Mango@2026!Safe.'},{q:'4. Ransomware?',opts:['Game','Locks files + asks money','Free antivirus'],ans:1,explain:'Holds hostage.'},{q:'5. Spyware?',opts:['Watch movies','Secretly watches you','Camera app'],ans:1,explain:'Spies.'},{q:'6. Adware?',opts:['Music','Block ads','Too many adverts'],ans:2,explain:'Annoying.'},{q:'7. Brute Force?',opts:['Tries many passwords one by one','Calls you','Breaks phone'],ans:0,explain:'Every key.'},{q:'8. DDoS?',opts:['One email','Virus','Many computers crash website'],ans:2,explain:'Too busy.'},{q:'9. IP?',opts:['Phone number','Address of device','Website name'],ans:1,explain:'House address.'},{q:'10. URL?',opts:['Password','Virus','Address of website'],ans:2,explain:'Type to go.'},{q:'11. HTTPS?',opts:['HyperText Transfer Protocol Secure','Slow','High Tech'],ans:0,explain:'S = Secure.'},{q:'12. Cookie?',opts:['Food','Virus','Small file remembers you'],ans:2,explain:'Remembers login.'},{q:'13. Backup?',opts:['Deleting','Second copy','New phone'],ans:1,explain:'Saves you.'},{q:'14. Update?',opts:['Slower','Fix security holes','Delete photos'],ans:1,explain:'Close hole.'},{q:'15. Keylogger?',opts:['Music','Lock phone','Records typing'],ans:2,explain:'Steals password.'},{q:'16. Worm?',opts:['Real worm','Spreads by itself','Cable'],ans:1,explain:'Moves alone.'},{q:'17. Zero-Day?',opts:['After 100 days','New hole no fix','Day 0'],ans:1,explain:'Zero days to fix.'},{q:'18. Insider Threat?',opts:['Outside only','Inside company','Internet'],ans:1,explain:'Worker steals.'},{q:'19. Shoulder Surfing?',opts:['Beach','Watches shoulder to see PIN','Photo'],ans:1,explain:'Cover hand.'},{q:'20. Digital Footprint?',opts:['Shoe print','Everything you leave online','Fingerprint'],ans:1,explain:'Stays online.'}];
-let MEGA_QUIZ=[{q:'1. SQL Injection?',opts:['Calls you','Bad code in form to steal data','Steals phone'],ans:1,explain:'Types code in login.'},{q:'2. XSS?',opts:['Breaks screen','Bad JavaScript in website','Virus'],ans:1,explain:'Steals cookies.'},{q:'3. Phishing?',opts:['Real fishing','Fake email to trick password','New phone'],ans:1,explain:'Tricks click.'},{q:'4. Spear Phishing?',opts:['Fish','Many people','Targets ONE person with real name'],ans:2,explain:'Looks personal.'},{q:'5. Vishing?',opts:['Phishing by VOICE call','By video','By email'],ans:0,explain:'Voice + Phishing.'},{q:'6. Smishing?',opts:['By email','By SMS','By call'],ans:1,explain:'SMS + Phishing.'},{q:'7. MFA Fatigue?',opts:['Steals phone','Many MFA notifications until tired + Approve','Guesses password'],ans:1,explain:'Never approve not started.'},{q:'8. Password Manager?',opts:['Book','Safe app remembers passwords','Hacker tool'],ans:1,explain:'One master password.'},{q:'9. Hash?',opts:['Food','Virus','One-way scramble'],ans:2,explain:'Cannot go back.'},{q:'10. Salting?',opts:['Salt food','Random letters before hashing','Deleting'],ans:1,explain:'Makes hash different.'},{q:'11. Brute vs Dictionary?',opts:['Same','Brute EVERY, Dictionary common words','Brute slower'],ans:1,explain:'Dictionary tries password123.'},{q:'12. Man-In-Middle?',opts:['In road','Sits in middle, reads messages','Calls you'],ans:1,explain:'Reads letter.'},{q:'13. Honeypot?',opts:['Honey pot','Fake computer to trap hackers','Virus'],ans:1,explain:'SOC learns.'},{q:'14. Botnet?',opts:['Robot','Many hacked computers controlled by one hacker','New phone'],ans:1,explain:'Owners do not know.'},{q:'15. Rootkit?',opts:['Root plants','Game','Hides deep, antivirus cannot see'],ans:2,explain:'Hides like root.'},{q:'16. Logic Bomb?',opts:['Real bomb','Waits for date then attacks','Firework'],ans:1,explain:'Waits Friday.'},{q:'17. Privilege Escalation?',opts:['Climbs ladder','Normal user becomes ADMIN','Runs fast'],ans:1,explain:'Admin can delete.'},{q:'18. Least Privilege?',opts:['Everyone ADMIN','No one','ONLY access needed for job'],ans:2,explain:'Cleaner no vault key.'},{q:'19. Pretexting?',opts:['Sends text','Fake story to trick you','Calls police'],ans:1,explain:'I am IT support.'},{q:'20. Baiting?',opts:['Fishing','Leaves USB with malware','Game'],ans:1,explain:'Curiosity bait.'},{q:'21. Tailgating?',opts:['Instagram','Follows through secure door','Runs behind'],ans:1,explain:'Close behind.'},{q:'22. VPN NOT do?',opts:['Hides traffic but NOT 100% anonymous, NOT protect if click bad link','Makes invisible','Deletes viruses'],ans:0,explain:'Tunnel not shield.'},{q:'23. CIA Triad?',opts:['Central Intelligence','Confidentiality, Integrity, Availability','Confidential Important'],ans:1,explain:'See, Correct, Available.'},{q:'24. Incident Response?',opts:['Police only','Find, Stop, Fix, Learn','Delete all'],ans:1,explain:'Firefighter plan.'},{q:'25. SIEM?',opts:['Phone','Collects logs, alerts SOC','Virus'],ans:1,explain:'Splunk ELK.'},{q:'26. Vuln vs Threat vs Risk?',opts:['Same','Hole, Someone who uses hole, Chance + damage','Risk = Hole'],ans:1,explain:'Hole + Hacker = Risk.'},{q:'27. Patch Management?',opts:['Fix clothes','Find holes, test fix, install quickly','Delete apps'],ans:1,explain:'Bandage.'},{q:'28. Pen Testing?',opts:['Illegal','No permission','Legal with permission'],ans:2,explain:'Written permission.'},{q:'29. Dark Web?',opts:['Dark color','Cannot find on Google, need Tor','Virus'],ans:1,explain:'Journalists hide, hackers sell.'},{q:'30. Cyber Hygiene?',opts:['Wash hands','Daily habits: Strong password, 2FA, Update, Backup','Clean phone'],ans:1,explain:'Brush teeth for computer.'}];
-// ULTRA 40 - SCATTERED + HARDER
+// STORIES - The way Roland understands best!
+let STORIES=[
+{n:'12. Man-In-The-Middle - STORY',story:'You send a letter to your friend in Lagos. A stranger opens your letter, reads it, changes it, closes it again. Your friend thinks letter is from you. But stranger changed it. In computer: You think you talk to bank website. Hacker sits in middle, reads password. STOP: Use HTTPS lock icon. Use VPN. Never type password on free WiFi.',remember:'Remember: Stranger in middle reading your letter.'},
+{n:'13. Honeypot - STORY',story:'Farmer wants to catch thief who steals yams. He puts ONE yam outside, easy to steal. He hides behind tree, watching. Thief steals yam. Farmer catches him. In computer: SOC puts FAKE computer, easy to hack. Hacker attacks it. SOC watches and learns how he attacks.',remember:'Remember: Trap yam. Fake computer to catch hacker.'},
+{n:'14. Botnet - STORY',story:'One man controls 1,000 zombies. He says GO! All 1,000 zombies attack one shop. Shop falls down. In computer: One hacker controls 1,000 hacked computers. Owners do NOT know. Hacker says Attack! All attack one website. Website crashes. That is DDoS. Your phone can be in botnet if you download bad app.',remember:'Remember: One hacker, many zombie computers.'},
+{n:'15. Rootkit - STORY',story:'Thief hides under your bed. You check room, look everywhere, cannot see him because he is under bed, very deep. In computer: Malware hides very deep inside system, under everything. Antivirus looks, cannot see it. Root = Deep root of tree, under ground. You cannot see root, but it is there.',remember:'Remember: Thief hiding under bed. Very deep, cannot see.'},
+{n:'16. Logic Bomb - STORY',story:'Man puts bomb in house. Bomb will NOT explode now. It will explode on Friday at 12pm. It waits. In computer: Bad code waits for a date. Example: Wait until Friday, then delete all files. Until Friday, nothing happens. On Friday, BOOM.',remember:'Remember: Bomb that waits for a date.'},
+{n:'17. Privilege Escalation - STORY',story:'In school: Student can only enter classroom. Principal can enter EVERY room, even office with money. Student finds Principals key. Now student can enter every room. He went from Student to Principal. In computer: Hacker starts as Normal User. Finds hole. Becomes ADMIN. Now can delete everything.',remember:'Remember: Student becomes Principal.'},
+{n:'18. Least Privilege - STORY',story:'In bank: Cleaner needs key to clean toilet. He does NOT need key to bank vault. Cashier needs key to cash box. He does NOT need key to vault. Give each person ONLY what they need for job. Nothing more. In computer: Do not give everyone ADMIN. Give only what they need.',remember:'Remember: Cleaner gets toilet key, NOT vault key.'},
+{n:'19. Pretexting - STORY',story:'Thief calls you: Hello, I am from MTN. Your SIM will block. Send OTP to fix it. He is NOT from MTN. The story I am from MTN is FAKE STORY. Fake story is called Pretext. Another: I am IT support. I need password to fix computer. Fake story again.',remember:'Remember: Fake story. I am from bank / MTN / IT support.'},
+{n:'SQL Injection - STORY',story:'You go to shop, you say your name is Roland. Shop gives you your bag. Hacker goes to shop, says his name is: Roland OR 1=1. Shop is confused, gives him ALL bags. In computer: Hacker types code in login box instead of name, website gives him all passwords.',remember:'Remember: Hacker tricks shop to give all bags.'},
+{n:'XSS - STORY',story:'You write a note on school board: Hello. Hacker writes a note that says: When you read this, give me your lunch money. Next person reads it, and the note runs. In computer: Hacker puts bad JavaScript in website, it runs in another person browser, steals cookies.',remember:'Remember: Bad note on board that runs.'},
+{n:'Vishing vs Smishing - STORY',story:'Vishing = VOICE. Hacker CALLS you, pretends to be bank. Smishing = SMS. Hacker SENDS TEXT, Your package blocked, click here. V = Voice, S = SMS. Easy!',remember:'Remember: V = Voice call, S = SMS text.'},
+{n:'MFA Fatigue - STORY',story:'Someone knocks your door 100 times at night. Knock, knock, knock. You get tired, you open door just to stop knocking. In computer: Hacker sends MANY MFA Approve notifications. You get tired, you press Approve just to stop it. NEVER approve login you did not start.',remember:'Remember: Tired of knocking, you open door by mistake.'},
+{n:'Zero Trust - STORY',story:'In old house, if you are inside house, everyone trusts you. In new house, even if you are inside, guard asks: Who are you? Show ID? Every time, every room. That is Zero Trust. Never trust, always check.',remember:'Remember: Guard asks ID every time, even inside.'},
+{n:'Lateral Movement - STORY',story:'Thief enters ONE room in a big house. Then he moves sideways to other rooms, one by one, stealing from all rooms. In computer: Hacker enters ONE computer, then moves sideways to other computers in same network.',remember:'Remember: One room to all rooms.'},
+{n:'C2 Server - STORY',story:'Boss sits in office. Workers call boss: What do we do now? Boss says: Attack! In computer: Hackers control computer is C2. Hacked computers call back to C2 for orders.',remember:'Remember: Boss giving orders.'},
+{n:'CIA Triad - STORY',story:'You have a diary. Confidentiality = Only you can read diary. Integrity = Nobody changes what you wrote in diary. Availability = Diary is there when you want to read it. If one fails, diary is useless.',remember:'Remember: Only you read, No one changes, Always there.'}
+];
+let DEFAULT_CMDS=[{t:'Nmap Scan',c:'nmap 192.168.1.1',d:'Check ports.',tag:'nmap'},{t:'Wireshark',c:'wireshark',d:'Capture.',tag:'wireshark'},{t:'Python Print',c:'print("Hello Roland")',d:'Show text.',tag:'python'}];
+let TROUBLE=[{n:'1. Disk Full',sym:'No space',cmds:'df -h'},{n:'2. High CPU',sym:'Slow',cmds:'top'},{n:'3. High Memory',sym:'Crashing',cmds:'free -h'},{n:'4. Cannot SSH',sym:'Refused',cmds:'sudo systemctl status ssh'},{n:'5. Port In Use',sym:'In use',cmds:'sudo ss -tlnp | grep 8080'},{n:'6. Permission',sym:'Cannot write',cmds:'ls -l file.txt'},{n:'7. DNS',sym:'Cannot resolve',cmds:'cat /etc/resolv.conf'},{n:'8. Service',sym:'Failed nginx',cmds:'sudo systemctl status nginx'}];
+let SHARK=[{n:'1. Capture',what:'Capture packets.',filter:'wireshark'},{n:'2. HTTP',what:'No lock.',filter:'http'},{n:'3. TLS',what:'Lock.',filter:'tls'},{n:'4. DNS',what:'Translate.',filter:'dns'},{n:'5. IP',what:'One device.',filter:'ip.addr == 192.168.1.10'}];
+let PY=[{n:'1. Print',what:'Show text.',code:'print("Hello Roland")'},{n:'2. Variables',what:'Box.',code:'name = "Roland"'},{n:'3. Input',what:'Ask user.',code:'name = input("Your name? ")'},{n:'4. If Else',what:'Decision.',code:'if age >= 18:\n  print("Adult")'}];
+let CAREER=[{n:'1. OS',items:'Linux | Windows',what:'Main system.'},{n:'2. Networking',items:'Wireshark | DNS',what:'How computers talk.'},{n:'3. Programming',items:'Python',what:'For SOC.'}];
+let CYBER=[{n:'1. Scanning',items:'OpenVAS',what:'Find weakness.'},{n:'2. Pen Test',items:'Wireshark',what:'Legal test.'}];
+let ANDROID=[{n:'1. bootloader',what:'Starts hardware.'},{n:'2. system',what:'OS.'}];
+let ROOT=[{n:'1. Locked',what:'Locked, needs flaw.'},{n:'2. adbd',what:'adbd as root = RED FLAG.'}];
+let QUIZ=[{q:'1. Nmap?',opts:['Watch movies','Scan network','Send email'],ans:1},{q:'2. Wireshark?',opts:['Capture packets','Cook rice','Play games'],ans:0},{q:'3. DNS?',opts:['Translate English','Faster','Translate google.com to IP'],ans:2}];
+let VIDEO_QUIZ=[
+{q:'1. Trojan Horse?',opts:['Virus','Trojan Horse','Firewall'],ans:1,explain:'STORY: You think you download free game. Inside game is thief. Game looks good, inside is bad. That is Trojan.'},
+{q:'2. Malware?',opts:['Malware','Hardware','Update'],ans:0,explain:'STORY: Malware = Malicious Software. Bad software. Like bad food makes you sick, bad software makes computer sick.'},
+{q:'3. Human Error?',opts:['Fast Internet','Good Password','Human Error'],ans:2,explain:'STORY: You click bad link, you share OTP. Computer did not make mistake. Person made mistake.'},
+{q:'4. Encryption?',opts:['Deletes','Makes unreadable','Makes public'],ans:1,explain:'STORY: You write letter in secret code. Only friend with key can read it. Stranger sees code, cannot read.'},
+{q:'5. Social Engineering?',opts:['Social Engineering','Brute Force','DDoS'],ans:0,explain:'STORY: Thief does not break door. He calls you, says I am from bank, send OTP. He tricks YOU, not computer.'},
+{q:'6. VPN?',opts:['Faster','Charge','Encrypt + mask IP'],ans:2,explain:'STORY: VPN is like private tunnel. You walk in tunnel, nobody on road can see you.'},
+{q:'7. GDPR?',opts:['Good Rule','General Data Protection Regulation','Device Rule'],ans:1,explain:'STORY: Law in Europe. Companies must ask permission before using your name, phone, photo.'},
+{q:'8. GDPR purpose?',opts:['Sell data','Protect personal data','Track people'],ans:1,explain:'STORY: Your photo is yours. Company cannot sell it without asking you.'},
+{q:'9. Whistleblowing?',opts:['Game','Deleting','Reporting wrongdoing'],ans:2,explain:'STORY: You see worker stealing in shop. You tell boss. That is whistleblowing. You blow whistle to stop bad.'},
+{q:'10. First antivirus?',opts:['Reaper 1972 Ray Tomlinson','Norton 1990','McAfee 1987'],ans:0,explain:'STORY: First virus was Creeper. Then Ray made Reaper to catch Creeper. Like cat catches mouse.'}
+];
+let NEW_QUIZ=[
+{q:'1. 2FA?',opts:['One password','Second check Password + OTP','No password'],ans:1,explain:'STORY: Door has 2 locks. One key + one code from phone. Thief has key, but no code, cannot enter.'},
+{q:'2. Firewall?',opts:['Blocks bad, allows good','Faster','Deletes viruses'],ans:0,explain:'STORY: Security guard at gate. Good people enter, bad people blocked.'},
+{q:'3. Strong Password?',opts:['123456','Your name','Long + letters + numbers + symbols'],ans:2,explain:'STORY: Weak door = cardboard. Strong door = iron + 3 locks. Mango@2026!Safe is iron door.'},
+{q:'4. Ransomware?',opts:['Game','Locks files + asks money','Free antivirus'],ans:1,explain:'STORY: Thief locks your house, says Pay me, or you cannot enter. Ransomware locks your files.'},
+{q:'5. Spyware?',opts:['Watch movies','Secretly watches you','Camera app'],ans:1,explain:'STORY: Someone hides in your room, watches you, writes what you do, sends to thief.'},
+{q:'6. Adware?',opts:['Music','Block ads','Too many adverts'],ans:2,explain:'STORY: You open phone, 100 adverts pop up, cannot use phone. Annoying.'},
+{q:'7. Brute Force?',opts:['Tries many passwords one by one','Calls you','Breaks phone'],ans:0,explain:'STORY: Thief tries every key on your door, one by one, until one opens.'},
+{q:'8. DDoS?',opts:['One email','Virus','Many computers crash website'],ans:2,explain:'STORY: 1,000 people go to small shop at same time. Shop is too full, cannot serve anyone. Shop crashes.'},
+{q:'9. IP?',opts:['Phone number','Address of device','Website name'],ans:1,explain:'STORY: House address. 192.168.1.10 is house address for computer.'},
+{q:'10. URL?',opts:['Password','Virus','Address of website'],ans:2,explain:'STORY: Address of shop. google.com is shop address.'},
+{q:'11. HTTPS?',opts:['HyperText Transfer Protocol Secure','Slow','High Tech'],ans:0,explain:'STORY: S = Secure. Lock icon. Letter in locked box.'},
+{q:'12. Cookie?',opts:['Food','Virus','Small file remembers you'],ans:2,explain:'STORY: Shop remembers your face. Cookie remembers you are logged in.'},
+{q:'13. Backup?',opts:['Deleting','Second copy','New phone'],ans:1,explain:'STORY: You have 2 copies of your school certificate. If one burns, you still have one.'},
+{q:'14. Update?',opts:['Slower','Fix security holes','Delete photos'],ans:1,explain:'STORY: Hole in roof. Rain enters. Update = Fix roof. Hole closed.'},
+{q:'15. Keylogger?',opts:['Music','Lock phone','Records typing'],ans:2,explain:'STORY: Someone watches your fingers as you type PIN at ATM, writes down your PIN.'},
+{q:'16. Worm?',opts:['Real worm','Spreads by itself','Cable'],ans:1,explain:'STORY: Worm moves alone, from one computer to another, without you clicking.'},
+{q:'17. Zero-Day?',opts:['After 100 days','New hole no fix','Day 0'],ans:1,explain:'STORY: New hole in wall. Nobody knows. No cement to fix yet. Thief uses it before you fix.'},
+{q:'18. Insider Threat?',opts:['Outside only','Inside company','Internet'],ans:1,explain:'STORY: Thief is not outside. Thief is worker inside bank, stealing money from inside.'},
+{q:'19. Shoulder Surfing?',opts:['Beach','Watches shoulder to see PIN','Photo'],ans:1,explain:'STORY: Man stands behind you at ATM, looks at your shoulder, sees your PIN. Cover hand!'},
+{q:'20. Digital Footprint?',opts:['Shoe print','Everything you leave online','Fingerprint'],ans:1,explain:'STORY: You walk on beach, your footprints stay. You post online, your posts stay. Footprint = What you leave.'}
+];
+let MEGA_QUIZ=[
+{q:'1. SQL Injection?',opts:['Calls you','Bad code in form to steal data','Steals phone'],ans:1,explain:'STORY: Shop: You say name Roland, shop gives your bag. Hacker says name Roland OR 1=1, shop confused, gives ALL bags.'},
+{q:'2. XSS?',opts:['Breaks screen','Bad JavaScript in website','Virus'],ans:1,explain:'STORY: Hacker writes bad note on school board. Next person reads note, note runs, steals lunch money.'},
+{q:'3. Phishing?',opts:['Real fishing','Fake email to trick password','New phone'],ans:1,explain:'STORY: Fake fisherman. He uses fake bait to catch you. Bait = Fake email.'},
+{q:'4. Spear Phishing?',opts:['Fish','Many people','Targets ONE person with real name'],ans:2,explain:'STORY: Fisherman does not throw net for all fish. He uses spear for ONE big fish. One person.'},
+{q:'5. Vishing?',opts:['Phishing by VOICE call','By video','By email'],ans:0,explain:'STORY: V = Voice. Hacker CALLS you. I am from bank.'},
+{q:'6. Smishing?',opts:['By email','By SMS','By call'],ans:1,explain:'STORY: S = SMS. Hacker SENDS TEXT. Your package blocked, click here.'},
+{q:'7. MFA Fatigue?',opts:['Steals phone','Many MFA notifications until tired + Approve','Guesses password'],ans:1,explain:'STORY: Someone knocks door 100 times at night. You get tired, you open door just to stop knocking. Never approve what you did not start.'},
+{q:'8. Password Manager?',opts:['Book','Safe app remembers passwords','Hacker tool'],ans:1,explain:'STORY: You have one big safe box. Inside safe box are all your keys. You remember one key to safe box.'},
+{q:'9. Hash?',opts:['Food','Virus','One-way scramble'],ans:2,explain:'STORY: You blend mango. You get juice. You cannot turn juice back to mango. Hash = Blended mango. One way.'},
+{q:'10. Salting?',opts:['Salt food','Random letters before hashing','Deleting'],ans:1,explain:'STORY: Two people make same soup. You add different salt to each. Soups taste different. Salt makes hash different.'},
+{q:'11. Brute vs Dictionary?',opts:['Same','Brute EVERY, Dictionary common words','Brute slower'],ans:1,explain:'STORY: Brute tries every key in world. Dictionary tries only keys everyone uses: 123456, password, qwerty.'},
+{q:'12. Man-In-Middle?',opts:['In road','Sits in middle, reads messages','Calls you'],ans:1,explain:'STORY: You send letter to friend. Stranger opens letter, reads, changes, closes. Friend thinks letter is from you.'},
+{q:'13. Honeypot?',opts:['Honey pot','Fake computer to trap hackers','Virus'],ans:1,explain:'STORY: Farmer puts one yam outside, easy to steal. He hides behind tree, watches. Thief steals yam, farmer catches him.'},
+{q:'14. Botnet?',opts:['Robot','Many hacked computers controlled by one hacker','New phone'],ans:1,explain:'STORY: One man controls 1,000 zombies. He says GO! All attack one shop. Shop falls.'},
+{q:'15. Rootkit?',opts:['Root plants','Game','Hides deep, antivirus cannot see'],ans:2,explain:'STORY: Thief hides under your bed. You check room, cannot see him because he is very deep.'},
+{q:'16. Logic Bomb?',opts:['Real bomb','Waits for date then attacks','Firework'],ans:1,explain:'STORY: Bomb in house, will explode on Friday 12pm. It waits. On Friday, BOOM.'},
+{q:'17. Privilege Escalation?',opts:['Climbs ladder','Normal user becomes ADMIN','Runs fast'],ans:1,explain:'STORY: Student can only enter classroom. Principal can enter every room. Student finds Principals key, becomes Principal.'},
+{q:'18. Least Privilege?',opts:['Everyone ADMIN','No one','ONLY access needed for job'],ans:2,explain:'STORY: Cleaner gets toilet key, NOT vault key. Cashier gets cash box key, NOT vault key.'},
+{q:'19. Pretexting?',opts:['Sends text','Fake story to trick you','Calls police'],ans:1,explain:'STORY: Thief calls: I am from MTN, send OTP. He is NOT from MTN. Story is fake. Fake story = Pretext.'},
+{q:'20. Baiting?',opts:['Fishing','Leaves USB with malware','Game'],ans:1,explain:'STORY: Thief leaves sweet USB on ground. You pick it up, plug it in because you are curious. Curiosity is bait.'},
+{q:'21. Tailgating?',opts:['Instagram','Follows through secure door','Runs behind'],ans:1,explain:'STORY: You open secure door with card. Thief walks close behind you, before door closes, he enters without card.'},
+{q:'22. VPN NOT do?',opts:['Hides traffic but NOT 100% anonymous, NOT protect if click bad link','Makes invisible','Deletes viruses'],ans:0,explain:'STORY: VPN is tunnel. You walk in tunnel, nobody sees you on road. But if you open bad door inside tunnel, you still get hurt.'},
+{q:'23. CIA Triad?',opts:['Central Intelligence','Confidentiality, Integrity, Availability','Confidential Important'],ans:1,explain:'STORY: Diary. Confidentiality = Only you read diary. Integrity = Nobody changes diary. Availability = Diary is there when you want it.'},
+{q:'24. Incident Response?',opts:['Police only','Find, Stop, Fix, Learn','Delete all'],ans:1,explain:'STORY: Fire in house. Find fire, Stop fire, Clean house, Fix house, Learn not to leave fire again.'},
+{q:'25. SIEM?',opts:['Phone','Collects logs, alerts SOC','Virus'],ans:1,explain:'STORY: SIEM is like CCTV in big mall. Many cameras, one room, one guard watches all cameras.'},
+{q:'26. Vuln vs Threat vs Risk?',opts:['Same','Hole, Someone who uses hole, Chance + damage','Risk = Hole'],ans:1,explain:'STORY: Hole in wall = Vulnerability. Thief who can use hole = Threat. Chance thief uses hole + damage = Risk.'},
+{q:'27. Patch Management?',opts:['Fix clothes','Find holes, test fix, install quickly','Delete apps'],ans:1,explain:'STORY: Hole in roof. Find hole, test cement, fix roof quickly before rain.'},
+{q:'28. Pen Testing?',opts:['Illegal','No permission','Legal with permission'],ans:2,explain:'STORY: You ask owner: Can I try to break your door to test if it is strong? Owner says Yes. That is legal. Without permission, it is crime.'},
+{q:'29. Dark Web?',opts:['Dark color','Cannot find on Google, need Tor','Virus'],ans:1,explain:'STORY: Secret market under ground. You cannot find it on Google Map. You need secret map (Tor). Good: Journalists hide. Bad: Hackers sell passwords.'},
+{q:'30. Cyber Hygiene?',opts:['Wash hands','Daily habits: Strong password, 2FA, Update, Backup','Clean phone'],ans:1,explain:'STORY: Brushing teeth every day keeps teeth clean. Cyber Hygiene = Brushing teeth for computer every day.'}
+];
 let ULTRA_QUIZ=[
-{q:'1. What is MITRE ATT&CK?',opts:['A new antivirus','A list of real tricks hackers use, organized by steps','A type of virus'],ans:1,explain:'SOC uses it to know what hackers will do next.'},
-{q:'2. What is Threat Intelligence?',opts:['Information about new attacks, so SOC can stop them before they happen','A phone app','A hacker tool'],ans:0,explain:'Like weather forecast for hackers.'},
-{q:'3. What is IOC?',opts:['A phone','A clue that computer is ALREADY hacked - bad IP, bad hash, bad domain','A new password'],ans:1,explain:'IOC = Clue of compromise.'},
-{q:'4. What is IOA?',opts:['A clue that attack is HAPPENING right now','A clue after attack','A type of firewall'],ans:0,explain:'IOA = Happening now.'},
-{q:'5. What is File Hash?',opts:['A food','A unique fingerprint of a file','A virus'],ans:1,explain:'Change one letter, hash changes completely.'},
-{q:'6. What is Sandboxing?',opts:['Playing in sand','Running suspicious file in safe locked box to see what it does','Deleting file'],ans:1,explain:'Safe box, no hurt to real computer.'},
-{q:'7. What is EDR?',opts:['Endpoint Detection and Response - smart antivirus on each computer','A phone','A new WiFi'],ans:0,explain:'EDR watches each computer.'},
-{q:'8. What is XDR?',opts:['A game','EDR + Network + Email + Cloud, all together','A virus'],ans:1,explain:'XDR = Extended, all together.'},
-{q:'9. What is Zero Trust?',opts:['Trust everyone','Never trust anyone, always check, even inside company','Trust only boss'],ans:1,explain:'Never trust, always verify.'},
-{q:'10. What is Lateral Movement?',opts:['Moving left on screen','After entering ONE computer, hacker moves sideways to other computers','Moving mouse'],ans:1,explain:'One room to all rooms.'},
-{q:'11. What is Persistence?',opts:['Hacker makes sure he can come back even after reboot','Hacker leaves','Hacker deletes files'],ans:0,explain:'Hides backdoor to stay.'},
-{q:'12. What is Backdoor?',opts:['Back door of house','Secret way to enter computer, hidden, so hacker can come back','A game'],ans:1,explain:'Secret entry without password.'},
-{q:'13. What is Supply Chain Attack?',opts:['Attacking a shop','Hacker attacks small supplier, bad software goes to big company','Attacking truck'],ans:1,explain:'Attack supplier, get big fish.'},
-{q:'14. What is Double Extortion?',opts:['Asking twice for money','Hacker locks files AND steals them, says Pay or I leak them','Two hackers'],ans:1,explain:'Two threats.'},
-{q:'15. What is C2 Server?',opts:['A game server','Hackers control computer, hacked computers call back for orders','A WiFi router'],ans:1,explain:'Boss giving orders.'},
-{q:'16. What is DNS Tunneling?',opts:['Digging tunnel','Hacker hides stolen data inside DNS requests','Fixing DNS'],ans:1,explain:'Sneaks data out via DNS.'},
-{q:'17. What is VPN Kill Switch?',opts:['Turn off VPN','If VPN disconnects, it cuts internet so real IP does not leak','Kill computer'],ans:1,explain:'Safety switch.'},
-{q:'18. Public Key vs Private Key?',opts:['Both same','Public Key = Anyone can lock message for you. Private Key = Only you can unlock','Public = Private'],ans:1,explain:'Mailbox: anyone drop letter, only you open.'},
-{q:'19. What is Digital Certificate?',opts:['School certificate','Proof website is really who it says it is','A photo'],ans:1,explain:'Browser checks before lock icon.'},
-{q:'20. What is Certificate Authority?',opts:['School','Trusted company that gives certificates to websites','Police'],ans:1,explain:'Example: Lets Encrypt, DigiCert.'},
-{q:'21. What is Session Hijacking?',opts:['Hijacking a car','Hacker steals login session cookie, becomes logged in as you','Hijacking phone'],ans:1,explain:'Without your password.'},
-{q:'22. What is Cookie Hijacking?',opts:['Stealing cookies from shop','Stealing login cookie, your login ticket','Eating cookies'],ans:1,explain:'Cookie = Login ticket.'},
-{q:'23. What is CSRF?',opts:['A new phone','Attacker tricks your browser to do action you did not want, like sending money, while logged in','A virus'],ans:1,explain:'Forgery = Fake request from you.'},
-{q:'24. What is SSRF?',opts:['Attacker tricks SERVER to make request to internal server','Attacker tricks you','Attacker tricks phone'],ans:0,explain:'Server is tricked, not you.'},
-{q:'25. What is WAF?',opts:['A new WiFi','Firewall for websites, blocks SQLi, XSS','A game'],ans:1,explain:'Normal firewall blocks network, WAF blocks website attacks.'},
-{q:'26. What is Rate Limiting?',opts:['Limit how many times someone can try per minute','No limit','Fast internet'],ans:0,explain:'Only 5 tries per minute, then block.'},
-{q:'27. What is CAPTCHA?',opts:['A game','Test to prove you are human, not bot','A virus'],ans:1,explain:'Pick traffic lights.'},
-{q:'28. What is a Bot?',opts:['Robot toy','Program that does tasks automatically','A virus'],ans:1,explain:'Good bot: Google. Bad bot: Tries passwords.'},
-{q:'29. What is Credential Stuffing?',opts:['Stuffing pillow','Hacker takes leaked passwords from one site, tries them on many other sites','Stuffing phone'],ans:1,explain:'Why you must NOT reuse passwords!'},
-{q:'30. What is Password Spraying?',opts:['Spraying water','Hacker tries ONE common password on MANY accounts','Spraying perfume'],ans:1,explain:'Avoids lockout.'},
-{q:'31. What is Account Lockout?',opts:['After 5 wrong passwords, lock account for 10 minutes','Never lock','Lock forever'],ans:0,explain:'Stops brute force.'},
-{q:'32. What is Security Audit?',opts:['Checking company to find holes and prove it follows rules','Counting money','A game'],ans:0,explain:'Exam for security.'},
-{q:'33. What is Pen Test Report?',opts:['A story','After pen test, write what found, how dangerous, how to fix','A photo'],ans:1,explain:'Without report, test useless.'},
-{q:'34. What is CVSS Score?',opts:['A game score','Number 0-10 for how dangerous a hole is. 9-10 = Critical','School score'],ans:1,explain:'9-10 Critical, fix NOW.'},
-{q:'35. What is CVE?',opts:['A TV channel','Unique ID for each known hole, example CVE-2024-1234','A virus'],ans:1,explain:'CVE = ID for hole.'},
-{q:'36. Patch vs Hotfix?',opts:['Same','Patch = Planned fix. Hotfix = Emergency quick fix','Hotfix = Slow'],ans:1,explain:'Hotfix = Fast emergency.'},
-{q:'37. What is DLP?',opts:['A game','Tool that stops workers sending secret data outside company','A phone'],ans:1,explain:'Blocks sending password file by email.'},
-{q:'38. What is Data Breach?',opts:['Breaking a dam','When secret data is stolen and leaked','Breaking phone'],ans:1,explain:'1 million passwords stolen.'},
-{q:'39. Incident Response 6 Steps?',opts:['1. Preparation, 2. Detection, 3. Containment, 4. Eradication, 5. Recovery, 6. Lessons Learned','Call police only','Delete everything'],ans:0,explain:'Prepare, Find, Stop, Clean, Fix, Learn.'},
-{q:'40. What is Business Continuity Plan?',opts:['Plan to keep business running even during attack','Plan to close business','Plan to sell'],ans:0,explain:'If ransomware hits, how still work?'}
+{q:'1. MITRE ATT&CK?',opts:['New antivirus','List of real tricks hackers use','Virus'],ans:1,explain:'STORY: Book of all thief tricks. SOC reads book to know what thief will do next.'},
+{q:'2. Threat Intel?',opts:['Info about new attacks, stop before happen','Phone app','Hacker tool'],ans:0,explain:'STORY: Weather forecast says rain tomorrow. You take umbrella. Threat Intel says attack tomorrow. SOC prepares.'},
+{q:'3. IOC?',opts:['Phone','Clue computer ALREADY hacked','New password'],ans:1,explain:'STORY: Footprints in house after thief left. Footprints = IOC. Thief already came.'},
+{q:'4. IOA?',opts:['Clue attack HAPPENING now','Clue after','Firewall'],ans:0,explain:'STORY: You hear thief breaking door NOW. Not after, NOW. That is IOA.'},
+{q:'5. File Hash?',opts:['Food','Unique fingerprint of file','Virus'],ans:1,explain:'STORY: Fingerprint of file. Change one letter, fingerprint changes completely.'},
+{q:'6. Sandboxing?',opts:['Playing sand','Running file in safe locked box','Deleting file'],ans:1,explain:'STORY: You want to test if snake is dangerous. You put snake in glass box, watch it. Snake cannot bite you. That is Sandbox.'},
+{q:'7. EDR?',opts:['Endpoint Detection - smart antivirus on each computer','Phone','WiFi'],ans:0,explain:'STORY: Each house has its own guard. Guard watches that house.'},
+{q:'8. XDR?',opts:['Game','EDR + Network + Email + Cloud together','Virus'],ans:1,explain:'STORY: All guards in all houses + street + email + cloud, all talk to one boss.'},
+{q:'9. Zero Trust?',opts:['Trust everyone','Never trust, always check','Trust boss'],ans:1,explain:'STORY: Guard asks ID every time, even inside house, even if he knows you.'},
+{q:'10. Lateral Movement?',opts:['Moving left','After entering ONE computer, moves sideways to others','Moving mouse'],ans:1,explain:'STORY: Thief enters one room, moves sideways to other rooms.'},
+{q:'11. Persistence?',opts:['Hacker stays even after reboot','Hacker leaves','Hacker deletes'],ans:0,explain:'STORY: Thief hides spare key under mat. Even if you chase him, he can come back with spare key.'},
+{q:'12. Backdoor?',opts:['Back door house','Secret way to enter, hidden','Game'],ans:1,explain:'STORY: Thief makes secret door at back of house. Nobody sees it. He comes back later.'},
+{q:'13. Supply Chain?',opts:['Attacking shop','Attack small supplier, bad software goes to big company','Attacking truck'],ans:1,explain:'STORY: You want to poison big school. You poison water supplier. Water goes to school. All students get sick.'},
+{q:'14. Double Extortion?',opts:['Asking twice','Locks files AND steals, Pay or I leak','Two hackers'],ans:1,explain:'STORY: Thief locks your house AND takes your photo. He says Pay, or I post your photo online. Two threats.'},
+{q:'15. C2 Server?',opts:['Game server','Hackers control computer','WiFi router'],ans:1,explain:'STORY: Boss in office. Workers call boss: What do we do? Boss says Attack!'},
+{q:'16. DNS Tunneling?',opts:['Digging tunnel','Hides stolen data inside DNS','Fixing DNS'],ans:1,explain:'STORY: Thief hides stolen yams inside basket of oranges. Guard checks basket, sees oranges, lets him pass. DNS = Oranges basket.'},
+{q:'17. Kill Switch?',opts:['Turn off VPN','If VPN disconnects, cuts internet so IP does not leak','Kill computer'],ans:1,explain:'STORY: Tunnel breaks. Door closes automatically so nobody sees you. Safety door.'},
+{q:'18. Public vs Private Key?',opts:['Same','Public = Anyone can lock. Private = Only you can unlock','Public = Private'],ans:1,explain:'STORY: Mailbox. Anyone can drop letter in mailbox (Public). Only you have key to open mailbox (Private).'},
+{q:'19. Digital Certificate?',opts:['School cert','Proof website is really who it says','Photo'],ans:1,explain:'STORY: ID card for website. Website shows ID card, you know it is real.'},
+{q:'20. Certificate Authority?',opts:['School','Trusted company that gives certificates','Police'],ans:1,explain:'STORY: Government gives ID cards. CA gives certificates to websites.'},
+{q:'21. Session Hijacking?',opts:['Hijack car','Steals login session cookie, becomes you','Hijack phone'],ans:1,explain:'STORY: You are in cinema, you have ticket. Thief steals your ticket, enters cinema as you.'},
+{q:'22. Cookie Hijacking?',opts:['Stealing cookies shop','Stealing login cookie, login ticket','Eating cookies'],ans:1,explain:'STORY: Cookie = Cinema ticket. Steal ticket, enter cinema.'},
+{q:'23. CSRF?',opts:['Phone','Tricks YOUR browser to do action you did not want','Virus'],ans:1,explain:'STORY: You are logged in to bank. Hacker tricks your browser to send money while you are looking at funny cat video. Browser thinks YOU sent money.'},
+{q:'24. SSRF?',opts:['Tricks SERVER to request internal server','Tricks you','Tricks phone'],ans:0,explain:'STORY: Hacker tells waiter: Go to kitchen, bring me secret recipe. Waiter is server, he goes to kitchen. Hacker tricks waiter, not you.'},
+{q:'25. WAF?',opts:['WiFi','Firewall for websites, blocks SQLi, XSS','Game'],ans:1,explain:'STORY: Normal guard guards road. WAF guard guards WEBSITE door. He checks website attacks.'},
+{q:'26. Rate Limiting?',opts:['Limit tries per minute','No limit','Fast internet'],ans:0,explain:'STORY: Shop says: You can only try 5 keys per minute. If you try more, we block you. Stops thief trying 1000 keys.'},
+{q:'27. CAPTCHA?',opts:['Game','Test to prove you are human','Virus'],ans:1,explain:'STORY: Guard asks: Are you human? Pick all traffic lights. Robot cannot pick traffic lights.'},
+{q:'28. Bot?',opts:['Robot toy','Program does tasks automatically','Virus'],ans:1,explain:'STORY: Robot worker. Good robot: Google robot finds websites. Bad robot: Robot tries passwords automatically.'},
+{q:'29. Credential Stuffing?',opts:['Stuffing pillow','Takes leaked passwords, tries on many sites','Stuffing phone'],ans:1,explain:'STORY: Thief finds your key in one house. He tries same key in 100 other houses, because people reuse same key.'},
+{q:'30. Password Spraying?',opts:['Spray water','Tries ONE common password on MANY accounts','Spray perfume'],ans:1,explain:'STORY: Thief tries ONE key, Password123, on 100 doors. One door may open. He does not try many keys on one door.'},
+{q:'31. Account Lockout?',opts:['After 5 wrong, lock 10 minutes','Never lock','Lock forever'],ans:0,explain:'STORY: After 5 wrong PIN at ATM, ATM eats card for 10 minutes. Stops thief.'},
+{q:'32. Security Audit?',opts:['Checking company to find holes','Counting money','Game'],ans:0,explain:'STORY: Exam for company. Teacher checks: Did you lock doors? Did you follow rules?'},
+{q:'33. Pen Test Report?',opts:['Story','After test, write what found, how dangerous, how to fix','Photo'],ans:1,explain:'STORY: Doctor checks you, then writes report: You are sick, take this medicine. Without report, check is useless.'},
+{q:'34. CVSS Score?',opts:['Game score','Number 0-10 for how dangerous hole is','School score'],ans:1,explain:'STORY: Danger score. 9-10 = House on fire, fix NOW. 0-3 = Small scratch.'},
+{q:'35. CVE?',opts:['TV','Unique ID for each known hole','Virus'],ans:1,explain:'STORY: Each hole has ID number, like each student has ID number. CVE-2024-1234.'},
+{q:'36. Patch vs Hotfix?',opts:['Same','Patch = Planned. Hotfix = Emergency quick','Hotfix = Slow'],ans:1,explain:'STORY: Patch = You plan to fix roof next week. Hotfix = Roof is leaking NOW, you fix NOW with bucket.'},
+{q:'37. DLP?',opts:['Game','Tool stops workers sending secret data outside','Phone'],ans:1,explain:'STORY: Guard at company gate checks bags. If worker tries to take secret file out, guard stops him.'},
+{q:'38. Data Breach?',opts:['Breaking dam','Secret data stolen and leaked','Breaking phone'],ans:1,explain:'STORY: Thief breaks into bank, steals 1 million passwords, posts them online.'},
+{q:'39. Incident Response 6 Steps?',opts:['Prepare, Detect, Contain, Eradicate, Recover, Lessons Learned','Police only','Delete all'],ans:0,explain:'STORY: Fire: 1 Prepare fire extinguisher, 2 See fire, 3 Stop fire spreading, 4 Kill fire, 5 Fix house, 6 Learn not to leave fire.'},
+{q:'40. BCP?',opts:['Plan to keep business running during attack','Plan to close','Plan to sell'],ans:0,explain:'STORY: If shop burns, how will shop still sell? Backup shop? That is BCP.'}
 ];
 let myCmds=JSON.parse(localStorage.getItem('roxy_cmds')||'[]');
 let quizIdx=0,quizScore=0,videoIdx=0,videoScore=0,newIdx=0,newScore=0,megaIdx=0,megaScore=0,ultraIdx=0,ultraScore=0,ultraTimer=null,ultraTimeLeft=30,ultraTimerSetting=30;
 function allCmds(){ return [...DEFAULT_CMDS,...myCmds]; }
-window.onload=function(){ updateHistCount(); renderVideoStudy(); renderNewStudy(); renderMegaStudy(); renderUltraStudy(); if(myName) showChat(true); };
+window.onload=function(){ updateHistCount(); renderStories(); renderVideoStudy(); renderNewStudy(); renderMegaStudy(); renderUltraStudy(); if(myName) showChat(true); };
 function doLogin(){ let n=document.getElementById('nameInput').value.trim(); let p=document.getElementById('pinInput').value.trim(); if(!n){alert('Type name');return;} if(!p||p.length<4){alert('Create PIN');return;} if(savedPin&&savedPin!==p){alert('Wrong PIN');return;} myName=n; localStorage.setItem('roxy_name',n); localStorage.setItem('roxy_pin',p); showChat(false); }
 function resetPin(){ if(!confirm('Reset PIN?'))return; localStorage.removeItem('roxy_pin'); localStorage.removeItem('roxy_name'); location.reload(); }
 function doLogout(){ localStorage.removeItem('roxy_name'); localStorage.removeItem('roxy_pin'); location.reload(); }
-function showChat(isBack){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('chatScreen').classList.remove('hidden'); document.getElementById('statusText').innerText='Online - Welcome '+myName; chat.innerHTML=''; addMsg(isBack?`Welcome back, ${myName}. NEW: ULTRA 40 + TIMER is here! 30 seconds per question!`:`Hi ${myName}. I am ROXY v7.5 Ultra Edition.`, 'roxy'); }
+function showChat(isBack){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('chatScreen').classList.remove('hidden'); document.getElementById('statusText').innerText='Online - Welcome '+myName; chat.innerHTML=''; addMsg(isBack?`Welcome back, ${myName}. NEW: STORY MODE! Every hard question now has a STORY, just like I explain to you in chat!`:`Hi ${myName}. I am ROXY v7.6 Story Mode.`, 'roxy'); }
 function toggleVoice(){ voiceOn=!voiceOn; let b=document.getElementById('voiceBtn'); b.innerText=voiceOn?'Voice: ON':'Voice: OFF'; b.className=voiceOn?'':'off'; }
 function cleanForSpeech(t){ return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); }
 function speak(text){ if(!voiceOn) return; if(!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(cleanForSpeech(text)); window.speechSynthesis.speak(u); }
-function testVoice(){ speak(`Hi ${myName}. Ultra Quiz is ready.`); }
+function testVoice(){ speak(`Hi ${myName}. Story Mode is ready.`); }
 function startMic(){ if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){ alert("Type instead."); return; } let Rec=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=new Rec(); rec.lang='en-US'; rec.onresult=(e)=>{ inp.value=e.results[0][0].transcript; send(); }; rec.start(); }
 function quickAsk(t){ inp.value=t; send(); }
-function hideAll(){ ['scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox','ultraBox','scannerBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
+function hideAll(){ ['storyBox','scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','quizBox','phishBox','careerBox','shareBox','ddosBox','winBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox','ultraBox','scannerBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
+function toggleStory(){ let b=document.getElementById('storyBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderStories(); } }
 function toggleScam(){ let b=document.getElementById('scamBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
 function toggleHistory(){ let b=document.getElementById('histBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderHistory(); } }
 function toggleCmd(){ let b=document.getElementById('cmdBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); renderCmds(); } }
@@ -255,68 +339,31 @@ function toggleUltraQuiz(){ let b=document.getElementById('ultraBox'); let w=b.c
 function toggleScanner(){ let b=document.getElementById('scannerBox'); let w=b.classList.contains('hidden'); hideAll(); if(w) b.classList.remove('hidden'); }
 function toggleShare(){ let b=document.getElementById('shareBox'); let w=b.classList.contains('hidden'); hideAll(); if(w){ b.classList.remove('hidden'); document.getElementById('shareLink').value=window.location.href; } }
 function copyShare(){ let v=document.getElementById('shareLink'); v.select(); document.execCommand('copy'); alert('Link Copied.'); }
-function askUltra(){ document.getElementById('ultraAI').innerHTML="Ultra: MITRE, Threat Intel, IOC, IOA, Hash, Sandbox, EDR, XDR, Zero Trust, Lateral Movement, Persistence, Backdoor, Supply Chain, Double Extortion, C2, DNS Tunneling, Kill Switch, Public/Private Key, Certificate, Session Hijacking, CSRF, SSRF, WAF, Rate Limit, CAPTCHA, Bot, Credential Stuffing, Password Spraying, Lockout, Audit, Report, CVSS, CVE, Patch vs Hotfix, DLP, Breach, Incident Response 6 Steps, BCP."; speak("Ultra Quiz is the hardest."); }
+function renderStories(){ let q=(document.getElementById('storySearch').value||'').toLowerCase(); let l=document.getElementById('storyList'); let f=STORIES.filter(x=>(x.n+x.story).toLowerCase().includes(q)); l.innerHTML=f.map((x,i)=>`<div class="storyBox"><b>📖 ${x.n}</b><br><br>${x.story}<br><br><b style="color:#00ff88;">${x.remember}</b><br><button style="background:#ff00ff;color:#fff;margin-top:8px;" onclick="speakStory(${STORIES.indexOf(x)})">🔊 HEAR THIS STORY</button></div>`).join(''); }
+function speakStory(i){ speak(STORIES[i].story + " " + STORIES[i].remember); }
 function analyzeText(text,sender){ let low=text.toLowerCase(); let score=0; let flags=[]; let checks=[['urgent',25,'Urgent'],['blocked',20,'Blocked'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['verify',20,'Verify now'],['click here',20,'Click here']]; checks.forEach(c=>{ if(low.includes(c[0])){ score+=c[1]; flags.push(c[2]); } }); if((sender||'').toLowerCase().includes('.xyz')){ score+=30; flags.push('Strange sender'); } if(low.includes('.xyz')){ score+=25; flags.push('Strange domain'); } if(score>100) score=100; let verdict=score>=60?"HIGH RISK - DO NOT CLICK":score>=30?"MEDIUM RISK":"LOW RISK"; let color=score>=60?"#ff5555":score>=30?"#ffaa00":"#00ff88"; return {score,flags,verdict,color}; }
-function quickScanUltra(){ let txt=document.getElementById('scanUltra').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,''); document.getElementById('scanUltraRes').innerHTML=`<b style="color:${r.color}">${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`; }
+function quickScanMega(){ let txt=document.getElementById('scanMega').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,''); document.getElementById('scanMegaRes').innerHTML=`<b style="color:${r.color}">${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`; }
 function scanMain(){ let txt=document.getElementById('scannerLink').value.trim(); let sender=document.getElementById('scannerSender').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,sender); document.getElementById('scannerResult').innerHTML=`<b style="color:${r.color}">${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`; }
-function renderVideoStudy(){ let el=document.getElementById('videoStudy'); if(!el) return; el.innerHTML=VIDEO_QUIZ.map(q=>`<div class="toolCard"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
-function renderNewStudy(){ let el=document.getElementById('newStudy'); if(!el) return; el.innerHTML=NEW_QUIZ.map(q=>`<div class="toolCard"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
-function renderMegaStudy(){ let el=document.getElementById('megaStudy'); if(!el) return; el.innerHTML=MEGA_QUIZ.map(q=>`<div class="toolCard"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
-function renderUltraStudy(){ let el=document.getElementById('ultraStudy'); if(!el) return; el.innerHTML=ULTRA_QUIZ.map(q=>`<div class="toolCard" style="border-color:#ff00ff;"><b style="color:#ff88ff;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function renderVideoStudy(){ let el=document.getElementById('videoStudy'); if(!el) return; el.innerHTML=VIDEO_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function renderNewStudy(){ let el=document.getElementById('newStudy'); if(!el) return; el.innerHTML=NEW_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function renderMegaStudy(){ let el=document.getElementById('megaStudy'); if(!el) return; el.innerHTML=MEGA_QUIZ.map(q=>`<div class="storyBox" style="border-color:#ff0000;"><b style="color:#ff8888;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function renderUltraStudy(){ let el=document.getElementById('ultraStudy'); if(!el) return; el.innerHTML=ULTRA_QUIZ.map(q=>`<div class="storyBox" style="border-color:#ff00ff;"><b style="color:#ff88ff;">${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
 function setUltraTime(s){ ultraTimerSetting=s; document.getElementById('ultraTimerSetting').innerText = s===0 ? "Current Timer: OFF - Practice Mode" : "Current Timer: "+s+" seconds per question"; }
 function startVideoQuiz(){ videoIdx=0; videoScore=0; showVideoQ(); }
 function showVideoQ(){ let a=document.getElementById('videoQuizArea'); if(videoIdx>=VIDEO_QUIZ.length){ a.innerHTML=`<h2>You scored ${videoScore} / 10</h2><button onclick="startVideoQuiz()">PLAY AGAIN</button>`; return; } let q=VIDEO_QUIZ[videoIdx]; a.innerHTML=`<b>Question ${videoIdx+1} / 10</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerVideo(${i})">${i+1}. ${o}</button>`).join(''); }
-function answerVideo(i){ let q=VIDEO_QUIZ[videoIdx]; if(i===q.ans){ videoScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } videoIdx++; showVideoQ(); }
+function answerVideo(i){ let q=VIDEO_QUIZ[videoIdx]; if(i===q.ans){ videoScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } videoIdx++; showVideoQ(); }
 function startNewQuiz(){ newIdx=0; newScore=0; showNewQ(); }
 function showNewQ(){ let a=document.getElementById('newQuizArea'); if(newIdx>=NEW_QUIZ.length){ a.innerHTML=`<h2>You scored ${newScore} / 20</h2><button onclick="startNewQuiz()">PLAY AGAIN</button>`; return; } let q=NEW_QUIZ[newIdx]; a.innerHTML=`<b>Question ${newIdx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerNew(${i})">${i+1}. ${o}</button>`).join(''); }
-function answerNew(i){ let q=NEW_QUIZ[newIdx]; if(i===q.ans){ newScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } newIdx++; showNewQ(); }
+function answerNew(i){ let q=NEW_QUIZ[newIdx]; if(i===q.ans){ newScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } newIdx++; showNewQ(); }
 function startMegaQuiz(){ megaIdx=0; megaScore=0; showMegaQ(); }
 function showMegaQ(){ let a=document.getElementById('megaQuizArea'); if(megaIdx>=MEGA_QUIZ.length){ a.innerHTML=`<h2>You scored ${megaScore} / 30</h2><button onclick="startMegaQuiz()">PLAY AGAIN</button>`; return; } let q=MEGA_QUIZ[megaIdx]; a.innerHTML=`<b>Question ${megaIdx+1} / 30</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerMega(${i})">${i+1}. ${o}</button>`).join(''); }
-function answerMega(i){ let q=MEGA_QUIZ[megaIdx]; if(i===q.ans){ megaScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } megaIdx++; showMegaQ(); }
+function answerMega(i){ let q=MEGA_QUIZ[megaIdx]; if(i===q.ans){ megaScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } megaIdx++; showMegaQ(); }
 function startQuiz(){ quizIdx=0; quizScore=0; showQuizQ(); }
 function showQuizQ(){ let a=document.getElementById('quizArea'); if(quizIdx>=QUIZ.length){ a.innerHTML=`<h2>You scored ${quizScore}/10</h2><button onclick="startQuiz()">PLAY AGAIN</button>`; return; } let q=QUIZ[quizIdx]; a.innerHTML=`<b>Question ${quizIdx+1}/10</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerQuiz(${i})">${i+1}. ${o}</button>`).join(''); }
 function answerQuiz(i){ let q=QUIZ[quizIdx]; if(i===q.ans){ quizScore++; speak("Correct."); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } quizIdx++; showQuizQ(); }
-// ULTRA WITH TIMER
 function startUltraQuiz(){ ultraIdx=0; ultraScore=0; showUltraQ(); }
-function showUltraQ(){
-  let a=document.getElementById('ultraQuizArea');
-  let timerEl=document.getElementById('ultraTimer');
-  clearInterval(ultraTimer);
-  if(ultraIdx>=ULTRA_QUIZ.length){
-    timerEl.classList.add('hidden');
-    let msg=ultraScore===40?"PERFECT! 40 out of 40 WITH TIMER! You are CYBER ULTRA LEGEND! No one can beat you!":ultraScore>=35?"Amazing! Almost perfect with timer! You are Pro!":ultraScore>=30?"Great! With timer this is hard. Try again!":"Good try. Timer is hard. Read Study Guide and try again. Try Timer OFF first, then 60s, then 30s.";
-    a.innerHTML=`<h2>You scored ${ultraScore} / 40</h2><p>${msg}</p><button onclick="startUltraQuiz()">PLAY AGAIN</button>`;
-    return;
-  }
-  let q=ULTRA_QUIZ[ultraIdx];
-  a.innerHTML=`<b>Question ${ultraIdx+1} / 40</b> <span style="color:#ff88ff;">| Score: ${ultraScore}</span><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerUltra(${i})">${i+1}. ${o}</button>`).join('');
-  if(ultraTimerSetting===0){
-    timerEl.classList.add('hidden');
-    return;
-  }
-  ultraTimeLeft=ultraTimerSetting;
-  timerEl.classList.remove('hidden');
-  timerEl.className='timerBox safe';
-  timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s';
-  ultraTimer=setInterval(()=>{
-    ultraTimeLeft--;
-    timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s';
-    if(ultraTimeLeft<=10){ timerEl.className='timerBox'; }
-    else if(ultraTimeLeft<=20){ timerEl.className='timerBox warn'; }
-    if(ultraTimeLeft<=0){
-      clearInterval(ultraTimer);
-      alert("TIME UP! Too slow. Correct was: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain);
-      ultraIdx++; showUltraQ();
-    }
-  },1000);
-}
-function answerUltra(i){
-  clearInterval(ultraTimer);
-  let q=ULTRA_QUIZ[ultraIdx];
-  if(i===q.ans){ ultraScore++; speak("Correct."); alert("Correct! "+q.explain); }
-  else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); }
-  ultraIdx++; showUltraQ();
-}
+function showUltraQ(){ let a=document.getElementById('ultraQuizArea'); let timerEl=document.getElementById('ultraTimer'); clearInterval(ultraTimer); if(ultraIdx>=ULTRA_QUIZ.length){ timerEl.classList.add('hidden'); let msg=ultraScore===40?"PERFECT! 40/40 WITH TIMER! ULTRA LEGEND!":ultraScore>=35?"Amazing!":"Good try. Read Stories and try again."; a.innerHTML=`<h2>You scored ${ultraScore} / 40</h2><p>${msg}</p><button onclick="startUltraQuiz()">PLAY AGAIN</button>`; return; } let q=ULTRA_QUIZ[ultraIdx]; a.innerHTML=`<b>Question ${ultraIdx+1} / 40</b> | Score: ${ultraScore}<br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerUltra(${i})">${i+1}. ${o}</button>`).join(''); if(ultraTimerSetting===0){ timerEl.classList.add('hidden'); return; } ultraTimeLeft=ultraTimerSetting; timerEl.classList.remove('hidden'); timerEl.className='timerBox safe'; timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s'; ultraTimer=setInterval(()=>{ ultraTimeLeft--; timerEl.innerText='⏱️ Time Left: '+ultraTimeLeft+'s'; if(ultraTimeLeft<=10){ timerEl.className='timerBox'; } else if(ultraTimeLeft<=20){ timerEl.className='timerBox warn'; } if(ultraTimeLeft<=0){ clearInterval(ultraTimer); alert("TIME UP! Correct was: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); ultraIdx++; showUltraQ(); } },1000); }
+function answerUltra(i){ clearInterval(ultraTimer); let q=ULTRA_QUIZ[ultraIdx]; if(i===q.ans){ ultraScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } ultraIdx++; showUltraQ(); }
 function checkScam(){ let txt=document.getElementById('scamInput').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,''); saveToHistory(txt,r.score); document.getElementById('scamResult').innerHTML=`<b>${r.score}/100 - ${r.verdict}</b>`; }
 function checkPhish(){ let url=document.getElementById('phishInput').value.trim(); if(!url){alert('Paste link');return;} let r=analyzeText(url,''); document.getElementById('phishResult').innerHTML=`<b>${r.score}/100 - ${r.verdict}</b>`; }
 function checkEmail(){ let txt=document.getElementById('emailInput').value.trim(); let sender=document.getElementById('emailSender').value.trim(); if(!txt){alert('Paste email');return;} let r=analyzeText(txt,sender); document.getElementById('emailResult').innerHTML=`<b>${r.score}/100 - ${r.verdict}</b>`; }
@@ -337,7 +384,21 @@ function renderAndroid(){ let q=(document.getElementById('androidSearch').value|
 function renderRoot(){ let q=(document.getElementById('rootSearch').value||'').toLowerCase(); let l=document.getElementById('rootList'); let f=ROOT.filter(x=>(x.n+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
 function addMsg(text,who){ let d=document.createElement('div'); d.className='msg '+who; d.innerHTML=`<b>${who==='me'?myName:'ROXY'}:</b> ${text}<span class="time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
 function send(){ let t=inp.value.trim(); if(!t) return; addMsg(t,'me'); inp.value=''; setTimeout(()=>{ let ans=getReply(t); addMsg(ans,'roxy'); speak(ans); },500); }
-function getReply(text){ let t=text.toLowerCase(); if(t.includes('ultra')) return `Ultra Quiz: 40 HARD Questions + TIMER 30s. Tap ULTRA 40. You can change timer to 60s or OFF for practice.`; if(t.includes('mitre')) return `MITRE ATT&CK: List of real tricks hackers use.`; if(t.includes('zero trust')) return `Zero Trust: Never trust anyone, always check.`; if(t.includes('c2')) return `C2 Server: Hackers control computer.`; if(t.includes('scanner')) return `Scanner: Paste link FIRST. Do NOT click.`; if(t.includes('thank')) return `You are welcome, ${myName}.`; if(t==="hi"||t==="hello") return `Hi ${myName}. Ask me: ultra quiz, mitre, zero trust.`; return `Ask me: ultra quiz, mitre, zero trust, c2 server, scanner.`; }
+function getReply(text){
+  let t=text.toLowerCase();
+  if(t.includes('story')) return `Story Mode: Tap STORY MODE button. Every hard question now has a STORY, like letter, yam, zombies, thief under bed. Read story, you will remember!`;
+  if(t.includes('honeypot')) return `Honeypot STORY: Farmer puts one yam outside, easy to steal. He hides behind tree, watches. Thief steals yam, farmer catches him. Fake computer to catch hacker.`;
+  if(t.includes('man in middle')||t.includes('man-in')) return `Man-In-The-Middle STORY: You send letter to friend. Stranger opens letter, reads, changes, closes. Friend thinks letter is from you.`;
+  if(t.includes('pretexting')||t.includes('pretext')) return `Pretexting STORY: Thief calls: I am from MTN, send OTP. He is NOT from MTN. Fake story = Pretext.`;
+  if(t.includes('botnet')) return `Botnet STORY: One man controls 1,000 zombies. All attack one shop. Shop falls.`;
+  if(t.includes('rootkit')) return `Rootkit STORY: Thief hides under your bed. You check room, cannot see him. Very deep.`;
+  if(t.includes('logic bomb')) return `Logic Bomb STORY: Bomb waits until Friday 12pm, then BOOM.`;
+  if(t.includes('privilege')) return `Privilege Escalation STORY: Student finds Principals key, becomes Principal. Least Privilege STORY: Cleaner gets toilet key, NOT vault key.`;
+  if(t.includes('ultra')) return `Ultra Quiz: 40 Questions + Timer. Now with Stories too!`;
+  if(t.includes('thank')) return `You are welcome, ${myName}. You taught me to teach with stories!`;
+  if(t==="hi"||t==="hello") return `Hi ${myName}. Ask me: story mode, honeypot story, man in middle story.`;
+  return `Ask me: story mode, honeypot story, man in middle story, pretexting story.`;
+}
 </script>
 </body>
 </html>
