@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v7.8 - All Together</title>
+<title>ROXY v7.9 - All Together Master</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; display: flex; flex-direction: column; }
@@ -15,7 +15,7 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 .voiceBtn { background: #222; color: #fff; border: 1px solid #333; padding: 10px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; }
 .sideMenu { position: fixed; top: 0; left: -280px; width: 280px; height: 100%; background: #111; border-right: 1px solid #333; z-index: 100; transition: 0.3s; overflow-y: auto; padding: 15px; }
 .sideMenu.open { left: 0; }
-.sideMenu h2 { color: #00ff88; font-size: 18px; margin-bottom: 4px; }
+.sideMenu h2 { color: #00ff88; font-size: 18px; }
 .sideMenu p { color: #888; font-size: 12px; margin-bottom: 12px; }
 .sideMenu button { display: flex; gap: 10px; align-items: center; width: 100%; background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 12px; border-radius: 12px; margin-top: 8px; text-align: left; cursor: pointer; font-size: 13px; }
 .sideMenu button b { font-size: 18px; }
@@ -54,17 +54,20 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 .timerBox { background: #ff0000; color: #fff; padding: 10px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; margin-top: 8px; }
 .timerBox.safe { background: #00ff88; color: #000; }
 .timerBox.warn { background: #ffaa00; color: #000; }
+.badge { background: #00ff88; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; display: inline-block; margin: 4px 0; }
 </style>
 </head>
 <body>
 <div class="header">
-<div><h1>ROXY <span>CHAT</span></h1><p id="statusText">Online - v7.8 All Together</p></div>
+<div><h1>ROXY <span>CHAT</span></h1><p id="statusText">Online - v7.9 Master Edition</p></div>
 <div style="display:flex;gap:6px;"><button class="voiceBtn" id="voiceBtn" onclick="toggleVoice()">Voice: ON</button><button class="menuBtn" onclick="openMenu()">☰ Menu</button></div>
 </div>
 <div id="overlay" class="overlay" onclick="closeMenu()"></div>
 <div id="sideMenu" class="sideMenu">
-<h2>☰ ROXY Menu</h2><p>Tap to open. Small icons on one side, ROXY on face.</p>
-<button onclick="openFromMenu('systemBox')"><b>💻</b> System Master - NEW INSIDE!</button>
+<h2>☰ ROXY Menu</h2><p>Tap to open. All Together.</p>
+<button onclick="openFromMenu('systemBox')"><b>💻</b> System Master Level 1 - Easy - You Passed 20/20!</button>
+<button onclick="openFromMenu('system2Box')"><b>💻🔥</b> System Master LEVEL 2 - HARDER - NEW!</button>
+<button onclick="openFromMenu('cyberMasterBox')"><b>🛡️🔥</b> Cyber Master - HARDER - NEW! The 8 You Circled</button>
 <button onclick="openFromMenu('storyBox')"><b>📖</b> Story Mode</button>
 <button onclick="openFromMenu('scamBox')"><b>🛡️</b> Scam Checker</button>
 <button onclick="openFromMenu('scannerBox')"><b>🔍</b> Safe Scanner</button>
@@ -98,15 +101,39 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 <button class="resetBtn" onclick="resetPin()">Forgot PIN? Tap to Reset</button>
 </div>
 <div id="chatScreen" class="hidden" style="display:flex;flex-direction:column;flex:1;">
+
+<!-- LEVEL 1 -->
 <div id="systemBox" class="scamBox hidden" style="border-color:#00ff88;">
-<h3 style="color:#aaffcc;">💻 SYSTEM MASTER - Learn Today, Test Tomorrow</h3>
-<p style="font-size:13px;line-height:1.6;">TODAY: Read quotes, tap 🔊 to hear. TOMORROW: Do test by yourself.</p>
+<h3 style="color:#aaffcc;">💻 SYSTEM MASTER LEVEL 1 - Easy - You Passed!</h3><span class="badge">✅ YOU GOT 20/20 - PASSED</span>
+<p style="font-size:13px;line-height:1.6;">You already know this. Quick revision.</p>
 <div id="quotes"></div>
 <button style="background:#ff00ff;color:#fff;" onclick="speakAllQuotes()">🔊 SPEAK ALL QUOTES</button>
-<h3 style="color:#ff8888;margin-top:14px;">📝 TOMORROW - SYSTEM TEST 20</h3>
-<div id="systemQuizArea"></div>
-<button style="background:#ff0000;color:#fff;" onclick="startSystemQuiz()">START SYSTEM TEST - 20 QUESTIONS</button>
+<h3 style="color:#ff8888;margin-top:14px;">📝 LEVEL 1 TEST - 20</h3><div id="systemQuizArea"></div>
+<button style="background:#ff0000;color:#fff;" onclick="startSystemQuiz()">START LEVEL 1 TEST - ENTER</button>
 </div>
+
+<!-- LEVEL 2 HARDER SYSTEM -->
+<div id="system2Box" class="scamBox hidden" style="border-color:#ffaa00;">
+<h3 style="color:#ffcc00;">💻🔥 SYSTEM MASTER LEVEL 2 - HARDER SYSTEM</h3><span class="badge">🔥 NEW - HARDER - TODAY LEARN, TOMORROW TEST</span>
+<p style="font-size:13px;line-height:1.6;">TODAY: Read 10 Harder Quotes, tap 🔊 to hear.<br>TOMORROW: Do test by yourself, do not look.</p>
+<div id="quotes2"></div>
+<button style="background:#ff00ff;color:#fff;" onclick="speakAllQuotes2()">🔊 SPEAK ALL LEVEL 2 QUOTES</button>
+<h3 style="color:#ff8888;margin-top:14px;">📝 LEVEL 2 TEST - 20 HARDER</h3><div id="system2QuizArea"></div>
+<button style="background:#ff0000;color:#fff;" onclick="startSystem2Quiz()">START LEVEL 2 TEST - ENTER</button>
+<h3 style="color:#00ff88;margin-top:14px;">📖 LEVEL 2 STUDY GUIDE - Stories</h3><div id="system2Study"></div>
+</div>
+
+<!-- CYBER MASTER HARDER -->
+<div id="cyberMasterBox" class="scamBox hidden" style="border-color:#ff0055;">
+<h3 style="color:#ff88aa;">🛡️🔥 CYBER MASTER - HARDER CYBER - The 8 You Circled + More</h3><span class="badge">🔥 NEW - HARDER - TODAY LEARN, TOMORROW TEST</span>
+<p style="font-size:13px;line-height:1.6;">TODAY: Read 10 Cyber Quotes with Stories, tap 🔊 to hear.<br>TOMORROW: Do test by yourself.</p>
+<div id="cyberQuotes"></div>
+<button style="background:#ff00ff;color:#fff;" onclick="speakAllCyberQuotes()">🔊 SPEAK ALL CYBER QUOTES</button>
+<h3 style="color:#ff8888;margin-top:14px;">📝 CYBER MASTER TEST - 20 HARDER</h3><div id="cyberMasterQuizArea"></div>
+<button style="background:#ff0000;color:#fff;" onclick="startCyberMasterQuiz()">START CYBER MASTER TEST - ENTER</button>
+<h3 style="color:#00ff88;margin-top:14px;">📖 CYBER STUDY GUIDE - Stories</h3><div id="cyberMasterStudy"></div>
+</div>
+
 <div id="storyBox" class="scamBox hidden" style="border-color:#ff00ff;">
 <h3 style="color:#ff88ff;">📖 STORY MODE</h3>
 <input id="storySearch" placeholder="Search story..." oninput="renderStories()">
@@ -128,9 +155,9 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 <div id="exifBox" class="scamBox hidden" style="border-color:#ff00aa;"><h3>EXIF</h3><p>Only check YOUR OWN photo.</p><input type="file" id="exifFile" accept="image/*" onchange="checkExifFile()"><button style="background:#ff00aa;color:#fff;" onclick="document.getElementById('exifFile').click()">CHOOSE MY PHOTO - ENTER</button><div id="exifResult"></div></div>
 <div id="emailBox" class="scamBox hidden" style="border-color:#2563eb;"><h3>Email Checker</h3><textarea id="emailInput" placeholder="Paste email..."></textarea><input id="emailSender" placeholder="Sender email"><button style="background:#2563eb;color:#fff;" onclick="checkEmail()">CHECK EMAIL - ENTER</button><div id="emailResult"></div></div>
 <div id="wifiBox" class="scamBox hidden" style="border-color:#00ffff;"><h3>WiFi Safety</h3><div><input type="checkbox" id="w1" onchange="calcWifi()"> Asked staff for WiFi name</div><div><input type="checkbox" id="w2" onchange="calcWifi()"> WiFi has password</div><div><input type="checkbox" id="w3" onchange="calcWifi()"> No two WiFi same name</div><div><input type="checkbox" id="w4" onchange="calcWifi()"> HTTPS only</div><div><input type="checkbox" id="w5" onchange="calcWifi()"> No banking on public WiFi</div><div id="wifiResult">Tick boxes.</div></div>
-<div id="videoBox" class="scamBox hidden" style="border-color:#ffcc00;"><h3 style="color:#ffcc00;">VIDEO QUIZ 10</h3><div id="videoQuizArea"></div><button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="videoStudy"></div></div>
-<div id="newBox" class="scamBox hidden" style="border-color:#00ff00;"><h3 style="color:#aaffaa;">NEW QUIZ 20</h3><div id="newQuizArea"></div><button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="newStudy"></div></div>
-<div id="megaBox" class="scamBox hidden" style="border-color:#ff0000;"><h3 style="color:#ff8888;">MEGA QUIZ 30</h3><div id="megaQuizArea"></div><button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="megaStudy"></div></div>
+<div id="videoBox" class="scamBox hidden" style="border-color:#ffcc00;"><h3 style="color:#ffcc00;">VIDEO QUIZ 10</h3><div id="videoQuizArea"></div><button style="background:#ffcc00;color:#000;" onclick="startVideoQuiz()">START VIDEO QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3><div id="videoStudy"></div></div>
+<div id="newBox" class="scamBox hidden" style="border-color:#00ff00;"><h3 style="color:#aaffaa;">NEW QUIZ 20</h3><div id="newQuizArea"></div><button style="background:#00ff00;color:#000;" onclick="startNewQuiz()">START NEW QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3><div id="newStudy"></div></div>
+<div id="megaBox" class="scamBox hidden" style="border-color:#ff0000;"><h3 style="color:#ff8888;">MEGA QUIZ 30</h3><div id="megaQuizArea"></div><button style="background:#ff0000;color:#fff;" onclick="startMegaQuiz()">START MEGA QUIZ - ENTER</button><h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3><div id="megaStudy"></div></div>
 <div id="ultraBox" class="scamBox hidden" style="border-color:#ff00ff;">
 <h3 style="color:#ff88ff;">ULTRA QUIZ 40 + TIMER</h3>
 <div id="ultraTimer" class="timerBox safe hidden">⏱️ Time Left: 30s</div>
@@ -138,15 +165,14 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 <button style="background:#ff00ff;color:#fff;" onclick="startUltraQuiz()">START ULTRA QUIZ - ENTER</button>
 <div style="margin-top:10px;"><button style="background:#222;color:#fff;" onclick="setUltraTime(30)">Timer: 30s</button><button style="background:#222;color:#fff;" onclick="setUltraTime(60)">Timer: 60s</button><button style="background:#222;color:#fff;" onclick="setUltraTime(0)">Timer: OFF</button></div>
 <p id="ultraTimerSetting" style="font-size:12px;margin-top:6px;">Current Timer: 30 seconds</p>
-<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE - Stories</h3><div id="ultraStudy"></div>
+<h3 style="color:#00ff88;margin-top:14px;">STUDY GUIDE</h3><div id="ultraStudy"></div>
 </div>
 <div id="scannerBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">🔍 SAFE SCANNER</h3><p>Paste link or email FIRST. Do NOT click.</p><input id="scannerLink" placeholder="Paste link or email"><input id="scannerSender" placeholder="Sender email"><button style="background:#00ff88;color:#000;" onclick="scanMain()">SCAN NOW - ENTER</button><div id="scannerResult"></div></div>
 <div id="shareBox" class="scamBox hidden" style="border-color:#00ff88;"><h3>Share</h3><input id="shareLink" readonly><button style="background:#00ff88;color:#000;" onclick="copyShare()">COPY LINK - ENTER</button></div>
 <div class="quick">
-<button onclick="quickAsk('system master')">System Master</button>
+<button onclick="quickAsk('system level 2')">System Level 2</button>
+<button onclick="quickAsk('cyber master')">Cyber Master</button>
 <button onclick="quickAsk('story mode')">Story Mode</button>
-<button onclick="quickAsk('ultra quiz')">Ultra 40</button>
-<button onclick="quickAsk('scanner')">Scanner</button>
 </div>
 <div class="chat" id="chat"></div>
 <div class="inputBox">
@@ -160,45 +186,130 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 let chat=document.getElementById('chat');let inp=document.getElementById('inp');let voiceOn=true;let myName=localStorage.getItem('roxy_name')||'';let savedPin=localStorage.getItem('roxy_pin')||'';let history=JSON.parse(localStorage.getItem('roxy_history')||'[]');
 function openMenu(){ document.getElementById('sideMenu').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
 function closeMenu(){ document.getElementById('sideMenu').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
-function openFromMenu(id){ hideAll(); document.getElementById(id).classList.remove('hidden'); closeMenu(); if(id==='systemBox') renderSystemQuotes(); if(id==='storyBox') renderStories(); if(id==='videoBox') renderVideoStudy(); if(id==='newBox') renderNewStudy(); if(id==='megaBox') renderMegaStudy(); if(id==='ultraBox') renderUltraStudy(); if(id==='cmdBox') renderCmds(); if(id==='linuxBox') renderLinux(); if(id==='sharkBox') renderShark(); if(id==='pyBox') renderPy(); if(id==='careerBox') renderCareer(); if(id==='cyberBox') renderCyber(); if(id==='androidBox') renderAndroid(); if(id==='rootBox') renderRoot(); if(id==='histBox') renderHistory(); if(id==='shareBox') document.getElementById('shareLink').value=window.location.href; }
+function openFromMenu(id){ hideAll(); document.getElementById(id).classList.remove('hidden'); closeMenu(); if(id==='systemBox') renderSystemQuotes(); if(id==='system2Box'){ renderSystem2Quotes(); renderSystem2Study(); } if(id==='cyberMasterBox'){ renderCyberQuotes(); renderCyberMasterStudy(); } if(id==='storyBox') renderStories(); if(id==='videoBox') renderVideoStudy(); if(id==='newBox') renderNewStudy(); if(id==='megaBox') renderMegaStudy(); if(id==='ultraBox') renderUltraStudy(); if(id==='cmdBox') renderCmds(); if(id==='linuxBox') renderLinux(); if(id==='sharkBox') renderShark(); if(id==='pyBox') renderPy(); if(id==='careerBox') renderCareer(); if(id==='cyberBox') renderCyber(); if(id==='androidBox') renderAndroid(); if(id==='rootBox') renderRoot(); if(id==='histBox') renderHistory(); if(id==='shareBox') document.getElementById('shareLink').value=window.location.href; }
+// LEVEL 1
 let SYS_QUOTES=["Operating System is the boss of the computer. Without OS, computer cannot work.","CPU is the brain of the computer. It thinks and decides.","RAM is short memory. When you turn off computer, RAM forgets everything.","ROM is long memory. Even when you turn off computer, ROM still remembers.","Hard Disk is the store room. It keeps your photos, videos, and files.","Motherboard is the mother. All parts connect to the mother.","Kernel is the heart of the OS. It talks to hardware and software.","Driver is a translator. It helps computer talk to printer, mouse, and keyboard.","Software is what you cannot touch, like WhatsApp. Hardware is what you can touch, like phone.","System Update is like medicine. It fixes holes and makes system strong."];
 let SYS_QUIZ=[{q:'1. What is OS?',opts:['Boss of computer','A game','A phone'],ans:0,explain:'OS is boss.'},{q:'2. CPU?',opts:['Brain','Store room','Mother'],ans:0,explain:'CPU thinks.'},{q:'3. RAM?',opts:['Long memory','Short memory, forgets when off','Store room'],ans:1,explain:'RAM forgets.'},{q:'4. ROM?',opts:['Short memory','Long memory, remembers even when off','Game'],ans:1,explain:'ROM remembers.'},{q:'5. Hard Disk?',opts:['Brain','Store room for photos','Translator'],ans:1,explain:'Keeps files.'},{q:'6. Motherboard?',opts:['Mother, all parts connect','Brain','Translator'],ans:0,explain:'All parts connect.'},{q:'7. Kernel?',opts:['Heart of OS','Game','Store room'],ans:0,explain:'Talks to hardware.'},{q:'8. Driver?',opts:['Car driver','Translator for printer','Brain'],ans:1,explain:'Helps talk to printer.'},{q:'9. Software vs Hardware?',opts:['Software cannot touch, Hardware can touch','Both touch','Both cannot touch'],ans:0,explain:'WhatsApp software, phone hardware.'},{q:'10. Update?',opts:['Medicine, fixes holes','Deletes files','Makes slow'],ans:0,explain:'Update = Medicine.'},{q:'11. Windows?',opts:['Operating System','CPU','Hard Disk'],ans:0,explain:'Windows is OS.'},{q:'12. Android?',opts:['CPU','OS for phones','Printer'],ans:1,explain:'Android OS for phones.'},{q:'13. Linux?',opts:['Game','Operating System','Mouse'],ans:1,explain:'Linux is OS.'},{q:'14. BIOS?',opts:['First program that starts computer','Game','File'],ans:0,explain:'BIOS wakes computer.'},{q:'15. File?',opts:['Photo, document, video saved','CPU','Wire'],ans:0,explain:'File = Saved thing.'},{q:'16. Folder?',opts:['Box that keeps many files','CPU','Game'],ans:0,explain:'Folder = Box.'},{q:'17. Virus?',opts:['Bad software harms system','Good software','Driver'],ans:0,explain:'Virus harms.'},{q:'18. Antivirus?',opts:['Medicine to remove virus','Game','CPU'],ans:0,explain:'Antivirus is doctor.'},{q:'19. Password?',opts:['Key to enter system','File','Game'],ans:0,explain:'Password = Key.'},{q:'20. Backup?',opts:['Second copy','Deleting files','Virus'],ans:0,explain:'Backup = Second copy.'}];
-let sysIdx=0, sysScore=0;
-function renderSystemQuotes(){ document.getElementById('quotes').innerHTML = SYS_QUOTES.map((q,i)=>`<div class="toolCard" style="border-color:#00ff88;"><b style="color:#aaffaa;">Quote ${i+1}</b><br>"${q}"<br><button style="background:#ff00ff;color:#fff;" onclick="speakQuote(${i})">🔊 HEAR THIS QUOTE SPEAK</button></div>`).join(''); }
+// LEVEL 2 HARDER SYSTEM - NEW
+let SYS2_QUOTES=[
+"BIOS is the first worker. When you press power, BIOS wakes up computer, checks parts, then calls OS.",
+"Bootloader is the gate keeper. It opens the gate, lets OS enter.",
+"Partition is dividing one big house into small rooms. C drive, D drive are partitions.",
+"Cache is a small pocket. Computer keeps things you use every day in pocket, so it is fast to take.",
+"Swap / Virtual Memory is borrowing. When RAM is full, computer borrows space from Hard Disk.",
+"Task Manager is the list of workers. It shows who is working, who is sleeping, who is using too much.",
+"Safe Mode is emergency mode. Computer starts with only important parts, no extra apps.",
+"Registry is the big notebook of Windows. It writes down all settings.",
+"Firmware is software inside hardware. Like brain inside printer, inside mouse.",
+"Overheating is when computer gets too hot, like fever. Fan is like medicine to cool it."
+];
+let SYS2_QUIZ=[
+{q:'1. What is BIOS?',opts:['First worker, wakes computer, checks parts','A game','A file'],ans:0,explain:'STORY: BIOS is first worker, wakes up computer when you press power.'},
+{q:'2. What is Bootloader?',opts:['Gate keeper, opens gate, lets OS enter','A game','A virus'],ans:0,explain:'STORY: Gate keeper opens gate for OS.'},
+{q:'3. What is Partition?',opts:['Dividing big house into small rooms, C drive, D drive','A virus','A CPU'],ans:0,explain:'STORY: One house, many rooms. C, D are rooms.'},
+{q:'4. What is Cache?',opts:['Small pocket, keeps things you use every day, fast','Long memory','A virus'],ans:0,explain:'STORY: Pocket for things you use every day.'},
+{q:'5. Swap / Virtual Memory?',opts:['Borrowing space from Hard Disk when RAM full','Deleting files','A game'],ans:0,explain:'STORY: RAM full, borrow from Hard Disk.'},
+{q:'6. Task Manager?',opts:['List of workers, shows who uses too much','A game','A virus'],ans:0,explain:'STORY: List of workers.'},
+{q:'7. Safe Mode?',opts:['Emergency mode, only important parts','Game mode','Fast mode'],ans:0,explain:'STORY: Emergency mode, no extra apps.'},
+{q:'8. Registry?',opts:['Big notebook of Windows, all settings','A game','A file'],ans:0,explain:'STORY: Notebook writes all settings.'},
+{q:'9. Firmware?',opts:['Software inside hardware, brain inside printer','A game','A virus'],ans:0,explain:'STORY: Brain inside printer.'},
+{q:'10. Overheating?',opts:['Computer too hot, like fever, Fan cools it','Computer too cold','Computer fast'],ans:0,explain:'STORY: Fever, Fan is medicine.'},
+{q:'11. What is Driver in Level 2?',opts:['Translator, helps OS talk to printer','Car driver','A game'],ans:0,explain:'STORY: Translator.'},
+{q:'12. What is Kernel in Level 2?',opts:['Heart of OS, talks to hardware and software','A game','A file'],ans:0,explain:'STORY: Heart.'},
+{q:'13. 32-bit vs 64-bit?',opts:['64-bit can carry more, faster, bigger memory','Same','32-bit faster'],ans:0,explain:'STORY: Small truck vs big truck. Big truck carries more.'},
+{q:'14. What is SSD vs HDD?',opts:['SSD is fast, no moving parts. HDD is slow, has disk that spins','Same','HDD faster'],ans:0,explain:'STORY: SSD = Fast motorcycle. HDD = Old bicycle with spinning wheel.'},
+{q:'15. What is RAM vs ROM in Level 2?',opts:['RAM forgets when off, ROM remembers','Both forget','Both remember'],ans:0,explain:'STORY: RAM short memory, ROM long memory.'},
+{q:'16. What is IP Address?',opts:['House address of device','Phone number','Password'],ans:0,explain:'STORY: House address. 192.168.1.10.'},
+{q:'17. What is MAC Address?',opts:['Permanent ID of network card, like fingerprint','Password','IP'],ans:0,explain:'STORY: Fingerprint of network card, never changes.'},
+{q:'18. What is Port?',opts:['Door of computer, 80 = Website door, 443 = Secure door','A game','A file'],ans:0,explain:'STORY: House has many doors. Port 80 = Website door.'},
+{q:'19. What is Process?',opts:['One program running','A file','A virus'],ans:0,explain:'STORY: One worker working.'},
+{q:'20. What is Crash?',opts:['Program stops, falls down','Program fast','Program happy'],ans:0,explain:'STORY: Worker falls down, cannot work.'}
+];
+// CYBER MASTER HARDER - NEW
+let CYBER_QUOTES=[
+"Man-In-The-Middle: You send letter to friend. Stranger opens letter, reads, changes, closes. Friend thinks letter is from you.",
+"Honeypot: Farmer puts ONE yam outside, easy to steal. He hides behind tree, watches. Thief steals yam, farmer catches him.",
+"Botnet: One man controls 1,000 zombies. All attack one shop. Shop falls. One hacker controls 1,000 hacked computers.",
+"Rootkit: Thief hides under your bed. You check room, cannot see him because very deep.",
+"Logic Bomb: Bomb will explode Friday 12pm. It waits. Bad code waits for date, then attacks.",
+"Privilege Escalation: Student can only enter classroom. Principal can enter every room. Student finds Principals key, becomes Principal.",
+"Least Privilege: Cleaner needs toilet key, NOT vault key. Give only what they need for job.",
+"Pretexting: Thief calls: I am from MTN, send OTP. He is NOT from MTN. Fake story = Pretext.",
+"Zero Trust: Guard asks ID every time, even inside house, even if he knows you. Never trust, always check.",
+"MFA Fatigue: Someone knocks your door 100 times at night. You get tired, you open door just to stop knocking. Never approve login you did not start."
+];
+let CYBER_MASTER_QUIZ=[
+{q:'1. Man-In-The-Middle?',opts:['In road','Sits in middle, reads and changes messages','Calls you'],ans:1,explain:'STORY: Stranger opens letter, reads, changes, closes.'},
+{q:'2. Honeypot?',opts:['Honey pot','Fake computer to trap hackers','Virus'],ans:1,explain:'STORY: Trap yam. Farmer catches thief.'},
+{q:'3. Botnet?',opts:['Robot','Many hacked computers controlled by one hacker','New phone'],ans:1,explain:'STORY: One man, 1000 zombies.'},
+{q:'4. Rootkit?',opts:['Root plants','Game','Hides deep, antivirus cannot see'],ans:2,explain:'STORY: Thief under bed, very deep.'},
+{q:'5. Logic Bomb?',opts:['Real bomb','Waits for date then attacks','Firework'],ans:1,explain:'STORY: Bomb waits until Friday.'},
+{q:'6. Privilege Escalation?',opts:['Climbs ladder','Normal user becomes ADMIN','Runs fast'],ans:1,explain:'STORY: Student becomes Principal.'},
+{q:'7. Least Privilege?',opts:['Everyone ADMIN','No one','ONLY access needed for job'],ans:2,explain:'STORY: Cleaner gets toilet key, NOT vault key.'},
+{q:'8. Pretexting?',opts:['Sends text','Fake story to trick you','Calls police'],ans:1,explain:'STORY: I am from MTN, fake story.'},
+{q:'9. Zero Trust?',opts:['Trust everyone','Never trust, always check','Trust boss'],ans:1,explain:'STORY: Guard asks ID every time.'},
+{q:'10. MFA Fatigue?',opts:['Steals phone','Many MFA notifications until tired + Approve','Guesses password'],ans:1,explain:'STORY: Knocks door 100 times, you get tired, open door.'},
+{q:'11. SQL Injection?',opts:['Calls you','Bad code in form to steal data','Steals phone'],ans:1,explain:'STORY: Shop gives ALL bags because hacker says OR 1=1.'},
+{q:'12. XSS?',opts:['Breaks screen','Bad JavaScript in website','Virus'],ans:1,explain:'STORY: Bad note on board runs when you read it.'},
+{q:'13. Phishing vs Spear Phishing?',opts:['Same','Phishing = Many people, Spear = ONE person with real name','Phishing = One, Spear = Many'],ans:1,explain:'STORY: Net for many fish vs Spear for ONE big fish.'},
+{q:'14. Vishing vs Smishing?',opts:['Same','Vishing = Voice Call, Smishing = SMS Text','Vishing = SMS, Smishing = Voice'],ans:1,explain:'STORY: V = Voice, S = SMS.'},
+{q:'15. Baiting?',opts:['Fishing','Leaves USB with malware, curiosity is bait','Game'],ans:1,explain:'STORY: Sweet USB on ground, you pick it, plug it.'},
+{q:'16. Tailgating?',opts:['Instagram','Follows through secure door behind you','Runs behind'],ans:1,explain:'STORY: Thief walks close behind you through secure door.'},
+{q:'17. CIA Triad?',opts:['Central Intelligence','Confidentiality, Integrity, Availability','Confidential Important'],ans:1,explain:'STORY: Diary. Only you read, No one changes, Always there.'},
+{q:'18. SIEM?',opts:['Phone','Collects logs, alerts SOC','Virus'],ans:1,explain:'STORY: CCTV in big mall, one guard watches all cameras.'},
+{q:'19. Vuln vs Threat vs Risk?',opts:['Same','Hole, Someone who uses hole, Chance + damage','Risk = Hole'],ans:1,explain:'STORY: Hole in wall, Thief who uses hole, Chance + damage.'},
+{q:'20. Pen Testing?',opts:['Illegal','No permission','Legal with permission'],ans:2,explain:'STORY: Ask owner: Can I try to break door to test? Owner says Yes = Legal.'}
+];
+let sysIdx=0, sysScore=0, sys2Idx=0, sys2Score=0, cyberMIdx=0, cyberMScore=0;
+function renderSystemQuotes(){ document.getElementById('quotes').innerHTML = SYS_QUOTES.map((q,i)=>`<div class="toolCard" style="border-color:#00ff88;"><b>Quote ${i+1}</b><br>"${q}"<br><button style="background:#ff00ff;color:#fff;" onclick="speakQuote(${i})">🔊 HEAR THIS QUOTE</button></div>`).join(''); }
 function speakQuote(i){ speak(SYS_QUOTES[i]); }
-function speakAllQuotes(){ speak("System Master Quotes. " + SYS_QUOTES.join(" ")); }
+function speakAllQuotes(){ speak("System Level 1 Quotes. " + SYS_QUOTES.join(" ")); }
 function startSystemQuiz(){ sysIdx=0; sysScore=0; showSysQ(); }
-function showSysQ(){ let a=document.getElementById('systemQuizArea'); if(sysIdx>=SYS_QUIZ.length){ a.innerHTML=`<h2>You scored ${sysScore} / 20</h2><p>${sysScore===20?"PERFECT! SYSTEM MASTER!":sysScore>=15?"Great! Almost Master!":"Good try. Learn quotes again today, test again tomorrow."}</p><button onclick="startSystemQuiz()">TRY AGAIN - ENTER</button>`; return; } let q=SYS_QUIZ[sysIdx]; a.innerHTML=`<b>Question ${sysIdx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerSys(${i})">${i+1}. ${o}</button>`).join(''); }
+function showSysQ(){ let a=document.getElementById('systemQuizArea'); if(sysIdx>=SYS_QUIZ.length){ a.innerHTML=`<h2>You scored ${sysScore} / 20</h2><button onclick="startSystemQuiz()">TRY AGAIN - ENTER</button>`; return; } let q=SYS_QUIZ[sysIdx]; a.innerHTML=`<b>Question ${sysIdx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerSys(${i})">${i+1}. ${o}</button>`).join(''); }
 function answerSys(i){ let q=SYS_QUIZ[sysIdx]; if(i===q.ans){ sysScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } sysIdx++; showSysQ(); }
-let STORIES=[{n:'12. Man-In-The-Middle',story:'You send letter to friend. Stranger opens letter, reads, changes, closes. Friend thinks letter is from you.',remember:'Remember: Stranger in middle.'},{n:'13. Honeypot',story:'Farmer puts ONE yam outside, easy to steal. He hides behind tree, watches. Thief steals yam, farmer catches him.',remember:'Remember: Trap yam.'},{n:'14. Botnet',story:'One man controls 1,000 zombies. All attack one shop. Shop falls.',remember:'Remember: One hacker, many zombies.'},{n:'15. Rootkit',story:'Thief hides under your bed. You check room, cannot see him because very deep.',remember:'Remember: Thief under bed.'},{n:'16. Logic Bomb',story:'Bomb will explode Friday 12pm. It waits. Bad code waits for date.',remember:'Remember: Bomb waits for date.'},{n:'17. Privilege Escalation',story:'Student can only enter classroom. Principal can enter every room. Student finds Principals key, becomes Principal.',remember:'Remember: Student becomes Principal.'},{n:'18. Least Privilege',story:'Cleaner needs toilet key, NOT vault key. Cashier needs cash box key, NOT vault key.',remember:'Remember: Cleaner gets toilet key, NOT vault key.'},{n:'19. Pretexting',story:'Thief calls: I am from MTN, send OTP. He is NOT from MTN. Fake story = Pretext.',remember:'Remember: Fake story.'}];
-let DEFAULT_CMDS=[{t:'Nmap Scan',c:'nmap 192.168.1.1',d:'Check ports.'},{t:'Wireshark',c:'wireshark',d:'Capture.'},{t:'Python Print',c:'print("Hello Roland")',d:'Show text.'}];
-let TROUBLE=[{n:'1. Disk Full',sym:'No space',cmds:'df -h'},{n:'2. High CPU',sym:'Slow',cmds:'top'},{n:'3. High Memory',sym:'Crashing',cmds:'free -h'},{n:'4. Cannot SSH',sym:'Refused',cmds:'sudo systemctl status ssh'},{n:'5. Port In Use',sym:'In use',cmds:'sudo ss -tlnp | grep 8080'}];
-let SHARK=[{n:'1. Capture',what:'Capture packets.',filter:'wireshark'},{n:'2. HTTP',what:'No lock.',filter:'http'},{n:'3. TLS',what:'Lock.',filter:'tls'},{n:'4. DNS',what:'Translate.',filter:'dns'},{n:'5. IP',what:'One device.',filter:'ip.addr == 192.168.1.10'}];
-let PY=[{n:'1. Print',what:'Show text.',code:'print("Hello Roland")'},{n:'2. Variables',what:'Box.',code:'name = "Roland"'},{n:'3. Input',what:'Ask user.',code:'name = input("Your name? ")'},{n:'4. If Else',what:'Decision.',code:'if age >= 18:\n  print("Adult")'}];
-let CAREER=[{n:'1. OS',items:'Linux | Windows',what:'Main system.'},{n:'2. Networking',items:'Wireshark | DNS',what:'How computers talk.'},{n:'3. Programming',items:'Python',what:'For SOC.'}];
-let CYBER=[{n:'1. Scanning',items:'OpenVAS',what:'Find weakness.'},{n:'2. Pen Test',items:'Wireshark',what:'Legal test.'}];
-let ANDROID=[{n:'1. bootloader',what:'Starts hardware. First program.'},{n:'2. boot',what:'Kernel. Brain of Android.'},{n:'3. system',what:'OS. Android system.'},{n:'4. userdata',what:'Your photos, videos, apps. Your files.'},{n:'5. recovery',what:'Emergency mode. Fix phone.'},{n:'6. cache',what:'Temp files. Can delete.'},{n:'7. radio',what:'SIM, network, calls.'},{n:'8. splash',what:'First logo when phone starts.'}];
-let ROOT=[{n:'1. Locked Bootloader',what:'Locked, needs flaw to unlock. Like locked door.'},{n:'2. adbd',what:'adbd as root = RED FLAG. Danger! Hacker can control.'},{n:'3. Rooting',what:'Getting ADMIN power on phone. Like becoming Principal.'},{n:'4. S-ON',what:'Security ON. Cannot change system.'},{n:'5. S-OFF',what:'Security OFF. Can change system. Dangerous.'}];
-let VIDEO_QUIZ=[{q:'1. Trojan?',opts:['Virus','Trojan Horse','Firewall'],ans:1,explain:'STORY: Game looks good, inside is thief.'},{q:'2. Malware?',opts:['Malware','Hardware','Update'],ans:0,explain:'STORY: Bad software.'},{q:'3. Human Error?',opts:['Fast Internet','Good Password','Human Error'],ans:2,explain:'STORY: Person clicks bad link.'},{q:'4. Encryption?',opts:['Deletes','Makes unreadable','Makes public'],ans:1,explain:'STORY: Secret code.'},{q:'5. Social Engineering?',opts:['Social Engineering','Brute Force','DDoS'],ans:0,explain:'STORY: Tricks YOU.'},{q:'6. VPN?',opts:['Faster','Charge','Encrypt + mask IP'],ans:2,explain:'STORY: Private tunnel.'},{q:'7. GDPR?',opts:['Good Rule','General Data Protection Regulation','Device Rule'],ans:1,explain:'STORY: Law protects data.'},{q:'8. GDPR purpose?',opts:['Sell data','Protect personal data','Track'],ans:1,explain:'STORY: Ask permission.'},{q:'9. Whistleblowing?',opts:['Game','Deleting','Reporting wrongdoing'],ans:2,explain:'STORY: Tell boss about stealing.'},{q:'10. First antivirus?',opts:['Reaper 1972','Norton 1990','McAfee 1987'],ans:0,explain:'STORY: Reaper catches Creeper.'}];
-let NEW_QUIZ=[{q:'1. 2FA?',opts:['One password','Password + OTP','No password'],ans:1,explain:'STORY: Door has 2 locks.'},{q:'2. Firewall?',opts:['Blocks bad, allows good','Faster','Deletes viruses'],ans:0,explain:'STORY: Guard at gate.'},{q:'3. Strong Password?',opts:['123456','Your name','Long + letters + numbers + symbols'],ans:2,explain:'STORY: Iron door.'},{q:'4. Ransomware?',opts:['Game','Locks files + asks money','Free antivirus'],ans:1,explain:'STORY: Thief locks house.'},{q:'5. Spyware?',opts:['Watch movies','Secretly watches you','Camera app'],ans:1,explain:'STORY: Hides in room, watches you.'}];
-let MEGA_QUIZ=[{q:'12. Man-In-Middle?',opts:['In road','Sits in middle, reads messages','Calls you'],ans:1,explain:'STORY: Stranger opens letter.'},{q:'13. Honeypot?',opts:['Honey pot','Fake computer to trap hackers','Virus'],ans:1,explain:'STORY: Trap yam.'},{q:'14. Botnet?',opts:['Robot','Many hacked computers controlled by one hacker','New phone'],ans:1,explain:'STORY: 1000 zombies.'},{q:'15. Rootkit?',opts:['Root plants','Game','Hides deep, antivirus cannot see'],ans:2,explain:'STORY: Thief under bed.'}];
-let ULTRA_QUIZ=[{q:'1. MITRE?',opts:['Antivirus','List of hacker tricks','Virus'],ans:1,explain:'STORY: Book of thief tricks.'},{q:'2. Threat Intel?',opts:['Info about new attacks','Phone app','Hacker tool'],ans:0,explain:'STORY: Weather forecast.'},{q:'3. Zero Trust?',opts:['Trust everyone','Never trust, always check','Trust boss'],ans:1,explain:'STORY: Guard asks ID every time.'}];
+function renderSystem2Quotes(){ document.getElementById('quotes2').innerHTML = SYS2_QUOTES.map((q,i)=>`<div class="toolCard" style="border-color:#ffaa00;"><b style="color:#ffcc00;">Level 2 Quote ${i+1}</b><br>"${q}"<br><button style="background:#ff00ff;color:#fff;" onclick="speakQuote2(${i})">🔊 HEAR THIS QUOTE</button></div>`).join(''); }
+function speakQuote2(i){ speak(SYS2_QUOTES[i]); }
+function speakAllQuotes2(){ speak("System Level 2 Quotes. " + SYS2_QUOTES.join(" ")); }
+function renderSystem2Study(){ document.getElementById('system2Study').innerHTML = SYS2_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function startSystem2Quiz(){ sys2Idx=0; sys2Score=0; showSys2Q(); }
+function showSys2Q(){ let a=document.getElementById('system2QuizArea'); if(sys2Idx>=SYS2_QUIZ.length){ a.innerHTML=`<h2>You scored ${sys2Score} / 20</h2><p>${sys2Score===20?"PERFECT! LEVEL 2 MASTER!":sys2Score>=15?"Great! Almost Master!":"Good try. Learn quotes again today, test again tomorrow."}</p><button onclick="startSystem2Quiz()">TRY AGAIN - ENTER</button>`; return; } let q=SYS2_QUIZ[sys2Idx]; a.innerHTML=`<b>Question ${sys2Idx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerSys2(${i})">${i+1}. ${o}</button>`).join(''); }
+function answerSys2(i){ let q=SYS2_QUIZ[sys2Idx]; if(i===q.ans){ sys2Score++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } sys2Idx++; showSys2Q(); }
+function renderCyberQuotes(){ document.getElementById('cyberQuotes').innerHTML = CYBER_QUOTES.map((q,i)=>`<div class="toolCard" style="border-color:#ff0055;"><b style="color:#ff88aa;">Cyber Quote ${i+1}</b><br>"${q}"<br><button style="background:#ff00ff;color:#fff;" onclick="speakCyberQuote(${i})">🔊 HEAR THIS QUOTE</button></div>`).join(''); }
+function speakCyberQuote(i){ speak(CYBER_QUOTES[i]); }
+function speakAllCyberQuotes(){ speak("Cyber Master Quotes. " + CYBER_QUOTES.join(" ")); }
+function renderCyberMasterStudy(){ document.getElementById('cyberMasterStudy').innerHTML = CYBER_MASTER_QUIZ.map(q=>`<div class="storyBox" style="border-color:#ff0055;"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
+function startCyberMasterQuiz(){ cyberMIdx=0; cyberMScore=0; showCyberMQ(); }
+function showCyberMQ(){ let a=document.getElementById('cyberMasterQuizArea'); if(cyberMIdx>=CYBER_MASTER_QUIZ.length){ a.innerHTML=`<h2>You scored ${cyberMScore} / 20</h2><p>${cyberMScore===20?"PERFECT! CYBER MASTER!":cyberMScore>=15?"Great! Almost Master!":"Good try. Learn quotes again today, test again tomorrow."}</p><button onclick="startCyberMasterQuiz()">TRY AGAIN - ENTER</button>`; return; } let q=CYBER_MASTER_QUIZ[cyberMIdx]; a.innerHTML=`<b>Question ${cyberMIdx+1} / 20</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerCyberM(${i})">${i+1}. ${o}</button>`).join(''); }
+function answerCyberM(i){ let q=CYBER_MASTER_QUIZ[cyberMIdx]; if(i===q.ans){ cyberMScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]+". "+q.explain); } cyberMIdx++; showCyberMQ(); }
+let STORIES=[{n:'12. Man-In-The-Middle',story:'You send letter to friend. Stranger opens letter, reads, changes, closes.',remember:'Remember: Stranger in middle.'},{n:'13. Honeypot',story:'Farmer puts ONE yam outside, easy to steal. He hides, watches. Thief steals yam, farmer catches him.',remember:'Remember: Trap yam.'},{n:'14. Botnet',story:'One man controls 1,000 zombies. All attack one shop.',remember:'Remember: One hacker, many zombies.'},{n:'15. Rootkit',story:'Thief hides under your bed. Very deep, cannot see.',remember:'Remember: Thief under bed.'},{n:'16. Logic Bomb',story:'Bomb will explode Friday 12pm. It waits.',remember:'Remember: Bomb waits.'},{n:'17. Privilege Escalation',story:'Student finds Principals key, becomes Principal.',remember:'Remember: Student becomes Principal.'},{n:'18. Least Privilege',story:'Cleaner gets toilet key, NOT vault key.',remember:'Remember: Cleaner toilet key.'},{n:'19. Pretexting',story:'Thief calls: I am from MTN, send OTP. Fake story.',remember:'Remember: Fake story.'}];
+let DEFAULT_CMDS=[{t:'Nmap Scan',c:'nmap 192.168.1.1',d:'Check ports.'},{t:'Wireshark',c:'wireshark',d:'Capture.'}];
+let TROUBLE=[{n:'1. Disk Full',sym:'No space',cmds:'df -h'},{n:'2. High CPU',sym:'Slow',cmds:'top'}];
+let SHARK=[{n:'1. Capture',what:'Capture packets.',filter:'wireshark'},{n:'2. HTTP',what:'No lock.',filter:'http'}];
+let PY=[{n:'1. Print',what:'Show text.',code:'print("Hello Roland")'}];
+let CAREER=[{n:'1. OS',items:'Linux | Windows',what:'Main system.'}];
+let CYBER=[{n:'1. Scanning',items:'OpenVAS',what:'Find weakness.'}];
+let ANDROID=[{n:'1. bootloader',what:'Starts hardware.'},{n:'2. boot',what:'Kernel.'},{n:'3. system',what:'OS.'},{n:'4. userdata',what:'Your photos.'},{n:'5. recovery',what:'Emergency mode.'},{n:'6. cache',what:'Temp files.'},{n:'7. radio',what:'SIM network.'},{n:'8. splash',what:'First logo.'}];
+let ROOT=[{n:'1. Locked Bootloader',what:'Locked, needs flaw.'},{n:'2. adbd',what:'adbd as root = RED FLAG.'},{n:'3. Rooting',what:'Getting ADMIN power.'}];
+let VIDEO_QUIZ=[{q:'1. Trojan?',opts:['Virus','Trojan Horse','Firewall'],ans:1,explain:'STORY: Game looks good, inside is thief.'},{q:'2. Malware?',opts:['Malware','Hardware','Update'],ans:0,explain:'STORY: Bad software.'}];
+let NEW_QUIZ=[{q:'1. 2FA?',opts:['One password','Password + OTP','No password'],ans:1,explain:'STORY: Door has 2 locks.'}];
+let MEGA_QUIZ=[{q:'12. Man-In-Middle?',opts:['In road','Sits in middle, reads messages','Calls you'],ans:1,explain:'STORY: Stranger opens letter.'}];
+let ULTRA_QUIZ=[{q:'1. MITRE?',opts:['Antivirus','List of hacker tricks','Virus'],ans:1,explain:'STORY: Book of thief tricks.'}];
 let myCmds=JSON.parse(localStorage.getItem('roxy_cmds')||'[]');
 let videoIdx=0,videoScore=0,newIdx=0,newScore=0,megaIdx=0,megaScore=0,ultraIdx=0,ultraScore=0,ultraTimer=null,ultraTimeLeft=30,ultraTimerSetting=30;
 function allCmds(){ return [...DEFAULT_CMDS,...myCmds]; }
-window.onload=function(){ updateHistCount(); renderStories(); renderSystemQuotes(); renderVideoStudy(); renderNewStudy(); renderMegaStudy(); renderUltraStudy(); if(myName) showChat(true); };
+window.onload=function(){ updateHistCount(); renderStories(); renderSystemQuotes(); renderSystem2Quotes(); renderSystem2Study(); renderCyberQuotes(); renderCyberMasterStudy(); renderVideoStudy(); renderNewStudy(); renderMegaStudy(); renderUltraStudy(); if(myName) showChat(true); };
 function doLogin(){ let n=document.getElementById('nameInput').value.trim(); let p=document.getElementById('pinInput').value.trim(); if(!n){alert('Type name');return;} if(!p||p.length<4){alert('Create PIN');return;} if(savedPin&&savedPin!==p){alert('Wrong PIN');return;} myName=n; localStorage.setItem('roxy_name',n); localStorage.setItem('roxy_pin',p); showChat(false); }
 function resetPin(){ if(!confirm('Reset PIN?'))return; localStorage.removeItem('roxy_pin'); localStorage.removeItem('roxy_name'); location.reload(); }
 function doLogout(){ localStorage.removeItem('roxy_name'); localStorage.removeItem('roxy_pin'); location.reload(); }
-function showChat(isBack){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('chatScreen').classList.remove('hidden'); document.getElementById('statusText').innerText='Online - Welcome '+myName+' - Tap ☰ Menu'; chat.innerHTML=''; addMsg(isBack?`Welcome back, ${myName}. NEW: ENTER buttons everywhere! Tap ☰ Menu. System Master INSIDE!`:`Hi ${myName}. I am ROXY v7.8 All Together. Tap ☰ Menu on top.`, 'roxy'); }
+function showChat(isBack){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('chatScreen').classList.remove('hidden'); document.getElementById('statusText').innerText='Online - Welcome '+myName+' - Tap ☰ Menu'; chat.innerHTML=''; addMsg(isBack?`Welcome back, ${myName}. NEW: Level 2 + Cyber Master! 1+2+3 All Together!`:`Hi ${myName}. I am ROXY v7.9 Master. Tap ☰ Menu.`, 'roxy'); }
 function toggleVoice(){ voiceOn=!voiceOn; let b=document.getElementById('voiceBtn'); b.innerText=voiceOn?'Voice: ON':'Voice: OFF'; }
 function cleanForSpeech(t){ return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); }
 function speak(text){ if(!voiceOn) return; if(!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(cleanForSpeech(text)); window.speechSynthesis.speak(u); }
 function startMic(){ if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){ alert("Type instead."); return; } let Rec=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=new Rec(); rec.lang='en-US'; rec.onresult=(e)=>{ inp.value=e.results[0][0].transcript; send(); }; rec.start(); }
 function quickAsk(t){ inp.value=t; send(); }
-function hideAll(){ ['systemBox','storyBox','scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','phishBox','careerBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox','ultraBox','scannerBox','shareBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
+function hideAll(){ ['systemBox','system2Box','cyberMasterBox','storyBox','scamBox','histBox','cmdBox','linuxBox','sharkBox','pyBox','phishBox','careerBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','videoBox','newBox','megaBox','ultraBox','scannerBox','shareBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
 function copyShare(){ let v=document.getElementById('shareLink'); v.select(); document.execCommand('copy'); alert('Link Copied.'); }
-function analyzeText(text,sender){ let low=text.toLowerCase(); let score=0; let flags=[]; let checks=[['urgent',25,'Urgent'],['blocked',20,'Blocked'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['verify',20,'Verify now'],['click here',20,'Click here']]; checks.forEach(c=>{ if(low.includes(c[0])){ score+=c[1]; flags.push(c[2]); } }); if((sender||'').toLowerCase().includes('.xyz')){ score+=30; flags.push('Strange sender'); } if(low.includes('.xyz')){ score+=25; flags.push('Strange domain'); } if(score>100) score=100; let verdict=score>=60?"HIGH RISK - DO NOT CLICK":score>=30?"MEDIUM RISK":"LOW RISK"; let color=score>=60?"#ff5555":score>=30?"#ffaa00":"#00ff88"; return {score,flags,verdict,color}; }
+function analyzeText(text,sender){ let low=text.toLowerCase(); let score=0; let flags=[]; let checks=[['urgent',25,'Urgent'],['blocked',20,'Blocked'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['verify',20,'Verify now']]; checks.forEach(c=>{ if(low.includes(c[0])){ score+=c[1]; flags.push(c[2]); } }); if((sender||'').toLowerCase().includes('.xyz')){ score+=30; flags.push('Strange sender'); } if(low.includes('.xyz')){ score+=25; flags.push('Strange domain'); } if(score>100) score=100; let verdict=score>=60?"HIGH RISK":score>=30?"MEDIUM RISK":"LOW RISK"; let color=score>=60?"#ff5555":score>=30?"#ffaa00":"#00ff88"; return {score,flags,verdict,color}; }
 function scanMain(){ let txt=document.getElementById('scannerLink').value.trim(); let sender=document.getElementById('scannerSender').value.trim(); if(!txt){alert('Paste first');return;} let r=analyzeText(txt,sender); document.getElementById('scannerResult').innerHTML=`<b style="color:${r.color}">${r.score}/100 - ${r.verdict}</b><br>${r.flags.join('<br>')}`; }
 function renderStories(){ let q=(document.getElementById('storySearch').value||'').toLowerCase(); let l=document.getElementById('storyList'); let f=STORIES.filter(x=>(x.n+x.story).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="storyBox"><b>${x.n}</b><br>${x.story}<br><b style="color:#00ff88;">${x.remember}</b><br><button style="background:#ff00ff;color:#fff;" onclick="speak('${x.remember}')">🔊 HEAR</button></div>`).join(''); }
 function renderVideoStudy(){ let el=document.getElementById('videoStudy'); if(!el) return; el.innerHTML=VIDEO_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
@@ -207,7 +318,7 @@ function renderMegaStudy(){ let el=document.getElementById('megaStudy'); if(!el)
 function renderUltraStudy(){ let el=document.getElementById('ultraStudy'); if(!el) return; el.innerHTML=ULTRA_QUIZ.map(q=>`<div class="storyBox"><b>${q.q}</b><br><b style="color:#00ff88;">Answer: ${q.opts[q.ans]}</b><br>${q.explain}</div>`).join(''); }
 function setUltraTime(s){ ultraTimerSetting=s; document.getElementById('ultraTimerSetting').innerText="Current Timer: "+(s===0?"OFF":s+" seconds"); }
 function startVideoQuiz(){ videoIdx=0; videoScore=0; showVideoQ(); }
-function showVideoQ(){ let a=document.getElementById('videoQuizArea'); if(videoIdx>=VIDEO_QUIZ.length){ a.innerHTML=`<h2>${videoScore} / 10</h2><button onclick="startVideoQuiz()">PLAY AGAIN - ENTER</button>`; return; } let q=VIDEO_QUIZ[videoIdx]; a.innerHTML=`<b>Question ${videoIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerVideo(${i})">${i+1}. ${o}</button>`).join(''); }
+function showVideoQ(){ let a=document.getElementById('videoQuizArea'); if(videoIdx>=VIDEO_QUIZ.length){ a.innerHTML=`<h2>${videoScore}</h2><button onclick="startVideoQuiz()">PLAY AGAIN - ENTER</button>`; return; } let q=VIDEO_QUIZ[videoIdx]; a.innerHTML=`<b>Question ${videoIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerVideo(${i})">${i+1}. ${o}</button>`).join(''); }
 function answerVideo(i){ let q=VIDEO_QUIZ[videoIdx]; if(i===q.ans){ videoScore++; speak("Correct."); alert("Correct! "+q.explain); } else { alert("Wrong. Correct: "+(q.ans+1)+". "+q.opts[q.ans]); } videoIdx++; showVideoQ(); }
 function startNewQuiz(){ newIdx=0; newScore=0; showNewQ(); }
 function showNewQ(){ let a=document.getElementById('newQuizArea'); if(newIdx>=NEW_QUIZ.length){ a.innerHTML=`<h2>${newScore}</h2><button onclick="startNewQuiz()">PLAY AGAIN - ENTER</button>`; return; } let q=NEW_QUIZ[newIdx]; a.innerHTML=`<b>Question ${newIdx+1}</b><br><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerNew(${i})">${i+1}. ${o}</button>`).join(''); }
@@ -235,10 +346,10 @@ function renderPy(){ let q=(document.getElementById('pySearch').value||'').toLow
 function renderCareer(){ let q=(document.getElementById('careerSearch').value||'').toLowerCase(); let l=document.getElementById('careerList'); let f=CAREER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join(''); }
 function renderCyber(){ let q=(document.getElementById('cyberSearch').value||'').toLowerCase(); let l=document.getElementById('cyberList'); let f=CYBER.filter(x=>(x.n+x.items+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.items}<br>${x.what}</div>`).join(''); }
 function renderAndroid(){ let q=(document.getElementById('androidSearch').value||'').toLowerCase(); let l=document.getElementById('androidList'); let f=ANDROID.filter(x=>(x.n+x.what).toLowerCase().includes(q)); l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
-function renderRoot(){ let q=(document.getElementById('rootSearch').value||'').toLowerCase(); let l=document.getElementById('rootList'); if(!q){ l.innerHTML=ROOT.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); return; } let f=ROOT.filter(x=>(x.n+x.what).toLowerCase().includes(q)); if(f.length===0){ l.innerHTML=`<div class="toolCard"><b>No result for "${q}"</b><br>Try: adbd, locked, rooting, s-on, s-off<br><button style="background:#00ff88;color:#000;" onclick="document.getElementById('rootSearch').value='';renderRoot()">SHOW ALL - ENTER</button></div>`; return; } l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
+function renderRoot(){ let q=(document.getElementById('rootSearch').value||'').toLowerCase(); let l=document.getElementById('rootList'); if(!q){ l.innerHTML=ROOT.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); return; } let f=ROOT.filter(x=>(x.n+x.what).toLowerCase().includes(q)); if(f.length===0){ l.innerHTML=`<div class="toolCard"><b>No result for "${q}"</b><br>Try: adbd, locked, rooting<br><button style="background:#00ff88;color:#000;" onclick="document.getElementById('rootSearch').value='';renderRoot()">SHOW ALL - ENTER</button></div>`; return; } l.innerHTML=f.map(x=>`<div class="toolCard"><b>${x.n}</b><br>${x.what}</div>`).join(''); }
 function addMsg(text,who){ let d=document.createElement('div'); d.className='msg '+who; d.innerHTML=`<b>${who==='me'?myName:'ROXY'}:</b> ${text}<span class="time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
 function send(){ let t=inp.value.trim(); if(!t) return; addMsg(t,'me'); inp.value=''; setTimeout(()=>{ let ans=getReply(t); addMsg(ans,'roxy'); speak(ans); },500); }
-function getReply(text){ let t=text.toLowerCase(); if(t.includes('system')) return `System Master is INSIDE! Tap ☰ Menu, then System Master. CPU is brain, RAM is short memory.`; if(t.includes('story')) return `Story Mode: Tap ☰ Menu, then Story Mode. Stories like yam, letter, zombies.`; if(t.includes('menu')) return `Menu is like Facebook! Tap ☰ on top right. Small list on one side. More space!`; if(t.includes('enter')) return `ENTER buttons are everywhere now! Green SEARCH button under search, Yellow ENTER button in chat.`; if(t.includes('thank')) return `You are welcome, ${myName}. You design ROXY with me!`; if(t==="hi"||t==="hello") return `Hi ${myName}. Tap ☰ Menu on top!`; return `Tap ☰ Menu on top. Ask me: system master, story mode, enter.`; }
+function getReply(text){ let t=text.toLowerCase(); if(t.includes('level 2')) return `Level 2 is HARDER System! Tap ☰ Menu, then System Master LEVEL 2. BIOS, Bootloader, Partition, Cache, Swap. Learn today, test tomorrow.`; if(t.includes('cyber master')) return `Cyber Master is HARDER Cyber! Tap ☰ Menu, then Cyber Master. The 8 you circled: Honeypot, Botnet, Rootkit, Man-In-Middle, Logic Bomb, Privilege, Least Privilege, Pretexting.`; if(t.includes('system')) return `You have Level 1 Easy (you passed 20/20) + Level 2 Harder. Tap ☰ Menu.`; if(t.includes('thank')) return `You are welcome, ${myName}. You are now Master!`; if(t==="hi"||t==="hello") return `Hi ${myName}. Tap ☰ Menu!`; return `Tap ☰ Menu. Ask me: system level 2, cyber master.`; }
 </script>
 </body>
 </html>
