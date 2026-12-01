@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROXY v8.6 ALL TOGETHER CLEAN</title>
+<title>ROXY v8.7 ALL TOGETHER + MY LEARNING</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; display: flex; flex-direction: column; }
@@ -54,18 +54,18 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 .timerBox { background: #ff0000; color: #fff; padding: 10px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; margin-top: 8px; }
 .timerBox.safe { background: #00ff88; color: #000; }
 .badge { background: #00ff88; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; display: inline-block; margin: 4px 0; }
-.copyBtn { background: #222 !important; color: #00ff88 !important; font-size: 12px !important; padding: 6px !important; margin-top: 4px !important; }
 .exampleBtn { background: #111 !important; color: #fff !important; border: 1px solid #555 !important; font-size: 12px !important; text-align: left !important; padding: 8px !important; }
 </style>
 </head>
 <body>
 <div class="header">
-<div><h1>ROXY <span>CHAT</span></h1><p id="statusText">Online - v8.6 ALL REAL CLEAN</p></div>
+<div><h1>ROXY <span>CHAT</span></h1><p id="statusText">Online - v8.7 ALL REAL + MY LEARNING</p></div>
 <div style="display:flex;gap:6px;"><button class="voiceBtn" id="voiceBtn" onclick="toggleVoice()">Voice: ON</button><button class="menuBtn" onclick="openMenu()">Menu</button></div>
 </div>
 <div id="overlay" class="overlay" onclick="closeMenu()"></div>
 <div id="sideMenu" class="sideMenu">
-<h2>ROXY Menu</h2><p>ALL TOGETHER - ALL REAL 40!</p>
+<h2>ROXY Menu</h2><p>ALL TOGETHER - ALL REAL 40 + MY LEARNING!</p>
+<button onclick="openFromMenu('learnBox')"><b>📚</b> My Learning - Wireshark</button>
 <button onclick="openFromMenu('systemBox')"><b>💻</b> System Level 1</button>
 <button onclick="openFromMenu('sharkBox')"><b>🦈</b> Wireshark - 40 REAL</button>
 <button onclick="openFromMenu('pyBox')"><b>🐍</b> Python - 40 REAL</button>
@@ -99,6 +99,7 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 <button class="resetBtn" onclick="resetPin()">Forgot PIN? Tap to Reset</button>
 </div>
 <div id="chatScreen" class="hidden" style="display:flex;flex-direction:column;flex:1;">
+<div id="learnBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">My Learning - Wireshark - By Roland</h3><p style="font-size:12px;">I learned this myself! From not knowing n: to reading SYN-ACK!</p><input id="learnSearch" placeholder="Search my learning..." oninput="renderLearn()"><button class="searchEnter" onclick="renderLearn()">SEARCH - ENTER</button><button style="background:#222;color:#00ff88;" onclick="document.getElementById('learnSearch').value='';renderLearn()">SHOW ALL 7 - ENTER</button><div id="learnList"></div></div>
 <div id="systemBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">SYSTEM LEVEL 1</h3><span class="badge">YOU GOT 20/20</span><div id="quotes"></div><button style="background:#ff00ff;color:#fff;" onclick="speakAllQuotes()">SPEAK ALL QUOTES</button><h3 style="color:#ff8888;margin-top:14px;">TEST</h3><div id="systemQuizArea"></div><button style="background:#ff0000;color:#fff;" onclick="startSystemQuiz()">START LEVEL 1 TEST - ENTER</button></div>
 <div id="sharkBox" class="scamBox hidden" style="border-color:#00ffff;"><h3 style="color:#00ffff;">Wireshark - 40 REAL</h3><input id="sharkSearch" placeholder="Search wireshark..." oninput="renderShark()"><button class="searchEnter" onclick="renderShark()">SEARCH - ENTER</button><button style="background:#222;color:#00ffff;" onclick="document.getElementById('sharkSearch').value='';renderShark()">SHOW ALL 40 - ENTER</button><div id="sharkList"></div></div>
 <div id="pyBox" class="scamBox hidden" style="border-color:#ffdd00;"><h3 style="color:#ffdd00;">Python - 40 REAL</h3><input id="pySearch" placeholder="Search python..." oninput="renderPy()"><button class="searchEnter" onclick="renderPy()">SEARCH - ENTER</button><button style="background:#222;color:#ffdd00;" onclick="document.getElementById('pySearch').value='';renderPy()">SHOW ALL 40 - ENTER</button><div id="pyList"></div></div>
@@ -139,8 +140,8 @@ body { background: #0a0a0a; color: #fff; font-family: Arial; height: 100vh; disp
 var chat=document.getElementById('chat');var inp=document.getElementById('inp');var voiceOn=true;var myName=localStorage.getItem('roxy_name')||'';var savedPin=localStorage.getItem('roxy_pin')||'';var history=JSON.parse(localStorage.getItem('roxy_history')||'[]');
 function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('overlay').classList.add('show');}
 function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-function hideAll(){var ids=['systemBox','sharkBox','pyBox','nmapBox','cmdBox','storyBox','scamBox','scannerBox','linuxBox','careerBox','megaBox','ultraBox','phishBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','histBox','shareBox'];for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).classList.add('hidden');}}
-function openFromMenu(id){hideAll();document.getElementById(id).classList.remove('hidden');closeMenu();if(id==='systemBox')renderSystemQuotes();if(id==='storyBox')renderStories();if(id==='megaBox')renderMegaStudy();if(id==='ultraBox')renderUltraStudy();if(id==='cmdBox')renderCmds();if(id==='linuxBox')renderLinux();if(id==='sharkBox')renderShark();if(id==='pyBox')renderPy();if(id==='nmapBox')renderNmap();if(id==='scamBox')renderScamExamples();if(id==='scannerBox')renderScannerExamples();if(id==='careerBox')renderCareer();if(id==='phishBox')renderPhishExamples();if(id==='cyberBox')renderCyber();if(id==='subnetBox')renderSubnetExamples();if(id==='androidBox')renderAndroid();if(id==='rootBox')renderRoot();if(id==='exifBox')renderExif();if(id==='emailBox')renderEmailExamples();if(id==='wifiBox')renderWifi();if(id==='histBox')renderHistory();if(id==='shareBox')document.getElementById('shareLink').value=window.location.href;}
+function hideAll(){var ids=['learnBox','systemBox','sharkBox','pyBox','nmapBox','cmdBox','storyBox','scamBox','scannerBox','linuxBox','careerBox','megaBox','ultraBox','phishBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','histBox','shareBox'];for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).classList.add('hidden');}}
+function openFromMenu(id){hideAll();document.getElementById(id).classList.remove('hidden');closeMenu();if(id==='learnBox')renderLearn();if(id==='systemBox')renderSystemQuotes();if(id==='storyBox')renderStories();if(id==='megaBox')renderMegaStudy();if(id==='ultraBox')renderUltraStudy();if(id==='cmdBox')renderCmds();if(id==='linuxBox')renderLinux();if(id==='sharkBox')renderShark();if(id==='pyBox')renderPy();if(id==='nmapBox')renderNmap();if(id==='scamBox')renderScamExamples();if(id==='scannerBox')renderScannerExamples();if(id==='careerBox')renderCareer();if(id==='phishBox')renderPhishExamples();if(id==='cyberBox')renderCyber();if(id==='subnetBox')renderSubnetExamples();if(id==='androidBox')renderAndroid();if(id==='rootBox')renderRoot();if(id==='exifBox')renderExif();if(id==='emailBox')renderEmailExamples();if(id==='wifiBox')renderWifi();if(id==='histBox')renderHistory();if(id==='shareBox')document.getElementById('shareLink').value=window.location.href;}
 function copyText(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Copied: '+t);}
 var SYS_QUOTES=["OS is boss.","CPU is brain.","RAM is short memory.","ROM is long memory.","Hard Disk is store room."];
 var SYS_QUIZ=[{q:'1. OS?',opts:['Boss','Game','Phone'],ans:0,explain:'OS is boss.'},{q:'2. CPU?',opts:['Brain','Store','Mother'],ans:0,explain:'CPU thinks.'}];
@@ -150,6 +151,16 @@ function speakAllQuotes(){speak(SYS_QUOTES.join(' '));}
 function startSystemQuiz(){sysIdx=0;sysScore=0;showSysQ();}
 function showSysQ(){var a=document.getElementById('systemQuizArea');if(sysIdx>=SYS_QUIZ.length){a.innerHTML='<h2>'+sysScore+' / '+SYS_QUIZ.length+'</h2><button onclick="startSystemQuiz()">TRY AGAIN</button>';return;}var q=SYS_QUIZ[sysIdx];a.innerHTML='<b>'+q.q+'</b>'+q.opts.map(function(o,i){return '<button class="quizOpt" onclick="answerSys('+i+')">'+o+'</button>';}).join('');}
 function answerSys(i){var q=SYS_QUIZ[sysIdx];if(i===q.ans){sysScore++;alert('Correct! '+q.explain);}else{alert('Wrong. '+q.explain);}sysIdx++;showSysQ();}
+var LEARN=[
+{n:'1. [ ] List - The Bag',what:'[ = Open bag, ] = Close bag',story:'[ ] is the WHOLE list. Like a big bag with 40 things inside. Example: var SHARK = [ ... ] = Bag of 40 Wireshark items.'},
+{n:'2. { } One Item - Small Box',what:'{ = Open small box, } = Close small box',story:'{ } is ONE item inside the bag. Example: {n:..., filter:...} = One Wireshark item. Comma , means next one please! No comma after last one.'},
+{n:'3. n: = NAME',what:'n = Name. What you see on screen.',story:'n: 9. Port 80 means Name is 9. Port 80. Like name on ID card.'},
+{n:'4. filter: = Real Wireshark Code',what:'filter = Real code to copy into Wireshark.',story:'filter: http means paste http in Wireshark. It shows only website letters.'},
+{n:'5. tcp.port == 80 = Door 80',what:'tcp = Reliable post. port = Door number. == = Equals.',story:'tcp.port == 80 = Show only reliable letters through Door 80. Door 80 = Website door = HTTP. Door 443 = Secure website. Door 22 = SSH.'},
+{n:'6. SYN-ACK + && = AND',what:'SYN = Hello, ACK = I agree. && = AND, both must be true.',story:'SYN-ACK = Yes hello! Can we talk? Filter: tcp.flags.syn == 1 && tcp.flags.ack == 1 = Show only if BOTH Hello flag UP AND Agree flag UP. This is Step 2 of 3-Way Handshake.'},
+{n:'7. frame contains password = Search Inside Container',what:'frame = Whole packet, envelope + letter. contains = Search inside.',story:'frame contains password = Open all envelopes, show only ones where inside it says the word password. This is how SOC catches leaked password!'}
+];
+function renderLearn(){var q=(document.getElementById('learnSearch').value||'').toLowerCase();var l=document.getElementById('learnList');var f=LEARN.filter(function(x){return (x.n+x.what+x.story).toLowerCase().indexOf(q)>-1;});l.innerHTML='<p style="font-size:12px;color:#aaffcc;">Showing '+f.length+' / 7 Lessons - I Learned This!</p>'+f.map(function(x){return '<div class="toolCard" style="border-color:#00ff88;"><b style="color:#00ff88;">'+x.n+'</b><br><b>What:</b> '+x.what+'<br><b>Story:</b> '+x.story+'</div>';}).join('');}
 var SHARK=[
 {n:'1. HTTP',what:'No lock websites.',story:'Letter no envelope.',filter:'http'},
 {n:'2. TLS',what:'With lock websites.',story:'Letter in envelope.',filter:'tls'},
@@ -457,11 +468,11 @@ var EXIF_LIST=[];var exifData=[['GPS Latitude','Where photo was taken - Latitude
 var EMAIL_EXAMPLES=[];for(var emi=1;emi<=40;emi++){EMAIL_EXAMPLES.push({text:'Example '+emi+': URGENT! Your account blocked. Send password now. Click here.',sender:'support'+emi+'@xyz.com'});}EMAIL_EXAMPLES[0]={text:'URGENT! Your BVN blocked. Send OTP.',sender:'bank@xyz.com'};EMAIL_EXAMPLES[1]={text:'Hi Roland, your order shipped. Track here.',sender:'support@jumia.com'};EMAIL_EXAMPLES[2]={text:'You won 500k! Click to claim.',sender:'win@xyz.com'};
 var WIFI_CHECKS=[];var wifiData=['Asked staff for WiFi name','WiFi has password','No two WiFi same name','HTTPS only (lock)','No banking on public WiFi','No OTP on public WiFi','VPN ON on public WiFi','Forgot WiFi after use','Auto-connect OFF','Bluetooth OFF when not using','Hotspot has strong password','Hotspot OFF when not using','Router password changed from admin/admin','Router firmware updated','WPA3 or WPA2, NOT WEP','Guest WiFi separate from main','No sharing WiFi password with strangers','Check for Evil Twin (fake WiFi)','Check WiFi name spelling','No login to email on public WiFi','No login to Facebook on public WiFi','Use 2FA for all accounts','Phone updated','Antivirus ON','Firewall ON','No download on public WiFi','No install app on public WiFi','Check HTTPS in browser','Log out after use','Clear cookies after public WiFi','Use mobile data for banking, not WiFi','Check if WiFi is open (no password) = Danger','Turn OFF WiFi when leaving','Turn OFF hotspot when leaving','Check connected devices on router','Change WiFi password every 3 months','Do not use same password for WiFi + Email','Check router lights - unknown device?','Do not scan QR WiFi from stranger','Do not use WiFi to send BVN / OTP'];for(var wi=0;wi<wifiData.length;wi++){WIFI_CHECKS.push({n:(wi+1)+'. '+wifiData[wi]});}
 var megaIdx=0;var megaScore=0;var ultraIdx=0;var ultraScore=0;var ultraTimer=null;var ultraTimeLeft=30;var ultraTimerSetting=30;
-window.onload=function(){try{renderStories();renderSystemQuotes();renderMegaStudy();renderUltraStudy();renderShark();renderPy();renderNmap();renderCmds();renderLinux();renderCareer();renderScamExamples();renderScannerExamples();renderPhishExamples();renderSubnetExamples();renderAndroid();renderRoot();renderExif();renderEmailExamples();renderWifi();}catch(e){}if(myName){showChat(true);}};
+window.onload=function(){try{renderLearn();renderStories();renderSystemQuotes();renderMegaStudy();renderUltraStudy();renderShark();renderPy();renderNmap();renderCmds();renderLinux();renderCareer();renderScamExamples();renderScannerExamples();renderPhishExamples();renderSubnetExamples();renderAndroid();renderRoot();renderExif();renderEmailExamples();renderWifi();}catch(e){}if(myName){showChat(true);}};
 function doLogin(){var n=document.getElementById('nameInput').value.trim();var p=document.getElementById('pinInput').value.trim();if(!n){alert('Type your name first');return;}if(!p||p.length<4){alert('Type 4-digit PIN, for example 8910');return;}myName=n;localStorage.setItem('roxy_name',n);localStorage.setItem('roxy_pin',p);showChat(false);}
 function resetPin(){if(!confirm('Reset PIN? Tap OK')){return;}localStorage.removeItem('roxy_pin');localStorage.removeItem('roxy_name');location.reload();}
 function doLogout(){localStorage.removeItem('roxy_name');localStorage.removeItem('roxy_pin');location.reload();}
-function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');document.getElementById('statusText').innerText='Online - Welcome '+myName+' - Tap Menu';chat.innerHTML='';addMsg(isBack?('Welcome back, '+myName+'. v8.6 ALL REAL! Nmap + Wireshark + Python + Commands FIXED!'):('Hi '+myName+'. I am ROXY v8.6 ALL REAL.'),'roxy');}
+function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');document.getElementById('statusText').innerText='Online - Welcome '+myName+' - Tap Menu';chat.innerHTML='';addMsg(isBack?('Welcome back, '+myName+'. v8.7 ALL REAL + MY LEARNING!'):('Hi '+myName+'. I am ROXY v8.7 ALL REAL + MY LEARNING.'),'roxy');}
 function toggleVoice(){voiceOn=!voiceOn;var b=document.getElementById('voiceBtn');b.innerText=voiceOn?'Voice: ON':'Voice: OFF';}
 function cleanForSpeech(t){return t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
 function speak(text){if(!voiceOn){return;}if(!('speechSynthesis' in window)){return;}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(cleanForSpeech(text));window.speechSynthesis.speak(u);}
