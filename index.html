@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ROXY v9.1 FIXED</title>
+<title>ROXY v9.2 ALL TOGETHER</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#0a0a0a;color:#fff;font-family:Arial}
 .header{background:#111;padding:12px;display:flex;justify-content:space-between;align-items:center}
@@ -19,14 +19,16 @@
 .scamBox input,.scamBox textarea{width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;margin-top:6px}
 .scamBox button{background:#ffaa00;color:#000;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
 .toolCard{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.5}
-.toolCard code{background:#111;color:#00ff88;padding:4px;display:block;margin:4px 0;word-break:break-all}
+.toolCard code{background:#111;color:#00ff88;padding:4px;display:block;margin:4px 0;word-break:break-all;white-space:pre-wrap}
 .quizOpt{background:#000;color:#fff;border:1px solid #333;padding:10px;border-radius:10px;width:100%;text-align:left;margin-top:6px}
 </style></head>
 <body>
-<div class="header"><div><h1>ROXY <span>CHAT</span></h1><p>Online - v9.1 FIXED + BRAIN + DEFEND</p></div><div style="display:flex;gap:6px;"><button class="voiceBtn" onclick="toggleVoice()">Voice: ON</button><button class="menuBtn" onclick="openMenu()">Menu</button></div></div>
+<div class="header"><div><h1>ROXY <span>CHAT</span></h1><p>Online - v9.2 ALL + GUIDANCE + PY GUIDANCE</p></div><div style="display:flex;gap:6px;"><button class="voiceBtn" onclick="toggleVoice()">Voice: ON</button><button class="menuBtn" onclick="openMenu()">Menu</button></div></div>
 <div id="overlay" class="overlay" onclick="closeMenu()"></div>
 <div id="sideMenu" class="sideMenu">
-<h2 style="color:#00ff88;">ROXY Menu v9.1</h2><p style="color:#888;font-size:12px;">NEW AT TOP - FIXED LOGIN!</p>
+<h2 style="color:#00ff88;">ROXY Menu v9.2</h2><p style="color:#888;font-size:12px;">ALL TOGETHER!</p>
+<button onclick="openFromMenu('guideBox')"><b>🧭</b> GUIDANCE - Nmap + Wireshark + Target</button>
+<button onclick="openFromMenu('pyGuideBox')"><b>🐍</b> PYTHON GUIDANCE - All 40</button>
 <button onclick="openFromMenu('socBox')"><b>🧠</b> BRAIN OF SOC - 12 Powers</button>
 <button onclick="openFromMenu('phaseBox')"><b>🎯</b> 5 Phases - Attack vs Defend</button>
 <button onclick="openFromMenu('defendBox')"><b>🛡️</b> DEFENSIVE - Blue Team</button>
@@ -58,6 +60,8 @@
 </div>
 <div class="login" id="loginScreen"><h2>Welcome to ROXY</h2><p style="color:#aaa;">Type your name to enter.</p><input id="nameInput" placeholder="Your name, for example Roxy"><input id="pinInput" placeholder="Create a 4-digit PIN" maxlength="4" inputmode="numeric"><button onclick="doLogin()">Enter Chat</button><button style="background:#222;color:#ffaaaa;border:1px solid #555;" onclick="resetPin()">Forgot PIN? Tap to Reset</button><p id="loginMsg" style="color:#ff8888;font-size:13px;"></p></div>
 <div id="chatScreen" class="hidden">
+<div id="guideBox" class="scamBox hidden" style="border-color:#ffff00;"><h3 style="color:#ffff00;">🧭 GUIDANCE - Step By Step!</h3><p style="font-size:12px;">WHAT + TRY + SEE + NEXT! For Nmap, Wireshark, Defend, Target!</p><input id="guideSearch" placeholder="Search guidance... e.g. nmap, wireshark" oninput="renderGuide()"><button style="background:#ffff00;color:#000;" onclick="renderGuide()">SEARCH - ENTER</button><button style="background:#222;color:#ffff00;" onclick="document.getElementById('guideSearch').value='';renderGuide()">SHOW ALL - ENTER</button><div id="guideList"></div></div>
+<div id="pyGuideBox" class="scamBox hidden" style="border-color:#ffdd00;"><h3 style="color:#ffdd00;">🐍 PYTHON GUIDANCE - All 40</h3><p style="font-size:12px;">WHAT + TRY + SEE + NEXT! For ALL 40 Python!</p><input id="pyGuideSearch" placeholder="Search python guidance..." oninput="renderPyGuide()"><button style="background:#ffdd00;color:#000;" onclick="renderPyGuide()">SEARCH - ENTER</button><button style="background:#222;color:#ffdd00;" onclick="document.getElementById('pyGuideSearch').value='';renderPyGuide()">SHOW ALL 40 - ENTER</button><div id="pyGuideList"></div></div>
 <div id="socBox" class="scamBox hidden" style="border-color:#00aaff;"><h3 style="color:#88ccff;">🧠 BRAIN OF SOC - 12 Powers</h3><input id="socSearch" placeholder="Search..." oninput="renderSoc()"><div id="socList"></div></div>
 <div id="phaseBox" class="scamBox hidden" style="border-color:#ff6600;"><h3 style="color:#ffaa66;">🎯 5 PHASES - Attack vs Defend</h3><div id="phaseList"></div></div>
 <div id="defendBox" class="scamBox hidden" style="border-color:#00ff88;"><h3 style="color:#aaffcc;">🛡️ DEFENSIVE - Blue Team</h3><input id="defendSearch" placeholder="Search defend..." oninput="renderDefend()"><div id="defendList"></div></div>
@@ -88,112 +92,185 @@
 <div class="inputBox"><input id="inp" placeholder="Ask ROXY..." onkeypress="if(event.key==='Enter')send()"><button style="background:#ffff00;border:none;padding:0 12px;border-radius:25px;font-weight:bold;" onclick="send()">ENTER</button></div>
 </div>
 <script>
-// === LOGIN FIRST - SO ENTER CHAT ALWAYS WORKS ===
 var chat=document.getElementById('chat');var inp=document.getElementById('inp');var voiceOn=true;var myName=localStorage.getItem('roxy_name')||'';var history=JSON.parse(localStorage.getItem('roxy_history')||'[]');
 function doLogin(){var n=document.getElementById('nameInput').value.trim();var p=document.getElementById('pinInput').value.trim();if(!n){document.getElementById('loginMsg').innerText='Type your name first!';return;}if(!p||p.length<4){document.getElementById('loginMsg').innerText='Type 4-digit PIN, e.g. 8910';return;}myName=n;localStorage.setItem('roxy_name',n);localStorage.setItem('roxy_pin',p);showChat(false);}
 function resetPin(){localStorage.removeItem('roxy_pin');localStorage.removeItem('roxy_name');location.reload();}
 function doLogout(){localStorage.removeItem('roxy_name');localStorage.removeItem('roxy_pin');location.reload();}
-function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');chat.innerHTML='';addMsg(isBack?('Welcome back, '+myName+'! v9.1 FIXED!'):('Hi '+myName+'! I am ROXY v9.1 FIXED + BRAIN + DEFEND! Tap Menu!'),'roxy');}
+function showChat(isBack){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('chatScreen').classList.remove('hidden');chat.innerHTML='';addMsg(isBack?('Welcome back, '+myName+'! v9.2 ALL TOGETHER!'):('Hi '+myName+'! I am ROXY v9.2 ALL TOGETHER + GUIDANCE! Tap Menu!'),'roxy');}
 function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('overlay').classList.add('show');}
 function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-function hideAll(){var ids=['socBox','phaseBox','defendBox','offenseBox','targetBox','gamesBox','learnBox','sharkBox','pyBox','nmapBox','cmdBox','storyBox','scamBox','scannerBox','linuxBox','careerBox','megaBox','phishBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','histBox'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)e.classList.add('hidden');}}
-function openFromMenu(id){hideAll();var e=document.getElementById(id);if(e)e.classList.remove('hidden');closeMenu();if(id==='socBox')renderSoc();if(id==='phaseBox')renderPhase();if(id==='defendBox')renderDefend();if(id==='offenseBox')renderOffense();if(id==='targetBox')renderTarget();if(id==='gamesBox')renderGames();if(id==='learnBox')renderLearn();if(id==='sharkBox')renderShark();if(id==='pyBox')renderPy();if(id==='nmapBox')renderNmap();if(id==='cmdBox')renderCmds();if(id==='storyBox')renderStories();if(id==='linuxBox')renderLinux();if(id==='careerBox')renderCareer();if(id==='cyberBox')renderCyber();if(id==='androidBox')renderAndroid();if(id==='rootBox')renderRoot();if(id==='exifBox')renderExif();if(id==='wifiBox')renderWifi();if(id==='histBox')renderHistory();}
+function hideAll(){var ids=['guideBox','pyGuideBox','socBox','phaseBox','defendBox','offenseBox','targetBox','gamesBox','learnBox','sharkBox','pyBox','nmapBox','cmdBox','storyBox','scamBox','scannerBox','linuxBox','careerBox','megaBox','phishBox','cyberBox','subnetBox','androidBox','rootBox','exifBox','emailBox','wifiBox','histBox'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)e.classList.add('hidden');}}
+function openFromMenu(id){hideAll();var e=document.getElementById(id);if(e)e.classList.remove('hidden');closeMenu();if(id==='guideBox')renderGuide();if(id==='pyGuideBox')renderPyGuide();if(id==='socBox')renderSoc();if(id==='phaseBox')renderPhase();if(id==='defendBox')renderDefend();if(id==='offenseBox')renderOffense();if(id==='targetBox')renderTarget();if(id==='gamesBox')renderGames();if(id==='learnBox')renderLearn();if(id==='sharkBox')renderShark();if(id==='pyBox')renderPy();if(id==='nmapBox')renderNmap();if(id==='cmdBox')renderCmds();if(id==='storyBox')renderStories();if(id==='linuxBox')renderLinux();if(id==='careerBox')renderCareer();if(id==='cyberBox')renderCyber();if(id==='androidBox')renderAndroid();if(id==='rootBox')renderRoot();if(id==='exifBox')renderExif();if(id==='wifiBox')renderWifi();if(id==='histBox')renderHistory();}
 function toggleVoice(){voiceOn=!voiceOn;}
 function speak(t){if(!voiceOn)return;if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(t.replace(/<[^>]*>/g,' ')));}
 function addMsg(text,who){var d=document.createElement('div');d.className='msg '+who;d.innerHTML='<b>'+(who==='me'?myName:'ROXY')+':</b> '+text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
 function send(){var t=inp.value.trim();if(!t)return;addMsg(t,'me');inp.value='';setTimeout(function(){var a=getReply(t);addMsg(a,'roxy');speak(a);},400);}
-function getReply(text){var t=text.toLowerCase();if(t.indexOf('brain')>-1)return 'BRAIN OF SOC is in Menu! 12 Powers: SIEM, Logs, Network, Triage, IR, MITRE, Intel, EDR, Malware, Scripting, Vuln, Forensics + Soft Skills!';if(t.indexOf('target')>-1)return 'EASY TARGET: Go to Menu > EASY LEGAL TARGET. Best: TryHackMe.com - free account, Start Machine, you get IP in 2 mins! NEVER scan stranger!';if(t.indexOf('defend')>-1)return 'DEFEND = Blue Team! Menu > DEFENSIVE. Patch fast, MFA, Backup, SIEM, Report!';if(t.indexOf('nmap')>-1)return 'Nmap 40 in Menu! Only scan YOUR OWN! Try Port 80 Only, Whole Network /24 on YOUR lab!';if(t.indexOf('thank')>-1)return 'You are welcome, '+myName+'! You are a real SOC analyst!';return 'Tap Menu! NEW: BRAIN, 5 Phases, DEFEND, OFFENSE, LEGAL TARGET, GAMES 34! Ask me: brain, target, defend!';}
-// DATA - NEW
-var SOC=[{n:'01 SIEM',w:'Splunk, QRadar, Sentinel, Elastic - Collect + Watch events',s:'CCTV in mall. Watches ALL cameras at once!'},{n:'02 Log Analysis',w:'Windows Logs, Syslog, Sysmon',s:'Diary of computer. Read diary to find who did bad at 2am.'},{n:'03 Network Security',w:'TCP/IP, DNS, HTTP, Wireshark',s:'Network = Roads. Know normal road vs thief road.'},{n:'04 Threat Detection + Triage',w:'Sigma, YARA, False Positive check',s:'Alarm bell. Not every bell is thief. Some are cat!'},{n:'05 Incident Response',w:'CISA IR Guide, NIST 800-61',s:'Fire plan: Find, Stop, Clean, Learn, Prevent!'},{n:'06 MITRE ATT&CK',w:'Attacker tactics map + Navigator',s:'Map of thief tricks. Know Trick 5, guess Trick 6!'},
-{n:'07 Threat Intel',w:'MISP, OpenCTI, OTX, VirusTotal, GreyNoise',s:'Gossip about thieves. Attacked Lagos yesterday? Lock Abuja today!'},{n:'08 EDR / XDR',w:'CrowdStrike, Defender XDR, SentinelOne',s:'Bodyguard on EACH PC. Kills virus fast!'},
-{n:'09 Malware Analysis',w:'REMnux, ANY.RUN, CAPE Sandbox',s:'Poison in SAFE glass box. Study it, make medicine.'},{n:'10 Scripting',w:'Python, Bash, PowerShell, Git',s:'Robot helper. 100 clicks in 1 second!'},
-{n:'11 Vuln Management',w:'Nessus, OpenVAS, Nmap, CVE',s:'Hole in wall. Close hole BEFORE thief finds it!'},
-{n:'12 Digital Forensics',w:'Autopsy, Volatility, KAPE, FTK',s:'Detective. Find fingerprints, keep proof safe.'},
-{n:'SOFT: Analytical',w:'Break big problem, connect dots',s:'Puzzle: Small piece alone = nothing. Together = Full attack!'},
-{n:'SOFT: Attention To Detail',w:'Small details reveal major threats',s:'One letter wrong in email = Phishing!'},
-{n:'SOFT: Communication',w:'Explain technical to non-technical',s:'Explain to Mom in simple words!'},
-{n:'SOFT: Decision Making',w:'Quick + Accurate under pressure',s:'Fire! Decide FAST but CORRECT!'},
-{n:'SOFT: Team + Adapt + Document',w:'Teamwork, Adapt, Write everything',s:'Football team wins together. If not written, not done!'}];
+function getReply(text){var t=text.toLowerCase();if(t.indexOf('brain')>-1)return 'BRAIN OF SOC in Menu! 12 Powers: SIEM, Logs, Network, Triage, IR, MITRE, Intel, EDR, Malware, Scripting, Vuln, Forensics!';if(t.indexOf('target')>-1)return 'EASY TARGET: Menu > EASY LEGAL TARGET. Best: TryHackMe.com - free account, Start Machine, you get IP in 2 mins! NEVER scan stranger!';if(t.indexOf('guide')>-1)return 'GUIDANCE in Menu! Tap GUIDANCE for Nmap/Wireshark, and PYTHON GUIDANCE for all 40 Python! WHAT + TRY + SEE + NEXT!';if(t.indexOf('thank')>-1)return 'You are welcome, '+myName+'!';return 'Tap Menu! NEW: GUIDANCE + PYTHON GUIDANCE 40! Ask me: guide, brain, target!';}
+var GUIDE=[
+['Nmap Port 80 Only','Check ONLY Door 80 - Website door.','nmap -p 80 192.168.1.1','80/tcp open http = OPEN! 80/tcp closed = CLOSED!','Try Wireshark: tcp.port == 80 to see website letters!'],
+['Nmap Whole Network','Find ALL devices on YOUR WiFi.','nmap 192.168.1.0/24','List: 192.168.1.1 Router, 192.168.1.5 Phone, 192.168.1.10 PC','Pick ONE IP, scan it alone. Never stranger!'],
+['Nmap Stealth SYN','Quiet knock, half-connect.','nmap -sS 192.168.1.1','Same as normal, but quieter. Needs sudo.','Compare loud: nmap -sT 192.168.1.1'],
+['Nmap Aggressive','OS + Version + Scripts = Full check.','nmap -A 192.168.1.1','OS: Linux, Port 80 Apache 2.4, etc. Takes longer!','Write: What OS? What version? Old? Patch it!'],
+['Nmap Save Result','Save to file to show Mom / Boss.','nmap -oN result.txt 192.168.1.1','File result.txt created. Full report inside!','Save = Proof! This is how SOC writes report!'],
+['Wireshark HTTP','Show ONLY website letters, no lock.','http','Green lines, GET, POST, Host: example.com','Click packet, see User-Agent = What phone!'],
+['Wireshark Port 80','Show ONLY Door 80 traffic.','tcp.port == 80','Only packets Port=80. Others hidden!','Change 80 to 443 - Secure! Change to 53 - DNS!'],
+['Wireshark SYN-ACK','Show ONLY Step 2 - Yes lets talk!','tcp.flags.syn == 1 && tcp.flags.ack == 1','Only packets BOTH SYN=1 AND ACK=1. && = AND!','Try SYN only: tcp.flags.syn == 1 - Step 1 Hello!'],
+['Wireshark Find Password','Search ALL envelopes for word password.','frame contains "password"','If empty = Good! No leak! If packet = DANGER! Leak!','If leaked, tell owner: Use HTTPS, not HTTP!'],
+['Wireshark One IP Only','Show ONLY one device.','ip.addr == 192.168.1.10','Only letters TO or FROM 192.168.1.10','Change IP to YOUR phone IP!'],
+['DEFEND Check WiFi','Is your WiFi safe?','Menu > WiFi Safety - Tick boxes','Score 0/40 to 40/40','If low, change password, WPA2, OFF auto-connect!'],
+['DEFEND Scam Check','Check if message is scam.','Menu > Scam Checker - Paste: URGENT! Send OTP now!','80/100 - HIGH RISK - DO NOT CLICK! Flags: Urgent, OTP','Show Mom! OTP + Urgent = SCAM!'],
+['TARGET Get Legal Target 2 Mins','Get SAFE target, no jail!','1. tryhackme.com 2. Free account 3. Join Pre-Security 4. Start Machine','TryHackMe gives IP, e.g. 10.10.10.5 - YOUR target!','Nmap that IP ONLY: nmap 10.10.10.5 - Never others!'],
+['TARGET Use With Nmap','Scan YOUR lab target.','nmap -p 80,443,22 10.10.10.5','Which doors open on YOUR lab!','Write report: Door 80 open, 22 closed - Like SOC!'],
+['TARGET Use With Wireshark','Watch YOUR lab traffic only.','ip.addr == 10.10.10.5','Only YOUR lab letters, not neighbour!','Try http filter on same IP!'],
+['5 PHASES Recon Defence','Attacker watches you. You hide info!','Google YOUR name - What shows?','If email, school, phone shows = DANGER!','Remove personal info from public! Hide!'],
+['5 PHASES Patch Defence','Attacker uses old hole. You cement hole!','Check: Is phone updated? PC updated?','If Update button shows = You have holes! Press Update!','Update = Cement! Do it today!'],
+['BRAIN SIEM','SIEM = CCTV watches all.','Menu > BRAIN OF SOC > Search SIEM','Splunk, QRadar, Sentinel - Collect logs, shout if bad!','Try free: Elastic Security - Free SIEM!'],
+['GAMES Start Playing','Easiest learning = Play!','Menu > GAMES > Tap PicoCTF or TryHackMe','Game with levels, flags, points!','Finish 1 level today! 1 level = 1 skill!'],
+['Python Scam Checker Preview','Find bad word OTP.','msg = "Send OTP now"\nif "otp" in msg.lower(): print("SCAM!")','SCAM!','See full Python Guidance - 40!']
+];
+function renderGuide(){var q=(document.getElementById('guideSearch').value||'').toLowerCase();var f=GUIDE.filter(function(x){return (x[0]+x[1]+x[2]+x[3]+x[4]).toLowerCase().indexOf(q)>-1;});document.getElementById('guideList').innerHTML='<p>Showing '+f.length+' / 20 GUIDES</p>'+f.map(function(x){return '<div class="toolCard" style="border-color:#ffff00;"><b style="color:#ffff00;">'+x[0]+'</b><br><b>WHAT:</b> '+x[1]+'<br><b>TRY:</b><code>'+x[2]+'</code><b>SEE:</b> '+x[3]+'<br><b>NEXT:</b> '+x[4]+'</div>';}).join('');}
+var PYGUIDE=[
+['1. Print Hello','Show text.','print("Hello Roland")','Hello Roland','Change to Mom: print("Hello Mom")'],
+['2. Print Number','Show number.','print(100)','100','Try print(100+50) - See 150?'],
+['3. Variable Name','Box to keep name.','name = "Roland"\nprint(name)','Roland','Change: name = "Mom"'],
+['4. Variable Age','Box to keep age.','age = 20\nprint(age)','20','Change to your age!'],
+['5. Input Name','Ask user for name.','name = input("Your name? ")\nprint("Hi " + name)','Asks: Your name? Type Roland - Hi Roland','This is how ROXY login asks!'],
+['6. Input Age Number','Ask age, make number.','age = int(input("Age? "))\nprint(age + 1)','Type 20 - Shows 21','Without int, 20+1 = 201!'],
+['7. If Adult','If 18+, Adult.','age = 20\nif age >= 18:\n    print("Adult")','Adult','Change age to 10 - No Adult!'],
+['8. If Elif Else Grade','Grade A/Pass/Fail.','score = 95\nif score >= 90:\n    print("A")\nelif score >= 50:\n    print("Pass")\nelse:\n    print("Fail")','A','Change 95 to 60 - Pass! To 10 - Fail!'],
+['9. For Loop 5 Times','Repeat 5 times.','for i in range(5):\n    print(i)','0 1 2 3 4','Change 5 to 10 - 0 to 9!'],
+['10. For Loop Names','Go through list.','names = ["Roland","Mom"]\nfor n in names:\n    print("Hi " + n)','Hi Roland - Hi Mom','Add your name!'],
+['11. While Loop','Repeat until false.','count = 0\nwhile count < 3:\n    print(count)\n    count = count + 1','0 1 2','Forget count+1 = Forever! Careful!'],
+['12. List Fruits','List keeps many.','fruits = ["mango","yam","rice"]\nprint(fruits)','[mango, yam, rice]','Add favourite food!'],
+['13. List Add','Add to bag.','fruits = ["mango"]\nfruits.append("yam")\nprint(fruits)','[mango, yam]','Try append("rice")!'],
+['14. List Length','Count items.','fruits = ["mango","yam","rice"]\nprint(len(fruits))','3','Remove one - See 2!'],
+['15. Dictionary Person','Name to Age notebook.','person = {"name": "Roland", "age": 20}\nprint(person["name"])','Roland','Try print(person["age"]) - 20!'],
+['16. Function Greet','Make own command.','def greet(name):\n    print("Hi " + name)\ngreet("Roland")\ngreet("Mom")','Hi Roland - Hi Mom','Recipe! Call many times!'],
+['17. Function Return Add','Function gives answer.','def add(a, b):\n    return a + b\nprint(add(2, 3))','5','Try add(100, 50) - 150!'],
+['18. String Upper','BIG letters = Shout.','name = "roland"\nprint(name.upper())','ROLAND','Try lower on ROLAND!'],
+['19. String Lower','Small letters = Whisper.','name = "ROLAND"\nprint(name.lower())','roland','Use for email check!'],
+['20. String Length','Count letters.','name = "Roland"\nprint(len(name))','6','Count full name!'],
+['21. String Contains','Word inside?','text = "Hello Roland"\nprint("Roland" in text)','True','Try "Mom" - False!'],
+['22. String Replace','Change word.','text = "I love Yam"\nprint(text.replace("Yam", "Rice"))','I love Rice','Fix text!'],
+['23. Math Add','Add numbers.','print(2 + 3)','5','Try 100 + 200!'],
+['24. Math Power','Power = Times itself.','print(2 ** 2)','4 = 2x2','Try 2 ** 3 = 8!'],
+['25. Math Remainder','Remainder after sharing.','print(10 % 3)','1 - 10 share 3 = 3 each, 1 left!','Try 10 % 2 = 0!'],
+['26. Random Number','Pick random 1-10.','import random\nprint(random.randint(1, 10))','Random! e.g. 7','Run 5 times - Different!'],
+['27. Random Choice','Pick random name.','import random\nnames = ["Roland","Mom","Dad"]\nprint(random.choice(names))','Random name! e.g. Mom','Lucky draw!'],
+['28. Try Except','No crash on error.','try:\n    print(10 / 0)\nexcept:\n    print("Cannot divide by 0!")','Cannot divide by 0! - No crash!','Without try, program dies!'],
+['29. File Write','Write note to file.','open("note.txt", "w").write("Hello Mom")','File note.txt = Hello Mom','Open note.txt!'],
+['30. File Read','Read note.','print(open("note.txt").read())','Hello Mom','Write first (29), then read!'],
+['31. Password Length Check','Is password long?','pwd = "123"\nif len(pwd) < 8:\n    print("Too short!")','Too short!','Change to long - No message = Good!'],
+['32. Email Has At Check','Email must have @.','email = "roland@gmail.com"\nif "@" in email:\n    print("Good email")','Good email','Remove @ - No Good!'],
+['33. Port Scanner','Check Door 80 open.','import socket\ns = socket.socket()\ntry:\n    s.connect(("192.168.1.1", 80))\n    print("Port 80 OPEN")\nexcept:\n    print("Port 80 CLOSED")','OPEN or CLOSED - Your router!','Try 22, 443 - ONLY YOUR OWN!'],
+['34. Scam OTP Checker','Find bad word OTP.','msg = "Send OTP now"\nif "otp" in msg.lower():\n    print("SCAM!")','SCAM!','This is ROXY Scam Checker! Try "Hello Mom" - Nothing!'],
+['35. Loop Passwords Check','Check many passwords.','passwords = ["1234","password","Roland123!"]\nfor p in passwords:\n    print(p, len(p))','1234 4 - password 8 - Roland123! 10','Longest = Strongest!'],
+['36. Class Person','Blueprint for person.','class Person:\n    name = "Roland"\nprint(Person().name)','Roland','Blueprint makes many houses!'],
+['37. Date Today','Show today date.','import datetime\nprint(datetime.date.today())','2026-12-01 - Today!','Use for logs!'],
+['38. Sleep Wait','Wait 2 seconds.','import time\nprint("Wait...")\ntime.sleep(2)\nprint("Done!")','Wait... (2 sec) Done!','Slow brute force - Make thief wait!'],
+['39. Split Text','Cut sentence to words.','text = "Hello Roland Mom"\nprint(text.split())','[Hello, Roland, Mom]','Split by space!'],
+['40. Join List','Join list to text.','words = ["Hello","Roland"]\nprint(" ".join(words))','Hello Roland','Split + Join = Opposite!']
+];
+function renderPyGuide(){var q=(document.getElementById('pyGuideSearch').value||'').toLowerCase();var f=PYGUIDE.filter(function(x){return (x[0]+x[1]+x[2]+x[3]+x[4]).toLowerCase().indexOf(q)>-1;});document.getElementById('pyGuideList').innerHTML='<p>Showing '+f.length+' / 40 PYTHON GUIDES</p>'+f.map(function(x){return '<div class="toolCard" style="border-color:#ffdd00;"><b style="color:#ffdd00;">'+x[0]+'</b><br><b>WHAT:</b> '+x[1]+'<br><b>TRY:</b><code>'+x[2]+'</code><b>SEE:</b> '+x[3]+'<br><b>NEXT:</b> '+x[4]+'</div>';}).join('');}
+var SOC=[{n:'01 SIEM',w:'Splunk, QRadar, Sentinel, Elastic - Collect + Watch',s:'CCTV in mall!'},
+{n:'02 Log Analysis',w:'Windows Logs, Syslog, Sysmon',s:'Diary of computer!'},
+{n:'03 Network Security',w:'TCP/IP, DNS, HTTP, Wireshark',s:'Roads! Normal vs thief road!'},
+{n:'04 Threat Detection + Triage',w:'Sigma, YARA, False Positive',s:'Alarm bell! Thief or cat?'},
+{n:'05 Incident Response',w:'CISA IR, NIST 800-61',s:'Fire plan: Find, Stop, Clean, Learn!'},
+{n:'06 MITRE ATT&CK',w:'Attacker tactics map',s:'Map of thief tricks!'},
+{n:'07 Threat Intel',w:'MISP, OpenCTI, OTX, VirusTotal, GreyNoise',s:'Gossip about thieves!'},
+{n:'08 EDR / XDR',w:'CrowdStrike, Defender XDR, SentinelOne',s:'Bodyguard on EACH PC!'},
+{n:'09 Malware Analysis',w:'REMnux, ANY.RUN, CAPE',s:'Poison in glass box!'},
+{n:'10 Scripting',w:'Python, Bash, PowerShell, Git',s:'Robot helper!'},
+{n:'11 Vuln Management',w:'Nessus, OpenVAS, Nmap, CVE',s:'Hole in wall! Close it!'},
+{n:'12 Digital Forensics',w:'Autopsy, Volatility, KAPE, FTK',s:'Detective! Fingerprints!'},
+{n:'SOFT: Analytical',w:'Break big problem, connect dots',s:'Puzzle!'},
+{n:'SOFT: Detail',w:'Small details reveal threats',s:'One letter wrong = Phishing!'},
+{n:'SOFT: Communication',w:'Explain to non-technical',s:'Explain to Mom simply!'},
+{n:'SOFT: Decision',w:'Quick + Accurate under pressure',s:'Fire! Decide FAST!'},
+{n:'SOFT: Team + Adapt + Document',w:'Teamwork, Adapt, Write everything',s:'Football team wins!'}];
 function renderSoc(){var q=(document.getElementById('socSearch').value||'').toLowerCase();var f=SOC.filter(function(x){return (x.n+x.w+x.s).toLowerCase().indexOf(q)>-1;});document.getElementById('socList').innerHTML=f.map(function(x){return '<div class="toolCard"><b>'+x.n+'</b><br>'+x.w+'<br><b>Story:</b> '+x.s+'</div>';}).join('');}
-var PHASES=[{n:'PHASE 1 RECON',w:'Collect info: IP, domains, employees. Passive = Public, no touch. Active = Direct touch.',s:'Thief watches house from far. DEFEND: Hide info! Do not post emails!'},{n:'PHASE 2 SCANNING',w:'Scan to find weakness: Open ports, services.',s:'Thief checks doors. DEFEND: Close unused doors! Patch! Nmap ONLY YOUR lab!'},
-{n:'PHASE 3 GAINING ACCESS',w:'Exploit vuln to enter: Password, SQLi, Privilege Escalation.',s:'Thief tries 123456, OR 1=1. DEFEND: Strong + 2FA + Fix SQL!'},
-{n:'PHASE 4 MAINTAINING ACCESS',w:'Keep access, install backdoor.',s:'Thief hides spare key. DEFEND: Check new users, new programs! Change ALL passwords!'},
-{n:'PHASE 5 CLEARING TRACKS',w:'Delete logs to hide.',s:'Thief cleans footprints. DEFEND: Logs to SIEM far away! Cannot delete SIEM!'}];
+var PHASES=[{n:'PHASE 1 RECON',w:'Collect info. Passive = Public, Active = Direct.',s:'Thief watches house. DEFEND: Hide info!'},
+{n:'PHASE 2 SCANNING',w:'Find weakness: Open ports.',s:'Thief checks doors. DEFEND: Close doors! Nmap ONLY YOUR lab!'},
+{n:'PHASE 3 GAINING ACCESS',w:'Exploit: Password, SQLi, Privilege.',s:'Thief tries 123456, OR 1=1. DEFEND: Strong + 2FA!'},
+{n:'PHASE 4 MAINTAINING ACCESS',w:'Keep access, backdoor.',s:'Thief hides key. DEFEND: Check new users!'},
+{n:'PHASE 5 CLEARING TRACKS',w:'Delete logs to hide.',s:'Thief cleans footprints. DEFEND: Logs to SIEM!'}];
 function renderPhase(){document.getElementById('phaseList').innerHTML=PHASES.map(function(x){return '<div class="toolCard"><b>'+x.n+'</b><br>'+x.w+'<br><b>Defend:</b> '+x.s+'</div>';}).join('');}
-var DEFEND=[{n:'1 Blue Mindset',w:'Defend, Detect, Respond, Recover. You are Guard!',s:'Guard: Watch gate, check ID, shout if thief!'},
+var DEFEND=[{n:'1 Blue Mindset',w:'Defend, Detect, Respond, Recover. Guard!',s:'Guard: Watch gate!'},
 {n:'2 Patch Fast',w:'Update = Cement. Patch critical in 24h.',s:'Hole? Cement TODAY!'},
 {n:'3 Strong + MFA',w:'Long password + OTP. Never share OTP.',s:'Door + Second lock!'},
-{n:'4 Least Privilege',w:'ONLY access needed for job.',s:'Cleaner = toilet key, NOT vault!'},
-{n:'5 Block Phishing',w:'Check sender, link, spelling. Report!',s:'Real bank never asks OTP!'},
-{n:'6 SIEM Watch',w:'Watch alerts daily. True vs False.',s:'Alarm? Real thief or cat?'},
-{n:'7 EDR Kill Fast',w:'If EDR says malware, isolate PC FAST!',s:'One sick person? Isolate!'},
-{n:'8 Backup 3-2-1',w:'3 copies, 2 places, 1 offline.',s:'2 in house + 1 in village = Safe!'},
-{n:'9 Firewall',w:'Block all, allow only needed.',s:'Gate closed! Only 80, 443 open!'},
+{n:'4 Least Privilege',w:'ONLY access needed.',s:'Cleaner = toilet key!'},
+{n:'5 Block Phishing',w:'Check sender, link, spelling.',s:'Real bank never asks OTP!'},
+{n:'6 SIEM Watch',w:'Watch alerts. True vs False.',s:'Alarm? Thief or cat?'},
+{n:'7 EDR Kill Fast',w:'If malware, isolate PC FAST!',s:'One sick? Isolate!'},
+{n:'8 Backup 3-2-1',w:'3 copies, 2 places, 1 offline.',s:'2 house + 1 village!'},
+{n:'9 Firewall',w:'Block all, allow only needed.',s:'Gate closed! Only 80, 443!'},
 {n:'10 Logs to SIEM',w:'Send logs far away.',s:'Diary copy far away!'},
 {n:'11 IR Plan',w:'Detect, Contain, Eradicate, Recover, Learn.',s:'Fire plan!'},
-{n:'12 Train Users',w:'Teach Mom + staff: Do NOT click, Do NOT share OTP.',s:'Best firewall is HUMAN who says NO!'},
-{n:'13 Segment Network',w:'Guest WiFi separate from Office.',s:'Guest in parlour, NOT bedroom!'},
-{n:'14 Scan Weekly',w:'Scan YOUR OWN weekly with Nessus/OpenVAS.',s:'Check YOUR house every Friday!'},
-{n:'15 Intel + Forensics + Report',w:'Check VirusTotal, preserve evidence, write report.',s:'Listen gossip, keep proof, write it!'}];
+{n:'12 Train Users',w:'Teach Mom: Do NOT click, Do NOT share OTP.',s:'Best firewall is HUMAN!'},
+{n:'13 Segment Network',w:'Guest WiFi separate.',s:'Guest in parlour!'},
+{n:'14 Scan Weekly',w:'Scan YOUR OWN weekly.',s:'Check YOUR house Friday!'},
+{n:'15 Intel + Forensics + Report',w:'Check VirusTotal, preserve evidence, write report.',s:'Listen gossip, keep proof!'}];
 function renderDefend(){var q=(document.getElementById('defendSearch').value||'').toLowerCase();var f=DEFEND.filter(function(x){return (x.n+x.w+x.s).toLowerCase().indexOf(q)>-1;});document.getElementById('defendList').innerHTML=f.map(function(x){return '<div class="toolCard"><b>'+x.n+'</b><br>'+x.w+'<br><b>Story:</b> '+x.s+'</div>';}).join('');}
-var OFFENSE=[{n:'1 Recon - Hide Info',w:'Attacker Googles you. You hide emails, tech.',s:'Close curtains!'},
-{n:'2 Scan - Close Ports',w:'Attacker Nmap. You close unused ports.',s:'Lock all doors except needed!'},
-{n:'3 Weak Pass - Strong + MFA',w:'Attacker tries 123456. You use long + OTP + lock after 5.',s:'Long key + Second lock!'},
-{n:'4 Phishing - Train',w:'Attacker fake You Won. You train users.',s:'Real bank never asks OTP!'},
-{n:'5 SQLi OR 1=1 - Fix Code',w:'Attacker gets all data. You use safe code.',s:'Fix shop to check ID!'},
+var OFFENSE=[{n:'1 Recon - Hide Info',w:'Attacker Googles you. You hide emails.',s:'Close curtains!'},
+{n:'2 Scan - Close Ports',w:'Attacker Nmap. You close unused.',s:'Lock all doors!'},
+{n:'3 Weak Pass - Strong + MFA',w:'Attacker tries 123456. You long + OTP.',s:'Long key + Second lock!'},
+{n:'4 Phishing - Train',w:'Attacker fake You Won. You train.',s:'Real bank never asks OTP!'},
+{n:'5 SQLi OR 1=1 - Fix Code',w:'Attacker gets all data. You fix code.',s:'Fix shop to check ID!'},
 {n:'6 XSS - Sanitize',w:'Attacker bad script. You clean input.',s:'Check every note!'},
-{n:'7 Backdoor - Hunt It',w:'Attacker hides backdoor. You check new users, startup.',s:'Check under mat!'},
-{n:'8 Steal Data - Encrypt',w:'Attacker steals files. You encrypt.',s:'Secret code, thief cannot read!'},
-{n:'9 Malware - EDR + Sandbox',w:'Attacker sends .exe. You EDR blocks, study in sandbox.',s:'Poison in glass box!'},
-{n:'10 Move Lateral - Segment',w:'Attacker jumps PC to PC. You segment.',s:'Parlour locked from bedroom!'},
+{n:'7 Backdoor - Hunt It',w:'Attacker hides backdoor. You check users.',s:'Check under mat!'},
+{n:'8 Steal Data - Encrypt',w:'Attacker steals. You encrypt.',s:'Secret code!'},
+{n:'9 Malware - EDR + Sandbox',w:'Attacker sends .exe. You EDR + sandbox.',s:'Poison in glass box!'},
+{n:'10 Move Lateral - Segment',w:'Attacker jumps PC to PC. You segment.',s:'Parlour locked!'},
 {n:'11 Clear Logs - SIEM',w:'Attacker deletes logs. You SIEM keeps copy.',s:'Copy far away!'},
-{n:'12 Social Eng - Verify',w:'Attacker calls I am MTN. You hang up, call official number.',s:'Call real number!'},
-{n:'13 Unpatched - Patch',w:'Attacker uses old CVE. You patch fast.',s:'Cement NOW!'},
-{n:'14 Zero-Day - Zero Trust',w:'Attacker new trick. You Zero Trust: Never trust, always check.',s:'Guard asks ID every time!'},
-{n:'15 Ransomware - Backup + Isolate',w:'Attacker locks files, asks money. You isolate, restore, NEVER pay!',s:'Have second house! Do not pay thief!'}];
+{n:'12 Social Eng - Verify',w:'Attacker calls I am MTN. You hang up, call official.',s:'Call real number!'},
+{n:'13 Unpatched - Patch',w:'Attacker uses old CVE. You patch.',s:'Cement NOW!'},
+{n:'14 Zero-Day - Zero Trust',w:'Attacker new trick. You Zero Trust.',s:'Guard asks ID every time!'},
+{n:'15 Ransomware - Backup + Isolate',w:'Attacker locks, asks money. You isolate, restore, NEVER pay!',s:'Have second house!'}];
 function renderOffense(){var q=(document.getElementById('offenseSearch').value||'').toLowerCase();var f=OFFENSE.filter(function(x){return (x.n+x.w+x.s).toLowerCase().indexOf(q)>-1;});document.getElementById('offenseList').innerHTML=f.map(function(x){return '<div class="toolCard"><b>'+x.n+'</b><br>'+x.w+'<br><b>Block:</b> '+x.s+'</div>';}).join('');}
 var TARGETS=[{n:'GOLDEN RULE',w:'NO permission = CRIME! YES permission = LEARNING!',s:'Ask owner first!'},
-{n:'1 YOUR OWN Phone + PC',w:'Scan 192.168.1.1, localhost, 127.0.0.1. 100% legal, free!',s:'Your house = Best target!'},
-{n:'2 TryHackMe - Easiest!',w:'TryHackMe.com - Free rooms, legal, step-by-step. Start: Pre-Security!',s:'Teacher gives you house!'},
-{n:'3 HackTheBox',w:'HackTheBox.com - Harder, real machines, legal.',s:'Harder school!'},
+{n:'1 YOUR OWN Phone + PC',w:'Scan 192.168.1.1, localhost. 100% legal!',s:'Your house = Best target!'},
+{n:'2 TryHackMe - Easiest!',w:'TryHackMe.com - Free rooms, legal. Start: Pre-Security!',s:'Teacher gives house!'},
+{n:'3 HackTheBox',w:'HackTheBox.com - Harder, legal.',s:'Harder school!'},
 {n:'4 DVWA',w:'Install DVWA on YOUR PC. Practice SQLi, XSS safely.',s:'Fake shop in YOUR house!'},
-{n:'5 Juice Shop',w:'OWASP Juice Shop - Vulnerable shop, legal, modern.',s:'Fake shop with holes!'},
-{n:'6 OverTheWire Bandit',w:'Learn Linux by playing. Free, legal!',s:'Level game!'},
-{n:'7 PicoCTF',w:'Free CTF for beginners. Legal, fun!',s:'Solve puzzle, get flag!'},
-{n:'8 PortSwigger Academy',w:'FREE web labs, legal, best for XSS, SQLi.',s:'Best free teacher!'},
-{n:'9 VulnHub',w:'Download vulnerable VMs, run on YOUR PC offline.',s:'Fake house in your yard!'},
-{n:'10 GET TARGET IN 2 MINS',w:'TryHackMe > Create free account > Join Pre-Security > Start Machine > You get IP! DONE!',s:'2 mins = You have target!'},
-{n:'11 USE TARGET WITH NMAP',w:'If TryHackMe gives 10.10.10.5, scan ONLY that: nmap 10.10.10.5',s:'Knock ONLY that house!'},
-{n:'12 USE TARGET WITH WIRESHARK',w:'Filter: ip.addr == 10.10.10.5. See only YOUR lab.',s:'CCTV on YOUR lab only!'},
+{n:'5 Juice Shop',w:'OWASP Juice Shop - Vulnerable shop, legal.',s:'Fake shop with holes!'},
+{n:'6 OverTheWire Bandit',w:'Learn Linux by playing. Free!',s:'Level game!'},
+{n:'7 PicoCTF',w:'Free CTF beginners. Legal!',s:'Solve puzzle, get flag!'},
+{n:'8 PortSwigger Academy',w:'FREE web labs, legal, best for XSS, SQLi.',s:'Best teacher!'},
+{n:'9 VulnHub',w:'Download vulnerable VMs, run on YOUR PC offline.',s:'Fake house in yard!'},
+{n:'10 GET TARGET IN 2 MINS',w:'TryHackMe > Free account > Pre-Security > Start Machine > You get IP!',s:'2 mins = Target!'},
+{n:'11 USE WITH NMAP',w:'If TryHackMe gives 10.10.10.5, scan ONLY that: nmap 10.10.10.5',s:'Knock ONLY that house!'},
+{n:'12 USE WITH WIRESHARK',w:'Filter: ip.addr == 10.10.10.5',s:'CCTV on YOUR lab only!'},
 {n:'13 NO INTERNET? Use YOUR OWN!',w:'localhost, hotspot, router. Still learn 100%!',s:'Learn at home!'},
 {n:'14 NEVER!',w:'NEVER scan: Neighbour, School, Bank, MTN, Gov, Stranger. NEVER without WRITTEN permission!',s:'Police will come!'}];
 function renderTarget(){document.getElementById('targetList').innerHTML=TARGETS.map(function(x){return '<div class="toolCard"><b>'+x.n+'</b><br>'+x.w+'<br><b>Story:</b> '+x.s+'</div>';}).join('');}
-var GAMES=[{n:'FOUNDATIONS: Bandit',w:'OverTheWire Bandit - Linux',s:'Start here if Linux hard!'},{n:'FOUNDATIONS: Leviathan',w:'OverTheWire Leviathan - Linux L2',s:'After Bandit!'},
+var GAMES=[{n:'FOUNDATIONS: Bandit',w:'OverTheWire Bandit - Linux',s:'Start here!'},
+{n:'FOUNDATIONS: Leviathan',w:'OverTheWire Leviathan - Linux L2',s:'After Bandit!'},
 {n:'FOUNDATIONS: PBS Cyber Lab',w:'pbs.org - Cyber Basics',s:'Fun basics!'},
 {n:'FOUNDATIONS: Google Phishing Quiz',w:'phishingquiz.withgoogle.com',s:'Spot fake email!'},
-{n:'FOUNDATIONS: Hacking Simulator Steam',w:'Steam Hacking Simulator',s:'Hack in game world!'},
+{n:'FOUNDATIONS: Hacking Simulator Steam',w:'Steam Hacking Simulator',s:'Hack in game!'},
 {n:'CTF: PicoCTF',w:'picoctf.org - Beginner CTF',s:'Best first CTF!'},
-{n:'CTF: TryHackMe',w:'tryhackme.com - Guided Rooms',s:'Teacher guides you!'},
+{n:'CTF: TryHackMe',w:'tryhackme.com - Guided Rooms',s:'Teacher guides!'},
 {n:'CTF: HackTheBox',w:'hackthebox.com - Labs',s:'Harder!'},
 {n:'CTF: Root-Me',w:'root-me.org - 500+ Challenges',s:'500 puzzles!'},
-{n:'CTF: Pwn College',w:'pwn.college - Systems Dojo',s:'Systems by playing!'},
-{n:'CTF: CTFtime',w:'ctftime.org - Live Calendar',s:'Find competitions!'},
+{n:'CTF: Pwn College',w:'pwn.college',s:'Systems by playing!'},
+{n:'CTF: CTFtime',w:'ctftime.org',s:'Find competitions!'},
 {n:'WEB: PortSwigger',w:'portswigger.net - Free Labs',s:'Best web labs!'},
 {n:'WEB: Juice Shop',w:'OWASP Juice Shop',s:'Fake shop!'},
 {n:'WEB: Natas',w:'OverTheWire Natas',s:'Web game!'},
-{n:'WEB: Hacker101 CTF',w:'ctf.hacker101.com',s:'Bug bounty CTF!'},
+{n:'WEB: Hacker101 CTF',w:'ctf.hacker101.com',s:'Bug bounty!'},
 {n:'WEB: Gruyere',w:'Google Gruyere',s:'Google web game!'},
 {n:'CRYPTO: CryptoHack',w:'cryptohack.org',s:'Secret codes!'},
 {n:'CRYPTO: Cryptopals',w:'cryptopals.com',s:'Harder crypto!'},
 {n:'RE: Microcorruption',w:'microcorruption.com',s:'Hack small devices!'},
 {n:'RE: Crackmes',w:'crackmes.one',s:'Crack programs!'},
 {n:'RE: Pwnable.kr',w:'pwnable.kr',s:'Pwn = Hack program!'},
-{n:'RE: Challenges.re',w:'challenges.re',s:'Reverse exercises!'},
+{n:'RE: Challenges.re',w:'challenges.re',s:'Reverse!'},
 {n:'BLUE: LetsDefend',w:'letsdefend.io - SOC Simulator',s:'Play as SOC!'},
 {n:'BLUE: CyberDefenders',w:'cyberdefenders.org - Forensics',s:'Play detective!'},
 {n:'BLUE: BlueTeamLabs',w:'blueteamlabs.online',s:'Blue = Defend!'},
-{n:'BLUE: Malware Traffic',w:'malware-traffic-analysis.net',s:'Wireshark puzzles! Perfect for you!'},
-{n:'AI: Gandalf',w:'gandalf.lakera.ai - Prompt Injection',s:'Trick AI!'},
+{n:'BLUE: Malware Traffic',w:'malware-traffic-analysis.net',s:'Wireshark puzzles!'},
+{n:'AI: Gandalf',w:'gandalf.lakera.ai',s:'Trick AI!'},
 {n:'AI: Agent Breaker',w:'gandalf.lakera.ai/agent-breaker',s:'Break AI agent!'},
 {n:'AI: TensorTrust',w:'tensorstrust.ai',s:'Attack + Defend AI!'},
 {n:'AI: Prompt Inject',w:'promptinject.com',s:'Jailbreak chatbot!'},
@@ -205,28 +282,27 @@ function renderGames(){var q=(document.getElementById('gamesSearch').value||'').
 var LEARN=[{n:'1 [ ] List',w:'[ = Open bag, ] = Close bag',s:'Whole list = Big bag!'},
 {n:'2 { } Box',w:'{ = Open box, } = Close box',s:'One item = Small box!'},
 {n:'3 n: = NAME',w:'n = Name you see',s:'Name on ID card!'},
-{n:'4 filter: = Real Code',w:'filter = Code to copy to Wireshark',s:'filter:http = Show website letters!'},
+{n:'4 filter: = Real Code',w:'filter = Code to copy',s:'filter:http = Show website!'},
 {n:'5 tcp.port == 80',w:'tcp = Reliable, port = Door, == = Equals',s:'Door 80 = Website!'},
-{n:'6 SYN-ACK + &&',w:'SYN = Hello, ACK = Agree, && = AND',s:'Both flags UP = Yes lets talk!'},
-{n:'7 frame contains',w:'frame = Whole packet, contains = Search inside',s:'Open envelopes, find password!'}];
+{n:'6 SYN-ACK + &&',w:'SYN = Hello, ACK = Agree, && = AND',s:'Both UP = Yes lets talk!'},
+{n:'7 frame contains',w:'frame = Whole packet, contains = Search',s:'Open envelopes, find password!'}];
 function renderLearn(){document.getElementById('learnList').innerHTML=LEARN.map(function(x){return '<div class="toolCard"><b>'+x.n+'</b><br>'+x.w+'<br>'+x.s+'</div>';}).join('');}
-// OLD - COMPACT BUT ALL REAL
 var SHARK_F=['http','tls','dns','ip.addr == 192.168.1.10','ip.src == 192.168.1.10','ip.dst == 192.168.1.10','tcp','udp','tcp.port == 80','tcp.port == 443','udp.port == 53','tcp.port == 22','tcp.port == 21','tcp.port == 25','tcp.port == 110','icmp','arp','dhcp','tcp.flags.syn == 1','tcp.flags.syn == 1 && tcp.flags.ack == 1','tcp.flags.reset == 1','tcp.flags.fin == 1','http.follow','http.request.method == GET','http.request.method == POST','http.user_agent','http.host','dns.qry.name','dns.a','dns.flags.rcode == 3','frame.len > 1000','frame.len < 100','!arp','!dns','ip.addr == 192.168.1.10 && tcp.port == 80','http || dns','tcp && tcp.port == 80','frame contains "password"','frame contains "login"','eth.addr == 00:11:22:33:44:55'];
 function renderShark(){var q=(document.getElementById('sharkSearch').value||'').toLowerCase();var f=SHARK_F.filter(function(x){return x.toLowerCase().indexOf(q)>-1;});document.getElementById('sharkList').innerHTML='<p>Showing '+f.length+' / 40</p>'+f.map(function(x,i){return '<div class="toolCard"><b>'+(i+1)+'. Wireshark</b><br><code>'+x+'</code></div>';}).join('');}
 var PY_C=['print("Hello Roland")','print(100)','name = "Roland"','age = 20','name = input("Your name? ")','age = int(input("Age? "))','if age >= 18: print("Adult")','if score >= 90: print("A")','for i in range(5): print(i)','for n in names: print(n)','while count < 3: print(count)','fruits = ["mango", "yam", "rice"]','fruits.append("yam")','print(len(fruits))','person = {"name": "Roland"}','def greet(name): print("Hi " + name)','def add(a, b): return a + b','print(name.upper())','print(name.lower())','print(len(name))','print("Roland" in text)','print(text.replace("Yam", "Rice"))','print(2 + 3)','print(2 ** 2)','print(10 % 3)','print(random.randint(1, 10))','print(random.choice(names))','try: print(10 / 0)','open("note.txt", "w")','open("note.txt", "r")','if len(pwd) < 8: print("Too short")','if "@" in email: print("Good")','s.connect(("192.168.1.1", 80))','if "otp" in msg: print("SCAM")','for p in passwords: print(p)','class Person: pass','print(datetime.date.today())','time.sleep(2)','print(text.split())','print(" ".join(words))'];
 function renderPy(){var q=(document.getElementById('pySearch').value||'').toLowerCase();var f=PY_C.filter(function(x){return x.toLowerCase().indexOf(q)>-1;});document.getElementById('pyList').innerHTML=f.map(function(x,i){return '<div class="toolCard"><b>'+(i+1)+'. Python</b><br><code>'+x+'</code></div>';}).join('');}
 var NMAP_C=['nmap 192.168.1.1','nmap 192.168.1.1-10','nmap 192.168.1.0/24','nmap example.com','nmap -sn 192.168.1.0/24','nmap -Pn 192.168.1.1','nmap -F 192.168.1.1','nmap -p 80 192.168.1.1','nmap -p 1-1000 192.168.1.1','nmap -p- 192.168.1.1','nmap -p 80,443,22 192.168.1.1','nmap -sT 192.168.1.1','nmap -sS 192.168.1.1','nmap -sU 192.168.1.1','nmap -sS -sU 192.168.1.1','nmap -O 192.168.1.1','nmap -sV 192.168.1.1','nmap -A 192.168.1.1','nmap -sV --version-intensity 9 192.168.1.1','nmap -sC 192.168.1.1','nmap --script vuln 192.168.1.1','nmap --script http-title 192.168.1.1','nmap --script http-methods 192.168.1.1','nmap --script dns-brute example.com','nmap --script smb-enum-shares 192.168.1.1','nmap -T4 192.168.1.1','nmap -T1 192.168.1.1','nmap -T5 192.168.1.1','nmap -oN result.txt 192.168.1.1','nmap -oX result.xml 192.168.1.1','nmap -oA result 192.168.1.1','nmap -v 192.168.1.1','nmap -vv 192.168.1.1','nmap 192.168.1.0/24 --exclude 192.168.1.1','nmap -iL targets.txt','nmap --top-ports 10 192.168.1.1','nmap -f 192.168.1.1','nmap -D 192.168.1.5,192.168.1.6 192.168.1.1','nmap --source-port 53 192.168.1.1','nmap -A -p- -T4 192.168.1.1'];
-function renderNmap(){var q=(document.getElementById('nmapSearch').value||'').toLowerCase();var f=NMAP_C.filter(function(x){return x.toLowerCase().indexOf(q)>-1;});document.getElementById('nmapList').innerHTML=f.map(function(x,i){return '<div class="toolCard"><b>'+(i+1)+'. Nmap</b><br><code>'+x+'</code></div>';}).join('');}
-function renderCmds(){document.getElementById('cmdList').innerHTML='<div class="toolCard">1. nmap 192.168.1.1 - Scan one<br>2. ping 8.8.8.8 - Check internet<br>3. ip addr - Show IP<br>4. ss -tlnp - Open doors<br>5. df -h - Disk<br>6. free -h - RAM<br>7. top - CPU<br>8. ls -la - List files<br>9. cd /home - Go folder<br>10. mkdir myfolder - New folder<br>11. cp file.txt copy.txt - Copy<br>12. mv file.txt /home/ - Move<br>13. rm file.txt - Delete<br>14. find / -name file.txt - Find<br>15. grep "password" file.txt - Search word<br>16. history - Last commands<br>17. whoami - Who am I<br>18. ssh user@192.168.1.1 - Login other PC<br>19. cat file.txt - Show file<br>20. nano file.txt - Edit<br>21. chmod +x script.sh - Make runnable<br>22. ./script.sh - Run<br>23. python3 app.py - Run Python<br>24. pip install requests - Install<br>25. sudo apt update - Update<br>26. curl https://example.com - Get website<br>27. wget file.zip - Download<br>28. unzip file.zip - Open zip<br>29. tar -xvf file.tar.gz - Open tar<br>30. clear - Clear<br>31. nmap localhost - Scan self<br>32. ping -c 4 8.8.8.8<br>33. lsblk - USB<br>34. systemctl status ssh<br>35. ufw allow 80<br>36. passwd - Change password<br>37. uptime<br>38. uname -a<br>39. env<br>40. exit</div>';}
-function renderStories(){document.getElementById('storyList').innerHTML='<div class="toolCard">1 Trojan - Game looks good, thief inside.<br>2 Phishing - You won = Trap.<br>3 2FA - 2 locks = Safe.<br>4 Firewall - Guard at gate.<br>5 Backup - 2 copies = Safe.<br>6 VPN - Private tunnel.<br>7 Honeypot - Trap yam.<br>8 Botnet - 1000 zombies.<br>9 Rootkit - Thief under bed.<br>10 Ransomware - Locked house asks money.<br>11 Spyware - Hides, watches.<br>12 DDoS - 1000 rush shop.<br>13 SQLi OR 1=1 - All bags.<br>14 XSS - Bad note runs.<br>15 Zero Trust - Never trust, always check.<br>16-40: See Mega Quiz + Story in chat. Ask ROXY: story!</div>';}
-function renderLinux(){document.getElementById('linuxList').innerHTML='<div class="toolCard">1 Disk Full: df -h<br>2 High CPU: top<br>3 No Internet: ping 8.8.8.8<br>4 Permission: ls -l file<br>5 Command Not Found: sudo apt install tool<br>6 Service: systemctl status service<br>7 USB: lsblk<br>8 DNS: nslookup google.com<br>9 Firewall: sudo ufw allow 80<br>10 Update Fail: sudo apt clean; sudo apt update<br>11-40: Same as before - ask ROXY linux!</div>';}
-function renderCareer(){document.getElementById('careerList').innerHTML='<div class="toolCard">1 SOC L1 - SIEM, Wireshark<br>2 SOC L2 - IR<br>3 SOC L3 - Threat Hunt<br>4 Pentester - Nmap, Burp<br>5 Ethical Hacker - Kali<br>6 Security Engineer - Firewall<br>7 Cloud Security - AWS<br>8 Forensics - Autopsy<br>9 Malware Analyst - Reverse<br>10 GRC - Policy<br>11-40: Red, Blue, Purple, Bug Bounty, CISO, etc. Ask ROXY career!</div>';}
-function renderCyber(){document.getElementById('cyberList').innerHTML='<div class="toolCard">Nmap, Wireshark, Metasploit, Burp, Nessus, OpenVAS, Kali, John, Hashcat, Hydra, Aircrack, Nikto, SQLMap, ZAP, Snort, Suricata, Splunk, ELK, Autopsy, FTK, Volatility, Ghidra, Shodan, VirusTotal, TryHackMe, HackTheBox, CyberChef, ExifTool, Netcat, Tcpdump + 10 more in Games!</div>';}
-function renderAndroid(){document.getElementById('androidList').innerHTML='<div class="toolCard">bootloader, boot, system, userdata, recovery, cache, radio, vendor, super, product, efs IMEI, persist, frp, modem, tee, selinux, init, zygote, system_server, camera, wifi, bluetooth, gps + 16 more. Ask ROXY android!</div>';}
+function renderNmap(){var q=(document.getElementById('nmapSearch').value||'').toLowerCase();var f=NMAP_C.filter(function(x){return x.toLowerCase().indexOf(q)>-1;});document.getElementById('nmapList').innerHTML=f.map(function(x,i){return '<div class="toolCard"><b>'+(i+1)+'. Nmap - For Guidance, see GUIDANCE menu! WHAT + TRY + SEE + NEXT!</b><br><code>'+x+'</code></div>';}).join('');}
+function renderCmds(){document.getElementById('cmdList').innerHTML='<div class="toolCard">1 nmap 192.168.1.1 - Scan one<br>2 ping 8.8.8.8 - Check internet<br>3 ip addr - Show IP<br>4 ss -tlnp - Open doors<br>5 df -h - Disk<br>6 free -h - RAM<br>7 top - CPU<br>8 ls -la - List files<br>9 cd /home - Go folder<br>10 mkdir myfolder - New folder<br>11 cp file.txt copy.txt - Copy<br>12 mv file.txt /home/ - Move<br>13 rm file.txt - Delete<br>14 find / -name file.txt - Find<br>15 grep "password" file.txt - Search<br>16 history<br>17 whoami<br>18 ssh user@192.168.1.1<br>19 cat file.txt<br>20 nano file.txt<br>21 chmod +x script.sh<br>22 ./script.sh<br>23 python3 app.py<br>24 pip install requests<br>25 sudo apt update<br>26 curl https://example.com<br>27 wget file.zip<br>28 unzip file.zip<br>29 tar -xvf file.tar.gz<br>30 clear<br>31 nmap localhost<br>32 ping -c 4 8.8.8.8<br>33 lsblk<br>34 systemctl status ssh<br>35 ufw allow 80<br>36 passwd<br>37 uptime<br>38 uname -a<br>39 env<br>40 exit</div>';}
+function renderStories(){document.getElementById('storyList').innerHTML='<div class="toolCard">1 Trojan - Game good, thief inside.<br>2 Phishing - You won = Trap.<br>3 2FA - 2 locks = Safe.<br>4 Firewall - Guard at gate.<br>5 Backup - 2 copies = Safe.<br>6 VPN - Private tunnel.<br>7 Honeypot - Trap yam.<br>8 Botnet - 1000 zombies.<br>9 Rootkit - Thief under bed.<br>10 Ransomware - Locked house asks money.<br>11 Spyware - Hides, watches.<br>12 DDoS - 1000 rush shop.<br>13 SQLi OR 1=1 - All bags.<br>14 XSS - Bad note runs.<br>15 Zero Trust - Never trust, always check.<br>16-40 in Mega Quiz + Chat!</div>';}
+function renderLinux(){document.getElementById('linuxList').innerHTML='<div class="toolCard">1 Disk Full: df -h<br>2 High CPU: top<br>3 No Internet: ping 8.8.8.8<br>4 Permission: ls -l file<br>5 Command Not Found: sudo apt install tool<br>6 Service: systemctl status service<br>7 USB: lsblk<br>8 DNS: nslookup google.com<br>9 Firewall: sudo ufw allow 80<br>10 Update Fail: sudo apt clean; sudo apt update</div>';}
+function renderCareer(){document.getElementById('careerList').innerHTML='<div class="toolCard">1 SOC L1 - SIEM, Wireshark<br>2 SOC L2 - IR<br>3 SOC L3 - Threat Hunt<br>4 Pentester - Nmap, Burp<br>5 Ethical Hacker - Kali<br>6 Security Engineer - Firewall<br>7 Cloud Security - AWS<br>8 Forensics - Autopsy<br>9 Malware Analyst - Reverse<br>10 GRC - Policy<br>11-40: Red, Blue, Purple, Bug Bounty, CISO, etc.</div>';}
+function renderCyber(){document.getElementById('cyberList').innerHTML='<div class="toolCard">Nmap, Wireshark, Metasploit, Burp, Nessus, OpenVAS, Kali, John, Hashcat, Hydra, Aircrack, Nikto, SQLMap, ZAP, Snort, Suricata, Splunk, ELK, Autopsy, FTK, Volatility, Ghidra, Shodan, VirusTotal, TryHackMe, HackTheBox, CyberChef, ExifTool, Netcat, Tcpdump + 10 more!</div>';}
+function renderAndroid(){document.getElementById('androidList').innerHTML='<div class="toolCard">bootloader, boot, system, userdata, recovery, cache, radio, vendor, super, product, efs IMEI, persist, frp, modem, tee, selinux, init, zygote, system_server, camera, wifi, bluetooth, gps + 16 more.</div>';}
 function renderRoot(){document.getElementById('rootList').innerHTML='<div class="toolCard">Locked = SAFE. Unlocked = RED FLAG. adbd as root = DANGER. adbd as shell = SAFE. Magisk, SuperSU = Root tool. S-ON = SAFE. S-OFF = RED. OEM Unlock OFF = SAFE. USB Debugging OFF = SAFE. SELinux Enforcing = SAFE. Permissive = RED. SafetyNet Pass = SAFE. Fail = RED. Play Protect ON = SAFE.</div>';}
 function renderExif(){document.getElementById('exifList').innerHTML='<div class="toolCard">GPS Lat, GPS Lon, Date Taken, Camera Make, Model, Software, Serial, Artist, Copyright, Thumbnail, Location, Country, City + 27 more. Remove EXIF before sharing!</div>';}
-function renderWifi(){document.getElementById('wifiList').innerHTML='<div style="margin-top:6px;"><input type="checkbox" onchange="calcWifi()" class="wifiC"> Asked staff for WiFi name</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> WiFi has password</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> HTTPS only</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> No banking on public WiFi</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> VPN ON</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Forgot WiFi after use</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Auto-connect OFF</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Router password changed</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> WPA3/WPA2, NOT WEP</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Guest WiFi separate</div>';calcWifi();}
-function calcWifi(){var cs=document.querySelectorAll('.wifiC');var c=0;for(var i=0;i<cs.length;i++)if(cs[i].checked)c++;document.getElementById('wifiResult').innerText='Score: '+c+' / 10 shown (40 total in full) - '+(c>=8?'EXCELLENT!':c>=5?'Good':'Fix WiFi!');}
+function renderWifi(){document.getElementById('wifiList').innerHTML='<div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Asked staff for WiFi name</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> WiFi has password</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> HTTPS only</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> No banking on public WiFi</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> VPN ON</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Forgot WiFi after use</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Auto-connect OFF</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Router password changed</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> WPA3/WPA2, NOT WEP</div><div><input type="checkbox" onchange="calcWifi()" class="wifiC"> Guest WiFi separate</div>';calcWifi();}
+function calcWifi(){var cs=document.querySelectorAll('.wifiC');var c=0;for(var i=0;i<cs.length;i++)if(cs[i].checked)c++;document.getElementById('wifiResult').innerText='Score: '+c+' / 10 shown - '+(c>=8?'EXCELLENT!':c>=5?'Good':'Fix WiFi!');}
 function renderHistory(){document.getElementById('histList').innerHTML=history.length?history.map(function(h){return '<div class="toolCard"><b>'+h.score+'/100</b><br>'+h.msg+'</div>';}).join(''):'<p>No history yet.</p>';}
 function clearHistory(){history=[];localStorage.removeItem('roxy_history');renderHistory();}
 function analyzeText(text,sender){var low=text.toLowerCase();var score=0;var flags=[];var checks=[['urgent',25,'Urgent'],['blocked',20,'Blocked'],['otp',30,'Asks OTP'],['password',25,'Asks Password'],['bvn',30,'Asks BVN'],['verify',20,'Verify now'],['click',15,'Click link'],['won',20,'You won'],['free',10,'Free']];for(var i=0;i<checks.length;i++)if(low.indexOf(checks[i][0])>-1){score+=checks[i][1];flags.push(checks[i][2]);}if((sender||'').indexOf('.xyz')>-1){score+=30;flags.push('Strange sender .xyz');}if(low.indexOf('.xyz')>-1){score+=25;flags.push('Strange domain .xyz');}if(score>100)score=100;var v=score>=60?'HIGH RISK - DO NOT CLICK':score>=30?'MEDIUM RISK':'LOW RISK';var col=score>=60?'#ff5555':score>=30?'#ffaa00':'#00ff88';return {score:score,flags:flags,verdict:v,color:col};}
@@ -238,5 +314,5 @@ function checkExifFile(){var f=document.getElementById('exifFile').files[0];if(!
 function calcSubnet(){var ip=document.getElementById('subIP').value.trim();var cidr=parseInt(document.getElementById('subCIDR').value);var p=ip.split('.').map(Number);if(p.length!==4){document.getElementById('subResult').innerHTML='Bad IP';return;}var ipN=((p[0]<<24)>>>0)+(p[1]<<16)+(p[2]<<8)+p[3];var mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;var net=(ipN&mask)>>>0;var broad=(net|(~mask>>>0))>>>0;function toIP(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}var total=Math.pow(2,32-cidr);document.getElementById('subResult').innerHTML='<b>'+ip+' /'+cidr+'</b><br>Mask: '+toIP(mask)+'<br>Network: '+toIP(net)+'<br>Broadcast: '+toIP(broad)+'<br>Total: '+total+'<br>Usable: '+(cidr>=31?total:total-2);}
 var MEGA=[{q:'Trojan?',o:['Virus','Trojan Horse','Firewall'],a:1,e:'Game looks good, thief inside.'},{q:'Encryption?',o:['Deletes','Makes unreadable','Makes public'],a:1,e:'Secret code.'},{q:'2FA?',o:['One password','Password + OTP','No password'],a:1,e:'Door has 2 locks.'},{q:'Firewall?',o:['Blocks bad, allows good','Faster','Deletes'],a:0,e:'Guard at gate.'},{q:'Strong Password?',o:['123456','Your name','Long + letters + numbers + symbols'],a:2,e:'Iron door.'},{q:'Ransomware?',o:['Game','Locks files + asks money','Free antivirus'],a:1,e:'Thief locks house.'},{q:'MITM?',o:['In road','Sits in middle, reads messages','Calls you'],a:1,e:'Stranger opens letter.'},{q:'Honeypot?',o:['Honey','Fake computer to trap hackers','Virus'],a:1,e:'Trap yam.'},{q:'SQLi?',o:['Calls you','Bad code in form to steal data','Steals phone'],a:1,e:'OR 1=1 gives all bags.'},{q:'Phishing?',o:['Game','Fake email to steal password','Real email'],a:1,e:'Fake email.'}];
 var megaIdx=0;var megaScore=0;function startMegaQuiz(){megaIdx=0;megaScore=0;showMegaQ();}function showMegaQ(){var a=document.getElementById('megaQuizArea');if(megaIdx>=MEGA.length){a.innerHTML='<h2>You scored '+megaScore+' / '+MEGA.length+'</h2><button onclick="startMegaQuiz()">PLAY AGAIN</button>';return;}var q=MEGA[megaIdx];a.innerHTML='<b>Q '+(megaIdx+1)+' / '+MEGA.length+'</b><br><b>'+q.q+'</b>'+q.o.map(function(o,i){return '<button class="quizOpt" onclick="answerMega('+i+')">'+o+'</button>';}).join('');}function answerMega(i){var q=MEGA[megaIdx];if(i===q.a){megaScore++;alert('Correct! '+q.e);}else{alert('Wrong. Correct: '+q.o[q.a]+'. '+q.e);}megaIdx++;showMegaQ();}
-window.onload=function(){try{renderSoc();renderPhase();renderDefend();renderOffense();renderTarget();renderGames();renderLearn();renderShark();renderPy();renderNmap();renderCmds();renderStories();}catch(e){}if(myName){showChat(true);}};
+window.onload=function(){try{renderGuide();renderPyGuide();renderSoc();renderPhase();renderDefend();renderOffense();renderTarget();renderGames();renderLearn();renderShark();renderPy();renderNmap();renderCmds();renderStories();}catch(e){}if(myName){showChat(true);}};
 </script></body></html>
