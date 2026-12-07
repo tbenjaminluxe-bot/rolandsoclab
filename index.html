@@ -447,6 +447,41 @@ var MEGA=[
 ['Spyware?','Hides, watches','Game','Email',0,'Hides watches!'],
 ['Botnet?','1000 zombies','1 zombie','Game',0,'1000 zombies!']
 ];
-var megaIdx=0;var megaScore=0;function startMegaQuiz(){megaIdx=0;megaScore=0;showMegaQ();}function showMegaQ(){var a=document.getElementById('megaQuizArea');if(megaIdx>=MEGA.length){a.innerHTML='<h2>You scored '+megaScore+' / '+MEGA.length+'</h2><button onclick="startMegaQuiz()">PLAY AGAIN</button>';return;}var q=MEGA[megaIdx];a.innerHTML='<b>Q '+(megaIdx+1)+' / '+MEGA.length+'</b><br><b>'+q[0]+'</b>'+[q[1],q[2],q[3]].map(function(o,i){return '<button class="quizOpt" onclick="answerMega('+i+')">'+o+'</button>';}).join('');}function answerMega(i){var q=MEGA[megaIdx];if(i===q[4]){megaScore++;alert('Correct! '+q[5]);}else{alert('Wrong. Correct: '+q[q[4]+1]+'. '+q[5]);}megaIdx++;showMegaQ();}
+# Lesson 1 to 10 - DONE! 10/40
+# By ROXY & Boss
+# ==========================================
+
+lessons = {
+    1: "What is AI? - Use AI (Buy Car) vs Train AI (Build Car)",
+    2: "What is LLM? - Next Word Guesser, e dey guess next word",
+    3: "What is Prompt? - How you talk to AI. Prompt = Instruction",
+    4: "Prompt Engineering - Bad Prompt vs Sharp Prompt. Be sharp!",
+    5: "Hallucination - Why AI Dey Lie. E guess when e no sabi. Always check!",
+    6: "Token - Small piece of word. Long prompt = More money, Slow",
+    7: "Context Window - AI Memory Box. When full, e throway old talk!",
+    8: "Temperature - 0 = Serious/Correct (for SOC), 1 = Funny/Creative (for story)",
+    9: "Fine-Tuning - Modify AI to be Specialist. Teach am your style!",
+    10: "RAG - Make AI Read Your Own Files Before Answer. No more lie! Secret of OpenClaw!",
+}
+
+print("=== ROXY AI GUIDE - IN ACTION ===")
+print("10 / 40 LESSONS DONE!")
+print("----------------------------------")
+
+for num, title in lessons.items():
+    print(f"Lesson {num}: {title}")
+
+print("----------------------------------")
+print("Next: Lesson 11 - Embedding")
+print("Type a lesson number to read am, e.g: 5")
+
+# Small test - Try am!
+choice = input("Which lesson you wan read? Type number 1-10: ")
+if choice.isdigit() and int(choice) in lessons:
+    print(f"\nYou pick Lesson {choice}: {lessons[int(choice)]}")
+    print("Oya! You don run your first AI Guide App! You be developer now!")
+else:
+    print("Oya, type 1 to 10 only o!")
+  var megaIdx=0;var megaScore=0;function startMegaQuiz(){megaIdx=0;megaScore=0;showMegaQ();}function showMegaQ(){var a=document.getElementById('megaQuizArea');if(megaIdx>=MEGA.length){a.innerHTML='<h2>You scored '+megaScore+' / '+MEGA.length+'</h2><button onclick="startMegaQuiz()">PLAY AGAIN</button>';return;}var q=MEGA[megaIdx];a.innerHTML='<b>Q '+(megaIdx+1)+' / '+MEGA.length+'</b><br><b>'+q[0]+'</b>'+[q[1],q[2],q[3]].map(function(o,i){return '<button class="quizOpt" onclick="answerMega('+i+')">'+o+'</button>';}).join('');}function answerMega(i){var q=MEGA[megaIdx];if(i===q[4]){megaScore++;alert('Correct! '+q[5]);}else{alert('Wrong. Correct: '+q[q[4]+1]+'. '+q[5]);}megaIdx++;showMegaQ();}
 window.onload=function(){try{renderProgress();renderNmapGuide();renderSharkGuide();renderProject();renderGuide();renderPyGuide();renderSoc();renderPhase();renderDefend();renderOffense();renderTarget();renderGames();renderLearn();renderShark();renderPy();renderNmap();renderCmds();renderStories();renderLinux();renderCareer();}catch(e){}if(myName){showChat(true);}};
 </script></body></html>
